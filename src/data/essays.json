@@ -3,6 +3,20 @@
  "description": "A data-journalism book in charts. Across fifty years of America and twenty years of the world, an evaluative “upper blade” — how people rate their lives — holds or rises while an experiential “lower blade” — how their days feel, and how connected and hopeful they are — falls and, since 2020, has not recovered. Each chapter is hand-built in D3 from four survey backbones (GSS, Gallup US Daily, Gallup World Poll 2005–2025, and the Integrated EVS–WVS Values Surveys); every figure is computed by a reproducible script and traced in claims.json.",
  "articles": [
   {
+   "slug": "cfp-prediction-2026-11-30",
+   "collection": "football",
+   "date": "November 30, 2026",
+   "title": "This week's forecast: one team from outside the Power conferences, hanging on at 24",
+   "dek": "A model trained on 12 years of College Football Playoff committee rankings forecasts this week's top 25, expecting the committee to rank just one team from outside the Power conferences — Liberty, at 24. Posted the day before the release, with a hashed prediction file anyone can check.",
+   "dataset": "CFP committee rankings, 2014–2025",
+   "construct": "predicted committee rank vs résumé-only rank",
+   "primaryViz": "ranking",
+   "path": "cfp-prediction-2026-11-30.html",
+   "subtopics": [],
+   "scope": [],
+   "sources": []
+  },
+  {
    "slug": "cfp-score-2026-11-25",
    "collection": "football",
    "date": "November 25, 2026",
