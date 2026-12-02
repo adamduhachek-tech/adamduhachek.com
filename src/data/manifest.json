@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T01:54:40.595Z",
+  "generatedAt": "2026-12-02T21:44:44.417Z",
   "essays": [
     {
       "slug": "cfp-score-2026-12-01",
@@ -10,7 +10,7 @@
       "dataset": "CFP committee rankings, 2014–2025",
       "construct": "model prediction vs actual committee rank",
       "primaryViz": "scorecard",
-      "readMinutes": 4,
+      "readMinutes": 5,
       "subtopics": [],
       "scope": [],
       "sources": []
