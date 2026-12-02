@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The model got 24 of 25. Its one miss was the only smaller-conference team it let in.</title>
+<meta name="description" content="A model predicted the College Football Playoff committee's top 25 and named 24 of the 25. Its one miss was Liberty, the single team from outside the Power conferences it let in — which the committee, for the second week running, left out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf8f4; --paper:#ffffff; --surface:#f3efe7;
+  --ink:#1b2130; --ink-mid:#495061; --ink-faint:#7b8398;
+  --navy:#16233f; --accent:#9b2335; --accent-soft:#f4e6e8; --gold:#b07c2e;
+  --line:#e7e2d6; --line-soft:#efeae0;
+  --serif:"Source Serif 4", Georgia, "Iowan Old Style", Cambria, "Times New Roman", serif;
+  --sans:system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --maxw:716px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14161c; --paper:#1b1e26; --surface:#22262f;
+    --ink:#e7e2d6; --ink-mid:#b9bfca; --ink-faint:#8b93a6;
+    --navy:#9fb2d4; --accent:#d96a78; --accent-soft:#3a2228; --gold:#d9b05e;
+    --line:#2a2f3a; --line-soft:#242a34;
+  }
+}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:19px/1.66 var(--serif);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:54px 22px 96px}
+h1{ font:700 clamp(29px,4.4vw,41px)/1.12 var(--serif); color:var(--navy); letter-spacing:-.014em; text-wrap:balance; margin:0 0 .5rem; }
+h2{ font:700 clamp(21px,2.6vw,26px)/1.22 var(--serif); color:var(--navy); letter-spacing:-.01em; text-wrap:balance; margin:2.4rem 0 .75rem; }
+p{margin:0 0 1.15rem; color:var(--ink)}
+a{color:var(--accent); text-decoration-thickness:1px; text-underline-offset:2px; overflow-wrap:anywhere}
+a:hover{color:var(--navy)}
+em{font-style:italic}
+strong{font-weight:700; color:var(--navy)}
+
+.dateline{ font:italic 400 15.5px/1.55 var(--serif); color:var(--ink-mid); margin:0 0 1.9rem; padding-top:.9rem; position:relative; }
+.dateline::before{ content:""; position:absolute; top:0; left:0; width:52px; height:3px; background:var(--accent); }
+.dateline a{color:var(--accent)} .dateline a:hover{color:var(--navy)}
+
+.bio{ font:italic 400 15px/1.6 var(--serif); color:var(--ink-faint); margin:2.8rem 0 0; padding-top:1.1rem; border-top:1px solid var(--line); }
+
+/* Scored table */
+table.watch{ width:100%; border-collapse:collapse; margin:1.5rem 0 1.9rem; font-family:var(--sans); }
+table.watch th, table.watch td{ padding:11px 9px; border-bottom:1px solid var(--line); text-align:left; }
+table.watch thead th{ font:700 11px/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); border-bottom:2px solid var(--navy); vertical-align:bottom; }
+table.watch td{ font:400 16px/1.4 var(--serif); color:var(--ink) }
+table.watch td:first-child{ font-weight:600; color:var(--navy) }
+table.watch .num{ text-align:right; font-variant-numeric:tabular-nums; font-family:var(--mono); font-size:14px }
+table.watch tbody tr:last-child td{ border-bottom:none }
+
+/* Normal bullet list (e.g. the scorecard) */
+ul.bullets{ margin:1.15rem 0 1.5rem; padding:0; list-style:none; }
+ul.bullets li{ position:relative; padding:0 0 0 1.4rem; margin:0 0 .7rem; line-height:1.55; }
+ul.bullets li::before{ content:""; position:absolute; left:.2rem; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+
+/* Ordered list (shared template; unused here but kept for the series) */
+ol.ranks{ margin:1.2rem 0 1.4rem; padding:0; list-style:none; counter-reset:rank; columns:2; column-gap:40px; }
+@media (max-width:560px){ ol.ranks{columns:1} }
+ol.ranks li{ counter-increment:rank; position:relative; padding:7px 0 7px 42px; margin:0; border-bottom:1px solid var(--line-soft); break-inside:avoid; font-size:17px; }
+ol.ranks li::before{ content:counter(rank); position:absolute; left:0; top:7px; width:30px; text-align:right; font:700 13px/1.5 var(--mono); color:var(--accent); font-variant-numeric:tabular-nums; }
+
+code{ font-family:var(--mono); font-size:.86em; background:var(--accent-soft); color:var(--ink); padding:.08em .34em; border-radius:4px; overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>The model got 24 of 25. Its one miss was the only smaller-conference team it let in.</h1>
+<p class="dateline"><em>Posted December 1, 2026. This scores the prediction <a href="/essays/cfp-prediction-2026-11-30">published here on November 30</a>, a day before the committee's release.</em></p>
+<p>On Monday a statistical model predicted the College Football Playoff committee's top 25. It named 24 of the 25 teams the committee ranked on Tuesday night.</p>
+<p>The one it got wrong is the one this study is about. The model gave a single place to a team from outside the Power conferences, Liberty at 24th. The committee gave none. For the second week running, its top 25 contains no team from outside the four Power conferences and Notre Dame.</p>
+<h2>The five teams, scored</h2>
+<p>Five teams from the smaller conferences have results this season that would place them in the top 25.</p>
+<table class="watch"><thead><tr><th>Team</th><th class="num">On résumé alone</th><th class="num">Model predicted</th><th class="num">Committee</th></tr></thead><tbody><tr><td>Liberty</td><td class="num">15</td><td class="num">24</td><td class="num">Unranked</td></tr><tr><td>Boise State</td><td class="num">16</td><td class="num">Unranked</td><td class="num">Unranked</td></tr><tr><td>UTSA</td><td class="num">17</td><td class="num">Unranked</td><td class="num">Unranked</td></tr><tr><td>New Mexico</td><td class="num">22</td><td class="num">Unranked</td><td class="num">Unranked</td></tr><tr><td>North Dakota State</td><td class="num">24</td><td class="num">Unranked</td><td class="num">Unranked</td></tr></tbody></table>
+<p>Last week's forecast said that a second miss on Liberty would mean something, because the model is frozen and cannot be adjusted to match what the committee did the week before. It has now missed on Liberty twice, in the same direction. The model already marks these teams down by as much as the committee did over the previous 12 years. In these two rankings the committee has marked them down by more.</p>
+<p>There is a limit to how much more can be said. The committee publishes only 25 places, so an unranked team gives a floor and not a figure. Liberty's results would place it 15th; the committee has it 26th or lower, at least 11 places down, where the model expected 9.</p>
+<p>One consequence is worth noticing. The playoff reserves a place for the best team from the smaller conferences. As things stand, that place will go to a team the committee does not consider one of the 25 best in the country.</p>
+<h2>The scorecard</h2>
+<ul class="bullets">
+  <li><strong>Top 25:</strong> 24 of 25 correct, up from 22 last week. The committee ranked Wisconsin where the model had Liberty.</li>
+  <li><strong>Top 12:</strong> 11 of 12 correct. The model had UCLA inside the playoff cut line; the committee put USC there and UCLA 14th.</li>
+  <li><strong>Exact positions:</strong> Georgia at 1, Notre Dame at 4, Alabama at 13 and Oregon at 17.</li>
+</ul>
+<p>Alabama is the model's best call of the week. The committee had Alabama 6th a week ago. The model put it 13th after its loss, outside the playoff field, and that is exactly where the committee placed it.</p>
+<h2>Where the model missed</h2>
+<table class="watch"><thead><tr><th>Team</th><th class="num">Model</th><th class="num">Committee</th></tr></thead><tbody><tr><td>Oklahoma</td><td class="num">20</td><td class="num">15</td></tr><tr><td>Ohio State</td><td class="num">15</td><td class="num">20</td></tr><tr><td>Miami</td><td class="num">2</td><td class="num">6</td></tr><tr><td>Tennessee</td><td class="num">8</td><td class="num">5</td></tr><tr><td>Florida</td><td class="num">22</td><td class="num">19</td></tr><tr><td>Washington</td><td class="num">25</td><td class="num">22</td></tr></tbody></table>
+<p>Miami is the standing disagreement. The model has rated Miami's season among the two or three best in the country for two weeks. The committee has had it four places lower both times.</p>
+<p>The model also had Utah 3rd, behind Miami. The committee kept Utah 2nd.</p>
+<h2>The SEC pattern did not repeat</h2>
+<p>Last week six of the seven ranked SEC teams finished above where the model put them, and this site said the pattern would be tracked, not interpreted. This week it did not hold. Of nine ranked SEC teams, four finished above the model's prediction (Texas, Tennessee, Oklahoma, Florida), three below (Ole Miss, Auburn, Kentucky) and two exactly where predicted (Georgia, Alabama). One week was not a trend.</p>
+<h2>What this does and does not show</h2>
+<p>Two weeks of forecasts have now gone the same way on the question that matters here. The model expects the committee to rank the smaller conferences' best teams low, and the committee has ranked them lower still, which is to say not at all.</p>
+<p>That is not proof the committee is wrong. ESPN's strength rating left all of these teams out of its top 25 last week as well. The committee may simply think they are not as good as their records. What the forecasts add is narrower: in these two rankings, a strong record from a smaller conference earned less than the committee's own history would predict. Two rankings are not many.</p>
+<h2>Still to come</h2>
+<p>This first score uses the ranking as published by NCAA.com and CBS Sports on Tuesday night. The full comparison with the AP poll, the coaches' poll, ESPN's Football Power Index and the version of the model that ignores conference will be added here once the official scoring is complete.</p>
+<p>The prediction file and its fingerprint are <a href="https://gist.github.com/adamduhachek-tech/5e4fc627b72b4d488984a7e32370569c" target="_blank" rel="noopener noreferrer">on GitHub</a>, timestamped about 24 hours before the release.</p>
+<p>The final prediction of the season goes up on Sunday, December 6, before the committee names the playoff field.</p>
+</main>
+</body>
+</html>
