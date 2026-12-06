@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The final forecast: Boise State in, Alabama out</title>
+<meta name="description" content="A statistical model's final forecast of the College Football Playoff field: the 12 teams it expects the committee to seed, with Boise State taking the reserved place for a champion from outside the Power conferences at 42% and Alabama the first team out. Posted before the selection show, with a hashed prediction file anyone can check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf8f4; --paper:#ffffff; --surface:#f3efe7;
+  --ink:#1b2130; --ink-mid:#495061; --ink-faint:#7b8398;
+  --navy:#16233f; --accent:#9b2335; --accent-soft:#f4e6e8; --gold:#b07c2e;
+  --line:#e7e2d6; --line-soft:#efeae0;
+  --serif:"Source Serif 4", Georgia, "Iowan Old Style", Cambria, "Times New Roman", serif;
+  --sans:system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --maxw:716px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14161c; --paper:#1b1e26; --surface:#22262f;
+    --ink:#e7e2d6; --ink-mid:#b9bfca; --ink-faint:#8b93a6;
+    --navy:#9fb2d4; --accent:#d96a78; --accent-soft:#3a2228; --gold:#d9b05e;
+    --line:#2a2f3a; --line-soft:#242a34;
+  }
+}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{ margin:0; background:var(--bg); color:var(--ink); font:19px/1.66 var(--serif); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+.wrap{max-width:var(--maxw); margin:0 auto; padding:54px 22px 96px}
+h1{ font:700 clamp(29px,4.4vw,41px)/1.12 var(--serif); color:var(--navy); letter-spacing:-.014em; text-wrap:balance; margin:0 0 .5rem; }
+h2{ font:700 clamp(21px,2.6vw,26px)/1.22 var(--serif); color:var(--navy); letter-spacing:-.01em; text-wrap:balance; margin:2.4rem 0 .75rem; }
+p{margin:0 0 1.15rem; color:var(--ink)}
+a{color:var(--accent); text-decoration-thickness:1px; text-underline-offset:2px; overflow-wrap:anywhere}
+a:hover{color:var(--navy)}
+em{font-style:italic}
+strong{font-weight:700; color:var(--navy)}
+
+.dateline{ font:italic 400 15.5px/1.55 var(--serif); color:var(--ink-mid); margin:0 0 1.9rem; padding-top:.9rem; position:relative; }
+.dateline::before{ content:""; position:absolute; top:0; left:0; width:52px; height:3px; background:var(--accent); }
+.dateline a{color:var(--accent)} .dateline a:hover{color:var(--navy)}
+.bio{ font:italic 400 15px/1.6 var(--serif); color:var(--ink-faint); margin:2.8rem 0 0; padding-top:1.1rem; border-top:1px solid var(--line); }
+
+table.watch{ width:100%; border-collapse:collapse; margin:1.5rem 0 1.9rem; font-family:var(--sans); }
+table.watch th, table.watch td{ padding:11px 9px; border-bottom:1px solid var(--line); text-align:left; }
+table.watch thead th{ font:700 11px/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); border-bottom:2px solid var(--navy); vertical-align:bottom; }
+table.watch td{ font:400 16px/1.4 var(--serif); color:var(--ink) }
+table.watch td:first-child{ font-weight:600; color:var(--navy) }
+table.watch .num{ text-align:right; font-variant-numeric:tabular-nums; font-family:var(--mono); font-size:14px }
+table.watch tbody tr:last-child td{ border-bottom:none }
+
+ol.ranks{ margin:1.2rem 0 1.4rem; padding:0; list-style:none; counter-reset:rank; columns:2; column-gap:40px; }
+@media (max-width:560px){ ol.ranks{columns:1} }
+ol.ranks li{ counter-increment:rank; position:relative; padding:7px 0 7px 42px; margin:0; border-bottom:1px solid var(--line-soft); break-inside:avoid; font-size:17px; }
+ol.ranks li::before{ content:counter(rank); position:absolute; left:0; top:7px; width:30px; text-align:right; font:700 13px/1.5 var(--mono); color:var(--accent); font-variant-numeric:tabular-nums; }
+
+ul.bullets{ margin:1.15rem 0 1.5rem; padding:0; list-style:none; }
+ul.bullets li{ position:relative; padding:0 0 0 1.4rem; margin:0 0 .7rem; line-height:1.55; }
+ul.bullets li::before{ content:""; position:absolute; left:.2rem; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+
+ul.fileinfo{ list-style:none; margin:1.2rem 0 1.4rem; padding:16px 18px; background:var(--surface); border:1px solid var(--line); border-radius:8px; font-family:var(--mono); }
+ul.fileinfo li{ font:400 13.5px/1.7 var(--mono); color:var(--ink-mid); overflow-wrap:anywhere; margin:0; }
+ul.fileinfo li + li{ margin-top:8px }
+ul.fileinfo code{ font-family:var(--mono); font-size:13px; color:var(--ink); background:transparent; padding:0; }
+
+code{ font-family:var(--mono); font-size:.86em; background:var(--accent-soft); color:var(--ink); padding:.08em .34em; border-radius:4px; overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>The final forecast: Boise State in, Alabama out</h1>
+<p class="dateline"><em>Posted December 6, 2026, before the committee names the playoff field.</em></p>
+<p>For two weeks a statistical model has forecast the College Football Playoff committee's rankings, and the scores are on this site: <a href="/essays/cfp-score-2026-11-25">22 of 25 teams the first week</a>, <a href="/essays/cfp-score-2026-12-01">24 of 25 the second</a>. This is its last forecast of the season, and the one that counts: the 12 teams it expects the committee to put in the playoff.</p>
+<h2>The predicted field</h2>
+<table class="watch"><thead><tr><th>Seed</th><th class="num">Team</th><th class="num">Chance of making the field</th></tr></thead><tbody><tr><td>1</td><td class="num">Georgia</td><td class="num">100%</td></tr><tr><td>2</td><td class="num">Utah</td><td class="num">100%</td></tr><tr><td>3</td><td class="num">Wake Forest</td><td class="num">100%</td></tr><tr><td>4</td><td class="num">Notre Dame</td><td class="num">100%</td></tr><tr><td>5</td><td class="num">Miami</td><td class="num">100%</td></tr><tr><td>6</td><td class="num">Indiana</td><td class="num">100%</td></tr><tr><td>7</td><td class="num">Texas</td><td class="num">97%</td></tr><tr><td>8</td><td class="num">Tennessee</td><td class="num">95%</td></tr><tr><td>9</td><td class="num">Texas Tech</td><td class="num">92%</td></tr><tr><td>10</td><td class="num">BYU</td><td class="num">82%</td></tr><tr><td>11</td><td class="num">Iowa</td><td class="num">75%</td></tr><tr><td>12</td><td class="num">Boise State</td><td class="num">42%</td></tr></tbody></table>
+<p>The seeds follow the model's predicted ranking, in order.</p>
+<h2>The two teams to watch</h2>
+<p><strong>Boise State.</strong> One place in the field is reserved for a conference champion from outside the Power conferences. The model gives it to Boise State, but without conviction: 42%, with UTSA at 35% and New Mexico at 23%. On results alone Boise State would rank 14th. The model expects the committee to rank it 25th. In both earlier rankings this season the committee ranked no team from outside the Power conferences at all, so whichever team takes this place may do so from outside the committee's top 25.</p>
+<p><strong>Alabama.</strong> The model ranks Alabama 12th, which in most years would be the last place in. This year it is the first team out, because the reserved place goes to a team ranked below it. The model gives Alabama a 21% chance.</p>
+<h2>The predicted top 25</h2>
+<ol class="ranks">
+  <li>Georgia</li>
+  <li>Utah</li>
+  <li>Wake Forest</li>
+  <li>Notre Dame</li>
+  <li>Miami</li>
+  <li>Indiana</li>
+  <li>Texas</li>
+  <li>Tennessee</li>
+  <li>Texas Tech</li>
+  <li>BYU</li>
+  <li>Iowa</li>
+  <li>Alabama</li>
+  <li>USC</li>
+  <li>UCLA</li>
+  <li>Houston</li>
+  <li>Ohio State</li>
+  <li>Oregon</li>
+  <li>Arizona</li>
+  <li>Ole Miss</li>
+  <li>Oklahoma</li>
+  <li>Auburn</li>
+  <li>Florida</li>
+  <li>Kentucky</li>
+  <li>Washington</li>
+  <li>Boise State</li>
+</ol>
+<p>Four teams from outside the Power conferences have results that would place them far higher than the model expects the committee to: Boise State (14th on résumé, 25th predicted), UTSA (15th and 26th), New Mexico (17th and 27th) and Liberty (22nd and 32nd).</p>
+<h2>How it will be scored</h2>
+<p>The forecast will be scored on the 12 teams in the field, the top 25, and the order, and compared with the AP poll, the coaches' poll, ESPN's Football Power Index and a version of the model that ignores conference. The model is the same one frozen before the season's first forecast. It has not been adjusted for anything the committee did in the last two weeks.</p>
+<p>The complete prediction file was published on GitHub at 11:16 a.m. Eastern on December 6, about 44 minutes before the selection show, with a fingerprint that changes if the file is altered:</p>
+<ul class="fileinfo">
+  <li>File: <a href="https://gist.github.com/adamduhachek-tech/8b10241d6d07be726a94295ffe4e6fba" target="_blank" rel="noopener noreferrer">https://gist.github.com/adamduhachek-tech/8b10241d6d07be726a94295ffe4e6fba</a></li>
+  <li>SHA-256: <code>b2442eeadb098ce8b9cba474d7dec975366bf80d772fc390f818e9e6bef78a62</code></li>
+</ul>
+<p>The score goes up here after the field is announced.</p>
+<p class="bio"><em>Adam Duhachek is the Bielinski Family Faculty Scholar and Professor of Marketing at the University of Illinois Chicago, where he studies how reputation and brand shape judgment.</em></p>
+</main>
+</body>
+</html>

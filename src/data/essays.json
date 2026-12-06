@@ -3,6 +3,20 @@
  "description": "A data-journalism book in charts. Across fifty years of America and twenty years of the world, an evaluative “upper blade” — how people rate their lives — holds or rises while an experiential “lower blade” — how their days feel, and how connected and hopeful they are — falls and, since 2020, has not recovered. Each chapter is hand-built in D3 from four survey backbones (GSS, Gallup US Daily, Gallup World Poll 2005–2025, and the Integrated EVS–WVS Values Surveys); every figure is computed by a reproducible script and traced in claims.json.",
  "articles": [
   {
+   "slug": "cfp-prediction-2026-12-06",
+   "collection": "football",
+   "date": "December 6, 2026",
+   "title": "The final forecast: Boise State in, Alabama out",
+   "dek": "The model's last forecast of the season — the 12 teams it expects the committee to seed. Boise State takes the one place reserved for a champion from outside the Power conferences, at 42%, and Alabama is the first team out. Posted before the selection show, with a hashed prediction file anyone can check.",
+   "dataset": "CFP committee rankings, 2014–2025",
+   "construct": "predicted committee rank vs résumé-only rank",
+   "primaryViz": "ranking",
+   "path": "cfp-prediction-2026-12-06.html",
+   "subtopics": [],
+   "scope": [],
+   "sources": []
+  },
+  {
    "slug": "cfp-score-2026-12-01",
    "collection": "football",
    "date": "December 1, 2026",
