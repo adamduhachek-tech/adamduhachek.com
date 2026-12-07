@@ -1,0 +1,120 @@
+/* Chart and panel styles reused from the Release 1 visual page (committee-gap.html). */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Archivo+Narrow:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root{
+  --panel:#ffffff; --ink:#151a22; --ink-2:#4a5260; --ink-3:#6b7380;
+  --rule:#dfe2e6; --grid:#eceef1;
+  --power:#2f5fb3; --g5:#d4561c; --info:#8a94a6; --accent:#d4561c; --ok:#2b8a57; --warn:#b42318;
+  --draft-bg:#fff4d6; --draft-ink:#6b4e00;
+  --dim:#cfd3da; --tip-bg:#151a22; --tip-ink:#ffffff; --on-ink:#ffffff; --focus:#151a22;
+  --pend-bg:#fff4d6; --pend-line:#b98900; --pend-ink:#5a4300; --shell-bg:#fffaf0;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --narrow:"Archivo Narrow","Arial Narrow",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+
+main.content{font-family:var(--body);font-size:18px;line-height:1.6;color:var(--ink)}
+main.content h1,main.content h2,main.content h3{font-family:var(--display);font-weight:700;text-wrap:balance}
+
+.draft{font-family:var(--narrow);font-size:14px;letter-spacing:.02em;background:var(--draft-bg);color:var(--draft-ink);
+  padding:8px 12px;border-radius:6px;margin:0 0 20px}
+.coming{font-family:var(--narrow);font-size:16px;border:1px dashed var(--ink-3);border-radius:8px;padding:14px 16px;color:var(--ink-2);margin:16px 0}
+.coming b{font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--accent);display:block;margin-bottom:4px}
+
+.big{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin:28px 0 20px}
+.stat{min-width:0}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(48px,8vw,84px);line-height:.9;color:var(--g5);font-variant-numeric:tabular-nums}
+.stat span{display:block;font-family:var(--narrow);font-size:15px;color:var(--ink-2);max-width:24ch;margin-top:8px}
+
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:20px 18px 16px;margin:20px 0}
+.panel h3{font-family:var(--display);font-weight:700;font-size:18px;margin:0 0 4px}
+.panel .sub{font-family:var(--narrow);font-size:14px;color:var(--ink-3);margin:0 0 14px}
+.panel .note{font-family:var(--narrow);font-size:14px;color:var(--ink-3);margin:10px 0 0}
+.panel .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;font-family:var(--narrow);font-size:15px;color:var(--ink-2)}
+.panel .seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.panel .seg button{font:inherit;font-family:var(--narrow);font-size:14px;padding:7px 14px;background:transparent;color:var(--ink-2);border:0;cursor:pointer}
+.panel .seg button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
+.panel .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel svg{display:block;width:100%;height:auto;overflow:visible}
+.panel svg text{font-family:var(--narrow);fill:var(--ink-2);font-size:13px}
+.panel svg .gridline{stroke:var(--grid)}
+.panel .legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--narrow);font-size:14px;color:var(--ink-2);margin-bottom:8px}
+.panel .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+#tip{position:fixed;pointer-events:none;background:var(--tip-bg);color:var(--tip-ink);font-family:var(--narrow);font-size:13.5px;line-height:1.4;
+  padding:7px 10px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .1s;z-index:2000}
+@media (prefers-reduced-motion: reduce){#tip{transition:none}}
+
+/* Placeholders in chapters not yet run: every pending result is marked and names its source file. */
+.pending{background:var(--pend-bg);border:1px dashed var(--pend-line);border-radius:4px;padding:0 .3em;font-size:.92em;color:var(--pend-ink)}
+.figure-shell{border:1px dashed var(--pend-line);border-radius:6px;padding:.8em 1em;margin:1.2em 0;background:var(--shell-bg)}
+
+/* Chapter 7 (Release 2a) panels */
+.panel .note.r2a-strong{color:var(--ink);font-size:15px;line-height:1.45}
+.panel.r2a .controls > span{min-height:1.2em}
+.panel svg .r2a-zero{stroke:var(--ink);stroke-width:2.5}
+.panel svg .hit{fill:transparent;stroke:none}
+.panel svg text.r2a-halo{paint-order:stroke;stroke:var(--panel);stroke-width:6px;stroke-linejoin:round}
+.panel svg .r2a-mark{cursor:pointer;outline:none}
+.panel svg .r2a-mark:focus-visible .hit,.panel svg .r2a-mark:focus .hit{stroke:var(--focus);stroke-width:2.5}
+.panel svg .r2a-mark:hover .hit{fill:var(--grid);fill-opacity:.5}
+.panel .seg button{min-height:36px}
+@media (pointer: coarse){.panel .seg button{min-height:44px;padding:10px 16px}}
+@media (max-width: 599px){
+  .panel{padding:16px 12px 14px}
+  .panel .seg{display:flex;flex-wrap:wrap;border-radius:12px}
+  .panel .seg button{flex:1 1 auto;min-height:44px}
+}
+
+/* Chapter 7, plan section 21.26: the pending state of the playoff-places chart */
+.panel .r2p-status{font-family:var(--narrow);font-size:15px;background:var(--pend-bg);color:var(--pend-ink);border:1px dashed var(--pend-line);border-radius:6px;padding:6px 10px;margin:0 0 12px}
+.panel svg .r2p-pend{fill:var(--pend-bg);stroke:var(--pend-line);stroke-dasharray:6 4}
+.panel svg text.r2p-pend-t{fill:var(--pend-ink)}
+
+/* Chapter 7, plan section 21.25: the export charts */
+:root{--c-sec:#d4561c;--c-bigten:#2f5fb3;--c-acc:#1a8f6e;--c-big12:#a67c00;--c-pac12:#c2407a;--c-g5:#7b4fc4}
+.panel.r2x .controls label{font-weight:700;color:var(--ink)}
+.panel.r2x select{font:inherit;font-family:var(--narrow);font-size:15px;min-height:36px;padding:4px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.panel.r2x input[type=range]{flex:1 1 180px;max-width:360px;min-height:36px;accent-color:var(--accent)}
+.panel.r2x output{font-family:var(--narrow);font-size:15px;color:var(--ink);font-weight:700}
+.panel .legend .r2x-sw{width:11px;height:11px;border-radius:50%}
+.panel .legend .r2x-sw.r2x-square{border-radius:1px}
+.panel .legend .r2x-sw.r2x-diamond{border-radius:1px;transform:rotate(45deg) scale(.85)}
+.panel .legend .r2x-sw.r2x-open{border-radius:1px;background:var(--panel);border:2px solid var(--power)}
+.panel svg .r2x-band{fill:var(--grid);fill-opacity:.45}
+.panel svg .r2x-2020{fill:var(--pend-bg);fill-opacity:.8}
+.panel svg .r2x-lane{stroke:var(--ink-3);stroke-dasharray:4 4}
+.panel svg .r2x-diag{stroke:var(--ink);stroke-width:1.5}
+.panel svg .r2x-gap{stroke:var(--ink-3);stroke-width:1}
+.panel svg .r2x-line-c{stroke:var(--g5);stroke-width:1.5;stroke-opacity:.6}
+.panel svg .r2x-line-r{stroke:var(--power);stroke-width:1.5;stroke-opacity:.6}
+.panel svg .r2x-committee{fill:var(--g5);stroke:var(--panel);stroke-width:1}
+.panel svg .r2x-resume{fill:var(--panel);stroke:var(--power);stroke-width:2}
+.panel svg .r2x-dot{fill-opacity:.8;stroke:var(--panel);stroke-width:1}
+.panel svg .r2x-hit{cursor:pointer}
+.panel details.note summary{cursor:pointer}
+.panel details.note p{margin:6px 0 0;overflow-wrap:anywhere}
+@media (pointer: coarse){.panel.r2x select,.panel.r2x input[type=range]{min-height:44px}}
+
+/* Dark mode: Quarto puts .quarto-dark on <body> when the darkly theme is active
+   (respect-user-color-scheme follows the reader's system setting; the toggle in the navigation overrides it). */
+body.quarto-dark{
+  --panel:#262b33; --ink:#eef0f3; --ink-2:#c9ced6; --ink-3:#a3abb7;
+  --rule:#454c57; --grid:#363c46;
+  --power:#8fb0f0; --g5:#f08a55; --info:#9aa3b5; --accent:#f08a55; --ok:#5cc28b; --warn:#ff8f80;
+  --draft-bg:#3d3418; --draft-ink:#f3dc9b;
+  --dim:#4a515c; --tip-bg:#f2f4f7; --tip-ink:#151a22; --on-ink:#151a22; --focus:#eef0f3;
+  --pend-bg:#3d3418; --pend-line:#c9a43a; --pend-ink:#f3dc9b; --shell-bg:#2b2a22;
+  --c-sec:#f08a55; --c-bigten:#8fb0f0; --c-acc:#5cc9a7; --c-big12:#e3c15a; --c-pac12:#f08db8; --c-g5:#b79cf0;
+}
+/* Release 1 calibration bars write white labels inline; on the lighter dark-mode fills they need dark text. */
+body.quarto-dark .panel svg text[style*="fill:#fff"]{fill:#151a22 !important}
+/* Close-calls table (Chapter 7): ten columns. It fits the text column on a desktop and scrolls sideways on a phone. */
+.r2p-cases{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1rem 0}
+.r2p-cases table{font-size:.7em;line-height:1.3;margin:0;width:100%;min-width:40rem;table-layout:fixed}
+.r2p-cases th,.r2p-cases td{padding:.4em .25em;vertical-align:bottom;overflow-wrap:normal;word-break:normal;hyphens:none}
+.r2p-cases td{vertical-align:top}
+.r2p-cases th:nth-child(1){width:6%}.r2p-cases th:nth-child(2){width:12%}.r2p-cases th:nth-child(3){width:13%}.r2p-cases th:nth-child(4){width:12%}.r2p-cases th:nth-child(5){width:8%}.r2p-cases th:nth-child(6){width:11%}.r2p-cases th:nth-child(7){width:13%}.r2p-cases th:nth-child(8){width:12%}.r2p-cases th:nth-child(9){width:7%}.r2p-cases th:nth-child(10){width:6%}
+.r2p-cases th{font-size:.84em;letter-spacing:0}
+.panel .legend .r2m-sw-resume{background:var(--power)}
+.panel .legend .r2m-sw-market{background:var(--g5)}

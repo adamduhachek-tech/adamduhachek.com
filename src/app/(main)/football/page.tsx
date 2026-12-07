@@ -24,6 +24,20 @@ export default function FootballPage() {
           <p className="lede">{INTRO.description}</p>
         </section>
 
+        <a className="book-card" href="/football/book/">
+          <span className="kk">Book in progress</span>
+          <h2>The Committee Gap: a book in progress</h2>
+          <p>
+            Does the College Football Playoff committee rank teams differently by
+            conference? The book-length version of the study behind these forecasts
+            — twelve chapters and two appendices, with the data and methods in full.
+            Preview edition.
+          </p>
+          <span className="cta">
+            Read the preview <span className="arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+
         {items.length === 0 ? (
           <p className="no-results">Nothing here yet — the first prediction posts soon.</p>
         ) : (

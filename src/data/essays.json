@@ -3,6 +3,34 @@
  "description": "A data-journalism book in charts. Across fifty years of America and twenty years of the world, an evaluative “upper blade” — how people rate their lives — holds or rises while an experiential “lower blade” — how their days feel, and how connected and hopeful they are — falls and, since 2020, has not recovered. Each chapter is hand-built in D3 from four survey backbones (GSS, Gallup US Daily, Gallup World Poll 2005–2025, and the Integrated EVS–WVS Values Surveys); every figure is computed by a reproducible script and traced in claims.json.",
  "articles": [
   {
+   "slug": "cfp-score-2026-12-06",
+   "collection": "football",
+   "date": "December 6, 2026",
+   "title": "The model named all 12 playoff teams",
+   "dek": "The College Football Playoff committee named its 12-team field, and all 12 are the teams a statistical model predicted that morning — including the two calls it flagged as hardest: Boise State in, Alabama out. The field: 12 of 12. The top 25: 24 of 25.",
+   "dataset": "CFP committee rankings, 2014–2025",
+   "construct": "model prediction vs actual committee rank",
+   "primaryViz": "scorecard",
+   "path": "cfp-score-2026-12-06.html",
+   "subtopics": [],
+   "scope": [],
+   "sources": []
+  },
+  {
+   "slug": "cfp-conference-2026-12-06",
+   "collection": "football",
+   "date": "December 6, 2026",
+   "title": "On résumé, the committee puts the SEC two places ahead of the Big Ten. Against the betting market, it is the other way round.",
+   "dek": "A model of the College Football Playoff committee's rankings puts SEC teams about two places above the Big Ten relative to their résumés — but measured against the betting market, the order reverses. Exploratory estimates, with no significance test, from a study of twelve seasons of committee rankings.",
+   "dataset": "CFP committee rankings, 2014–2025",
+   "construct": "conference effect on committee rank, vs résumé and market",
+   "primaryViz": "ranking",
+   "path": "cfp-conference-2026-12-06.html",
+   "subtopics": [],
+   "scope": [],
+   "sources": []
+  },
+  {
    "slug": "cfp-prediction-2026-12-06",
    "collection": "football",
    "date": "December 6, 2026",

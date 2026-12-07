@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The model named all 12 playoff teams</title>
+<meta name="description" content="A statistical model predicted the full 12-team College Football Playoff field before the selection show, including the two calls it flagged as hardest — Boise State in and Alabama out. The committee's field matched all 12, and the model named 24 of its top 25.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf8f4; --paper:#ffffff; --surface:#f3efe7;
+  --ink:#1b2130; --ink-mid:#495061; --ink-faint:#7b8398;
+  --navy:#16233f; --accent:#9b2335; --accent-soft:#f4e6e8; --gold:#b07c2e;
+  --line:#e7e2d6; --line-soft:#efeae0;
+  --serif:"Source Serif 4", Georgia, "Iowan Old Style", Cambria, "Times New Roman", serif;
+  --sans:system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --maxw:716px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14161c; --paper:#1b1e26; --surface:#22262f;
+    --ink:#e7e2d6; --ink-mid:#b9bfca; --ink-faint:#8b93a6;
+    --navy:#9fb2d4; --accent:#d96a78; --accent-soft:#3a2228; --gold:#d9b05e;
+    --line:#2a2f3a; --line-soft:#242a34;
+  }
+}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:19px/1.66 var(--serif);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:54px 22px 96px}
+h1{ font:700 clamp(29px,4.4vw,41px)/1.12 var(--serif); color:var(--navy); letter-spacing:-.014em; text-wrap:balance; margin:0 0 .5rem; }
+h2{ font:700 clamp(21px,2.6vw,26px)/1.22 var(--serif); color:var(--navy); letter-spacing:-.01em; text-wrap:balance; margin:2.4rem 0 .75rem; }
+p{margin:0 0 1.15rem; color:var(--ink)}
+a{color:var(--accent); text-decoration-thickness:1px; text-underline-offset:2px; overflow-wrap:anywhere}
+a:hover{color:var(--navy)}
+em{font-style:italic}
+strong{font-weight:700; color:var(--navy)}
+
+.dateline{ font:italic 400 15.5px/1.55 var(--serif); color:var(--ink-mid); margin:0 0 1.9rem; padding-top:.9rem; position:relative; }
+.dateline::before{ content:""; position:absolute; top:0; left:0; width:52px; height:3px; background:var(--accent); }
+.dateline a{color:var(--accent)} .dateline a:hover{color:var(--navy)}
+
+.bio{ font:italic 400 15px/1.6 var(--serif); color:var(--ink-faint); margin:2.8rem 0 0; padding-top:1.1rem; border-top:1px solid var(--line); }
+
+/* Scored table */
+table.watch{ width:100%; border-collapse:collapse; margin:1.5rem 0 1.9rem; font-family:var(--sans); }
+table.watch th, table.watch td{ padding:11px 9px; border-bottom:1px solid var(--line); text-align:left; }
+table.watch thead th{ font:700 11px/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); border-bottom:2px solid var(--navy); vertical-align:bottom; }
+table.watch td{ font:400 16px/1.4 var(--serif); color:var(--ink) }
+table.watch td:first-child{ font-weight:600; color:var(--navy) }
+table.watch .num{ text-align:right; font-variant-numeric:tabular-nums; font-family:var(--mono); font-size:14px }
+table.watch tbody tr:last-child td{ border-bottom:none }
+
+/* Normal bullet list (e.g. the scorecard) */
+ul.bullets{ margin:1.15rem 0 1.5rem; padding:0; list-style:none; }
+ul.bullets li{ position:relative; padding:0 0 0 1.4rem; margin:0 0 .7rem; line-height:1.55; }
+ul.bullets li::before{ content:""; position:absolute; left:.2rem; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+
+/* Ordered list (shared template; unused here but kept for the series) */
+ol.ranks{ margin:1.2rem 0 1.4rem; padding:0; list-style:none; counter-reset:rank; columns:2; column-gap:40px; }
+@media (max-width:560px){ ol.ranks{columns:1} }
+ol.ranks li{ counter-increment:rank; position:relative; padding:7px 0 7px 42px; margin:0; border-bottom:1px solid var(--line-soft); break-inside:avoid; font-size:17px; }
+ol.ranks li::before{ content:counter(rank); position:absolute; left:0; top:7px; width:30px; text-align:right; font:700 13px/1.5 var(--mono); color:var(--accent); font-variant-numeric:tabular-nums; }
+
+code{ font-family:var(--mono); font-size:.86em; background:var(--accent-soft); color:var(--ink); padding:.08em .34em; border-radius:4px; overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>The model named all 12 playoff teams</h1>
+<p class="dateline"><em>Posted December 6, 2026. This scores the forecast <a href="/essays/cfp-prediction-2026-12-06">published here this morning</a>, 44 minutes before the selection show.</em></p>
+<p>The College Football Playoff committee named its field on Sunday. All 12 teams are the 12 a statistical model predicted that morning, including the two calls it flagged as the hardest: Boise State in, Alabama out.</p>
+<h2>The field, predicted and actual</h2>
+<table class="watch"><thead><tr><th>Seed</th><th class="num">Committee</th><th class="num">Model predicted</th></tr></thead><tbody><tr><td>1</td><td class="num">Georgia</td><td class="num">Georgia</td></tr><tr><td>2</td><td class="num">Utah</td><td class="num">Utah</td></tr><tr><td>3</td><td class="num">Notre Dame</td><td class="num">Wake Forest</td></tr><tr><td>4</td><td class="num">Wake Forest</td><td class="num">Notre Dame</td></tr><tr><td>5</td><td class="num">Texas</td><td class="num">Miami</td></tr><tr><td>6</td><td class="num">Tennessee</td><td class="num">Indiana</td></tr><tr><td>7</td><td class="num">Miami</td><td class="num">Texas</td></tr><tr><td>8</td><td class="num">BYU</td><td class="num">Tennessee</td></tr><tr><td>9</td><td class="num">Indiana</td><td class="num">Texas Tech</td></tr><tr><td>10</td><td class="num">Texas Tech</td><td class="num">BYU</td></tr><tr><td>11</td><td class="num">Iowa</td><td class="num">Iowa</td></tr><tr><td>12</td><td class="num">Boise State</td><td class="num">Boise State</td></tr></tbody></table>
+<ul class="bullets">
+  <li><strong>The field:</strong> 12 of 12 teams correct.</li>
+  <li><strong>First-round byes:</strong> the model named the same four teams for the top four seeds, with Notre Dame and Wake Forest the other way round.</li>
+  <li><strong>Exact seeds:</strong> Georgia, Utah, Iowa and Boise State.</li>
+  <li><strong>Top 25:</strong> 24 of 25 correct. The committee ranked Wisconsin 25th where the model had Boise State.</li>
+</ul>
+<h2>The two calls that mattered</h2>
+<p><strong>Boise State.</strong> The model gave Boise State the place reserved for the highest-ranked team from outside the Power conferences, at 42%, and said it might take that place from outside the committee's top 25. It did. Boise State is in the playoff and is not in the committee's final ranking. Its results this season would place it 14th.</p>
+<p>For the third ranking in a row, the committee's top 25 contains no team from outside the four Power conferences and Notre Dame. The model, which already marks these teams down by as much as the committee did over the previous 12 years, had at least one such team in its top 25 each time. The committee had none each time.</p>
+<p><strong>Alabama.</strong> The model had Alabama as the first team out, at 21%. Alabama is out. The committee ranked it 13th, one place behind USC, which is also out; the model had those two the other way round.</p>
+<h2>Where the model missed</h2>
+<table class="watch"><thead><tr><th>Team</th><th class="num">Model</th><th class="num">Committee</th></tr></thead><tbody><tr><td>Oklahoma</td><td class="num">20</td><td class="num">14</td></tr><tr><td>Ohio State</td><td class="num">16</td><td class="num">20</td></tr><tr><td>Indiana</td><td class="num">6</td><td class="num">9</td></tr><tr><td>Houston</td><td class="num">15</td><td class="num">18</td></tr><tr><td>Florida</td><td class="num">22</td><td class="num">19</td></tr></tbody></table>
+<p>Oklahoma is the season's most consistent miss. The committee has ranked it five or six places above the model in all three rankings.</p>
+<h2>What this does and does not show</h2>
+<p>A forecast that gets the field right has shown that the committee is predictable, not that it is fair. The model was built from the committee's own past rankings, so it reproduces whatever habits the committee has, good or bad. What the three forecasts add to the larger study is narrower. On the one question the study is about, the model erred in the same direction every time: it expected the committee to rank the best teams from the smaller conferences low, and the committee ranked them lower.</p>
+<h2>Still to come</h2>
+<p>This first score uses the final ranking and bracket as published by NCAA.com on Sunday afternoon. The comparison with the AP poll, the coaches' poll, ESPN's Football Power Index and the version of the model that ignores conference will be added here once the official scoring is complete.</p>
+<p>The prediction file and its fingerprint are <a href="https://gist.github.com/adamduhachek-tech/8b10241d6d07be726a94295ffe4e6fba" target="_blank" rel="noopener noreferrer">on GitHub</a>, timestamped 11:16 a.m. Eastern on December 6.</p>
+</main>
+</body>
+</html>

@@ -1,6 +1,34 @@
 {
-  "generatedAt": "2026-12-06T16:24:17.991Z",
+  "generatedAt": "2026-12-07T02:49:46.308Z",
   "essays": [
+    {
+      "slug": "cfp-score-2026-12-06",
+      "collection": "football",
+      "date": "December 6, 2026",
+      "title": "The model named all 12 playoff teams",
+      "snippet": "The College Football Playoff committee named its 12-team field, and all 12 are the teams a statistical model predicted that morning — including the two calls it flagged as hardest: Boise State in, Alabama out. The field: 12 of 12. The top 25: 24 of 25.",
+      "dataset": "CFP committee rankings, 2014–2025",
+      "construct": "model prediction vs actual committee rank",
+      "primaryViz": "scorecard",
+      "readMinutes": 2,
+      "subtopics": [],
+      "scope": [],
+      "sources": []
+    },
+    {
+      "slug": "cfp-conference-2026-12-06",
+      "collection": "football",
+      "date": "December 6, 2026",
+      "title": "On résumé, the committee puts the SEC two places ahead of the Big Ten. Against the betting market, it is the other way round.",
+      "snippet": "A model of the College Football Playoff committee's rankings puts SEC teams about two places above the Big Ten relative to their résumés — but measured against the betting market, the order reverses. Exploratory estimates, with no significance test, from a study of twelve seasons of committee rankings.",
+      "dataset": "CFP committee rankings, 2014–2025",
+      "construct": "conference effect on committee rank, vs résumé and market",
+      "primaryViz": "ranking",
+      "readMinutes": 14,
+      "subtopics": [],
+      "scope": [],
+      "sources": []
+    },
     {
       "slug": "cfp-prediction-2026-12-06",
       "collection": "football",
