@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Static assets served as-is (e.g. the self-contained book preview under
+    // public/football/book) are not project source and must not be linted.
+    "public/**",
   ]),
 ]);
 

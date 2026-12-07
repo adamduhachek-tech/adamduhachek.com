@@ -17,6 +17,20 @@
    "sources": []
   },
   {
+   "slug": "cfp-conference-2026-12-06",
+   "collection": "football",
+   "date": "December 6, 2026",
+   "title": "On résumé, the committee puts the SEC two places ahead of the Big Ten. Against the betting market, it is the other way round.",
+   "dek": "A model of the College Football Playoff committee's rankings puts SEC teams about two places above the Big Ten relative to their résumés — but measured against the betting market, the order reverses. Exploratory estimates, with no significance test, from a study of twelve seasons of committee rankings.",
+   "dataset": "CFP committee rankings, 2014–2025",
+   "construct": "conference effect on committee rank, vs résumé and market",
+   "primaryViz": "ranking",
+   "path": "cfp-conference-2026-12-06.html",
+   "subtopics": [],
+   "scope": [],
+   "sources": []
+  },
+  {
    "slug": "cfp-prediction-2026-12-06",
    "collection": "football",
    "date": "December 6, 2026",

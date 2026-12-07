@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On résumé, the committee puts the SEC two places ahead of the Big Ten. Against the betting market, it is the other way round.</title>
+<meta name="description" content="A model of the College Football Playoff committee's rankings puts SEC teams about two places above the Big Ten relative to their résumés — but measured against the betting market the order reverses. Exploratory estimates, with no significance test, from a study of twelve seasons of committee rankings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf8f4; --paper:#ffffff; --surface:#f3efe7;
+  --ink:#1b2130; --ink-mid:#495061; --ink-faint:#7b8398;
+  --navy:#16233f; --accent:#9b2335; --accent-soft:#f4e6e8; --gold:#b07c2e;
+  --line:#e7e2d6; --line-soft:#efeae0;
+  --serif:"Source Serif 4", Georgia, "Iowan Old Style", Cambria, "Times New Roman", serif;
+  --sans:system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --maxw:716px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14161c; --paper:#1b1e26; --surface:#22262f;
+    --ink:#e7e2d6; --ink-mid:#b9bfca; --ink-faint:#8b93a6;
+    --navy:#9fb2d4; --accent:#d96a78; --accent-soft:#3a2228; --gold:#d9b05e;
+    --line:#2a2f3a; --line-soft:#242a34;
+  }
+}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:19px/1.66 var(--serif);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:54px 22px 96px}
+h1{ font:700 clamp(27px,4vw,37px)/1.16 var(--serif); color:var(--navy); letter-spacing:-.014em; text-wrap:balance; margin:0 0 .5rem; }
+h2{ font:700 clamp(21px,2.6vw,26px)/1.22 var(--serif); color:var(--navy); letter-spacing:-.01em; text-wrap:balance; margin:2.4rem 0 .75rem; }
+p{margin:0 0 1.15rem; color:var(--ink)}
+a{color:var(--accent); text-decoration-thickness:1px; text-underline-offset:2px; overflow-wrap:anywhere}
+a:hover{color:var(--navy)}
+em{font-style:italic}
+strong{font-weight:700; color:var(--navy)}
+
+.dateline{ font:italic 400 15.5px/1.55 var(--serif); color:var(--ink-mid); margin:0 0 1.9rem; padding-top:.9rem; position:relative; }
+.dateline::before{ content:""; position:absolute; top:0; left:0; width:52px; height:3px; background:var(--accent); }
+.dateline a{color:var(--accent)} .dateline a:hover{color:var(--navy)}
+
+.bio{ font:italic 400 15px/1.6 var(--serif); color:var(--ink-faint); margin:2.8rem 0 0; padding-top:1.1rem; border-top:1px solid var(--line); }
+
+/* Registered-plan quotations: set apart, reproduced word for word */
+blockquote{ margin:1.5rem 0; padding:2px 0 2px 20px; border-left:3px solid var(--accent); }
+blockquote p{ margin:0; font:400 15.5px/1.6 var(--serif); color:var(--ink-mid); }
+blockquote p + p{ margin-top:.8rem }
+
+/* Data table */
+table.watch{ width:100%; border-collapse:collapse; margin:1.5rem 0 1.9rem; font-family:var(--sans); }
+table.watch th, table.watch td{ padding:11px 9px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+table.watch thead th{ font:700 11px/1.35 var(--mono); letter-spacing:.055em; text-transform:uppercase; color:var(--ink-faint); border-bottom:2px solid var(--navy); vertical-align:bottom; }
+table.watch td{ font:400 16px/1.4 var(--serif); color:var(--ink) }
+table.watch td:first-child{ font-weight:600; color:var(--navy) }
+table.watch .num{ text-align:right; font-variant-numeric:tabular-nums; font-family:var(--mono); font-size:14px }
+table.watch thead th.num{ text-align:right }
+table.watch tbody tr:last-child td{ border-bottom:none }
+
+/* Bullet lists (fine print, credits) */
+ul.bullets{ margin:1.15rem 0 1.5rem; padding:0; list-style:none; }
+ul.bullets li{ position:relative; padding:0 0 0 1.4rem; margin:0 0 .7rem; line-height:1.55; }
+ul.bullets li::before{ content:""; position:absolute; left:.2rem; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+
+/* Ordered list (shared template; unused here but kept for the series) */
+ol.ranks{ margin:1.2rem 0 1.4rem; padding:0; list-style:none; counter-reset:rank; columns:2; column-gap:40px; }
+@media (max-width:560px){ ol.ranks{columns:1} }
+ol.ranks li{ counter-increment:rank; position:relative; padding:7px 0 7px 42px; margin:0; border-bottom:1px solid var(--line-soft); break-inside:avoid; font-size:17px; }
+ol.ranks li::before{ content:counter(rank); position:absolute; left:0; top:7px; width:30px; text-align:right; font:700 13px/1.5 var(--mono); color:var(--accent); font-variant-numeric:tabular-nums; }
+
+code{ font-family:var(--mono); font-size:.86em; background:var(--accent-soft); color:var(--ink); padding:.08em .34em; border-radius:4px; overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>On résumé, the committee puts the SEC two places ahead of the Big Ten. Against the betting market, it is the other way round.</h1>
+<p class="dateline"><em>Posted December 6, 2026.</em></p>
+<p>A model of the College Football Playoff committee's rankings puts SEC teams about 1.2 places above what their résumés alone predict, and Big Ten teams about 0.7 places below. Set side by side, that is a difference of about two places.</p>
+<p>Two places sounds small. This study has now worked out what it amounted to. In the ten seasons of the four-team playoff, when 40 places were available, the model expects about one more SEC team in the field than it would if SEC teams were treated like the other Power conferences' teams. Run the same exercise for the Big Ten and the model expects about one fewer.</p>
+<p>That is half the story. Measured against betting-market ratings instead of résumés, both ranking estimates point the other way (the playoff figures were not redone against the market). Compared with the other Power conferences, the committee has ranked SEC teams about two places below where the market rates them, and Big Ten teams about one place above.</p>
+<p>Those two figures come from separate models, one for each conference, and cannot be added together. They are what a model expects, and the study's registered caution applies to every number in this article:</p>
+<blockquote><p>Exploratory point estimate; no test. A simulation check before release found that the planned test rejected true nulls 21% of the time when conferences differ persistently in ways the résumé does not capture. This number cannot separate the committee's treatment of a conference's name from such a difference.</p></blockquote>
+<h2>The conferences, side by side</h2>
+<p>Each row compares one conference with the other Power conferences. A plus sign means the model places that conference's teams better than their résumés predict, or expects more of them in the playoff than if they were treated like the other Power conferences' teams. A minus sign means the reverse. The study's files record these the other way round; the signs are flipped here so that plus always means better or more.</p>
+<p>The study's registered note on the playoff figures reads:</p>
+<blockquote><p>Only two seasons, 2024 and 2025, used the 12-team field; byes and home games exist only in those two seasons, and sums over all 12 seasons add ten 4-team fields to two 12-team fields. Top 8 and top 12 are rank bands, not playoff places: before 2024 only the top 4 played, and from 2024 the field is not the top 12. These are expected counts under the fitted model, set beside the same model with one conference's coefficient set to zero so that its Power teams are treated as the other Power conferences' teams are, pooled, with everything else held fixed. They are not counts of real teams. Differences between the two columns sum to zero across groups, and no group's figure is a gain or a loss. A team's row is the model's expectation for a team with that résumé and label, not what the committee would have done with that team; the fitted column does not reproduce the actual ranking. The scenarios for different conferences come from different models and are not added together. The model was fitted to these same rankings.</p></blockquote>
+<table class="watch"><thead><tr><th>Conference</th><th class="num">Ranking, against what its résumés predict (places)</th><th class="num">Model's expected teams in the four-team playoff, 2014 to 2023, against being treated like the other Power conferences' teams</th></tr></thead><tbody><tr><td>SEC</td><td class="num">+1.2</td><td class="num">+1.2</td></tr><tr><td>Pac-12 (through 2023)</td><td class="num">+0.8</td><td class="num">+0.2</td></tr><tr><td>Big 12</td><td class="num">−0.5</td><td class="num">−0.4</td></tr><tr><td>ACC</td><td class="num">−0.7</td><td class="num">−0.5</td></tr><tr><td>Big Ten</td><td class="num">−0.7</td><td class="num">−1.0</td></tr></tbody></table>
+<p>Each row comes from its own model, so the rows are not additive, and none is a count of real teams.</p>
+<p>Each figure below stands alone.</p>
+<table class="watch"><thead><tr><th>2024 and 2025 only</th><th class="num">Expected teams in the field</th><th class="num">Expected byes</th><th class="num">Expected home games</th></tr></thead><tbody><tr><td>SEC</td><td class="num">+0.8</td><td class="num">+0.2</td><td class="num">+0.4</td></tr><tr><td>Big Ten</td><td class="num">−0.2</td><td class="num">−0.1</td><td class="num">−0.1</td></tr></tbody></table>
+<h2>The cut line: nine finals, three disagreements</h2>
+<p>In 9 of the 12 seasons, the last team into the playoff and the first team left out came from different Power conferences. In 6 of those 9, the committee's order matched the order the résumé benchmark gives. In 3 it did not.</p>
+<table class="watch"><thead><tr><th>Season</th><th class="num">Last team in</th><th class="num">First team out</th></tr></thead><tbody><tr><td>2017</td><td class="num">Alabama (SEC)</td><td class="num">Ohio State (Big Ten)</td></tr><tr><td>2018</td><td class="num">Oklahoma (Big 12)</td><td class="num">Georgia (SEC)</td></tr><tr><td>2023</td><td class="num">Alabama (SEC)</td><td class="num">Florida State (ACC)</td></tr></tbody></table>
+<p>The study's registered note on this list reads:</p>
+<blockquote><p>A case is not evidence that the committee erred: the résumé benchmark omits everything the committee weighs that it does not measure, and 2020 résumé ranks are not label-free. The list shows only finals where the benchmark disagrees with the committee at the cut; the counts above give the finals where it agrees or ties, and those excluded because a team is not a Power team or both are of one conference. The definition was fixed with the public final rankings known.</p></blockquote>
+<h2>How this was measured</h2>
+<p>Researchers who study hiring send employers pairs of job applications that are identical except for the name at the top, and count who gets called back. This study borrows the idea. For every ranking the committee issued from 2014 through 2025, it records what each team had done to that point: wins and losses, the strength of its opponents, its best wins and worst losses, and how comfortably it won. A model then learns how the committee has turned those résumés into rankings, and asks whether a team's conference still moves it up or down once the résumé is accounted for.</p>
+<p>The study's main method was frozen before it ran. The conference, playoff and betting-market comparisons reported here were designed afterward, with the first result already known, and are labelled exploratory for that reason. A second program reproduced the figures; for the playoff simulation the second program starts from the first program's fitted values.</p>
+<h2>Why this is not a finding of favoritism</h2>
+<p>The SEC's commissioner, Greg Sankey, has argued that his league is the one being shortchanged. "The selection committee has to respect the difference, in my view," he said in July 2026, as the SEC moved to nine conference games. His point is that SEC teams play each other and collect losses that weaker schedules would spare them, so their records understate how good they are.</p>
+<p>A résumé test cannot settle that, because it takes the record as the measure. A formal test of these conference differences was planned and then not run, because in a simulation check it raised false alarms about one time in five when conferences differ in lasting ways that a résumé does not capture. So these are estimates with no test behind them. They describe what the committee did. They cannot tell the committee's treatment of a conference's name from lasting differences between conferences that résumés miss.</p>
+<h2>A second opinion from the betting market</h2>
+<p>There is one place where the study could check. A betting line is a forecast by people who lose money when they are wrong, so it measures how good a team is thought to be, not what it has accomplished.</p>
+<p>Earlier work in this study found that the committee ranks teams from the smaller conferences about eight places below their résumés. Measured against ratings built from closing betting lines over the same 12 seasons, the estimate is 0.4 of a place, with the committee placing Group of Five teams higher than their market rating implies. Under rules written in advance the result is "inconclusive": the test rejects only 26% to 30% of the time when the true gap is 1.2 positions. So the study did not find the committee to be harder on those teams than the market is, and it did not prove the two agree.</p>
+<p>One condition applies. The market itself rated those teams too high: they fell short of the point spread by about 1.1 points a game. So this comparison understates how much of the committee's gap the market explains.</p>
+<blockquote><p>p_ri is S-P1's p-value: the randomization test held its size in simulation (5.0%, 300 replications) but rejects only 26% to 30% of the time at a true gap of 1.2 positions and 58% at 2.4, so 'inconclusive' is the likelier reading for any true gap up to about two positions and is not agreement with the market. p_score is the score bootstrap, which failed its size check for this model (simulated size 26.3% at a nominal 5%); it is shown for the record and decides nothing. No interval is reported: the randomization interval covered the simulated truth 56% to 91% of the time. S-P1 is in the Market family and is never confirmatory. Every choice of 21.13 and 21.24 was fixed after H-A1's result was seen. From the second release of a season the market rating reflects lines set after committee rankings were public; S-P1(k=1) uses first releases only, 12 clusters.</p></blockquote>
+<h2>The major conferences against the market</h2>
+<p>The same check has now been run for the Power conferences, in two parts.</p>
+<p><strong>First, was the market right about each conference?</strong> If a conference's teams regularly beat the point spread, the market was rating them too low. If they fell short, too high. The figures are points per game against the closing spread, compared with the other Power conferences' teams, over 12 seasons (10 for the Pac-12).</p>
+<table class="watch"><thead><tr><th>Conference</th><th class="num">Against the spread, points per game</th></tr></thead><tbody><tr><td>Big 12</td><td class="num">+1.2</td></tr><tr><td>Big Ten</td><td class="num">+0.8</td></tr><tr><td>SEC</td><td class="num">0.0</td></tr><tr><td>Pac-12 (through 2023)</td><td class="num">−0.6</td></tr><tr><td>ACC</td><td class="num">−1.2</td></tr></tbody></table>
+<p>Over the whole period the SEC's figure rounds to zero. Its figures for the three periods the study splits the lines into do not: −0.5 points a game for 2014–2016, +1.0 for 2017–2022 and −1.0 for 2023–2025. A figure near zero does not show the market is unbiased for the SEC. Compared with the other Power conferences' teams, Big Ten and Big 12 teams did somewhat better than the market expected, and ACC teams somewhat worse; Pac-12 teams fell short too. With no test, none of these is shown to be more than noise. Every conference's figure changes sign at least once across the three periods, so they are reported and not read as trends.</p>
+<p><strong>Second, where does the committee rank each conference against its market rating?</strong> A plus sign means the committee ranks the conference's teams better than their market rating predicts, compared with the other Power conferences; a minus sign means worse. The study's files record these the other way round, as with the tables above.</p>
+<table class="watch"><thead><tr><th>Conference</th><th class="num">Against résumés (from above)</th><th class="num">Against market ratings, all 72 rankings</th><th class="num">Against market ratings, first ranking of each season</th></tr></thead><tbody><tr><td>SEC</td><td class="num">+1.2</td><td class="num">−2.0</td><td class="num">−1.0</td></tr><tr><td>Big Ten</td><td class="num">−0.7</td><td class="num">+0.9</td><td class="num">+0.5</td></tr><tr><td>Big 12</td><td class="num">−0.5</td><td class="num">+0.9</td><td class="num">+0.5</td></tr><tr><td>ACC</td><td class="num">−0.7</td><td class="num">+0.3</td><td class="num">+0.5</td></tr><tr><td>Pac-12 (through 2023)</td><td class="num">+0.8</td><td class="num">+0.6</td><td class="num">−0.3</td></tr></tbody></table>
+<p>Set the SEC beside the Big Ten and the difference is about two places in the SEC's direction against résumés, and about three places in the Big Ten's direction against the market. Using only the first ranking of each season, which is the cleaner sample because later betting lines were set after the committee's rankings were public, it is about one and a half.</p>
+<p>The first-ranking figures have no résumé counterpart and differ from the all-rankings figures, but twelve rankings are a small sample taken at a different point in the season, and the difference does not establish that the market follows the committee. The size words used here, such as "about", "near zero" and "somewhat", are descriptions chosen with the numbers in view; the study's plan set no cut-offs.</p>
+<p>The study's registered note on the first table reads:</p>
+<blockquote><p>Exploratory, written after the Release 2a, export and playoff results were seen; no test, no interval, no significance claim. Each figure compares one Power conference's teams with the other Power conferences' teams against the closing spread, with Group of Five, Notre Dame, other independent and Pac-12 2024–25 teams in columns of their own. The market is not a neutral measure of strength and may price some conferences or programs differently from their play. Era and season figures rest on few seasons, and a conference's figure rests on its games outside its own conference.</p></blockquote>
+<p>Its registered notes on the second table read:</p>
+<blockquote><p>Exploratory point estimate; no test. A simulation check before release found that the planned test rejected true nulls 21% of the time when conferences differ persistently in ways the résumé does not capture. This number cannot separate the committee's treatment of a conference's name from such a difference. That check was run with the résumé benchmark; none was run with the market benchmark.</p></blockquote>
+<blockquote><p>Exploratory, written after the Release 2a, export and playoff results were seen; no test, no interval, no significance claim. From the second release of each season, the betting lines were set after committee rankings were public, so the market rating may partly echo the committee; first-release figures are less exposed to this. The market is not a neutral measure of strength and may price some conferences or programs differently from their play. The Monte Carlo standard error measures simulation noise only.</p></blockquote>
+<h2>What the reversal means</h2>
+<p>For four of the five conferences, compared with the other Power conferences, the committee's ranking sits between the two yardsticks. SEC teams are ranked above what their records earn and below what the market thinks of them. Big Ten, Big 12 and ACC teams are ranked below their records and above the market's view. The Pac-12 is the exception: over all 72 rankings its teams are ranked above both, and less far above the market's view than above their records. Using only the first ranking of each season, its market figure has the opposite sign.</p>
+<p>That is a pattern Mr. Sankey's argument would produce. If SEC records understate how good SEC teams are, a committee that looked past records toward quality could rank them above their résumés and below their market rating. But it is not the only thing that would produce that pattern: a market that follows the committee's rankings would too, as the plan's reading below makes clear.</p>
+<p>The study's plan, written before the run, says what a reversal like this can and cannot show. It is consistent with the résumé estimates reflecting information the market prices and a résumé lacks. It is also consistent with the market following the committee. It does not show that the committee is neutral, and with no margin of error it does not show that any gap is zero.</p>
+<p>The plan also says how to read the two parts together. Big Ten and Big 12 teams beat the spread, so the market's own error goes the same way as the committee's departure from the market and accounts for part of their figures, in an amount the study does not estimate. ACC teams fell short of the spread, so the market's error goes the other way, and the ACC's figure understates how far the committee departs from the market. For the SEC, the spread check gives no reason to adjust the reading, subject to the limits above.</p>
+<p>So the two-place figure and the playoff team a decade remain the model's estimates of what the committee did. What has changed is the reading. Against the market, the SEC's estimate has the opposite sign. That lines up either with information the market prices and a résumé lacks, or with the market following the committee. The study cannot tell which, and neither shows why the committee ranked as it did.</p>
+<h2>The fine print</h2>
+<ul class="bullets">
+  <li>No margin of error is given for any figure, because no method of computing one passed the study's accuracy checks.</li>
+  <li>The playoff figures are what a model of the committee expects. They are not a claim about what the committee would have done.</li>
+  <li>For 2024 and 2025, "last team in" means the lowest-ranked team in the field without an automatic place.</li>
+  <li>The analysis covers 2014 through 2025. The 2026 season is held out and is being forecast week by week on this site.</li>
+</ul>
+<h2>Notes from the study's registered plan</h2>
+<p>These texts were fixed in the study's plan and are printed word for word.</p>
+<p><strong>On comparing committee ranks with résumé ranks.</strong> Exploratory and descriptive, added after the Release 2a results were seen. A difference between the committee's rank and the résumé benchmark's is not new evidence and not a test of any label: it includes everything the committee weighs that the benchmark does not, and conferences differ persistently in ways the résumé may not capture. The benchmark was fitted to these same committee rankings, so each difference is an in-sample residual. With the label terms set to zero, the means for Group of Five, Notre Dame and independent teams largely restate Release 1's estimate, and the means for Power conferences largely restate the Release 2a conference point estimates. The rows are selected on the committee's own rank and the benchmark's. 2020 (conference-only schedules) is not comparable with other seasons. Unranked teams are counted as 26, which compresses differences near the cut line. The market rank from the second release of a season uses lines set after committee rankings were public. No figure here is a test.</p>
+<p><strong>Credits.</strong></p>
+<ul class="bullets">
+  <li>committee_rank: the College Football Playoff committee's published rankings, taken unchanged from Wikipedia, '2014 NCAA Division I FBS football rankings' to '2025 NCAA Division I FBS football rankings' (Wikipedia contributors; enwiki-20260701 dump; revision ids and permalinks in export.json), licensed CC BY-SA 4.0, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">https://creativecommons.org/licenses/by-sa/4.0/</a>; this column is shared under the same licence. All other columns are derived outputs of this study. Data provided by CollegeFootballData.com. The committee's own website was not consulted.</li>
+  <li>Derived outputs of this study, computed from the committee's published rankings (as taken from Wikipedia for §21.25's Table 1) and from CollegeFootballData.com data. Data provided by CollegeFootballData.com. The committee's own website was not consulted.</li>
+  <li>last_in_committee_rank and first_out_committee_rank: the College Football Playoff committee's published final rankings, taken unchanged from Wikipedia, '2014 NCAA Division I FBS football rankings' to '2025 NCAA Division I FBS football rankings' (Wikipedia contributors; enwiki-20260701 dump; revision ids and permalinks in playoff.json), licensed CC BY-SA 4.0, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">https://creativecommons.org/licenses/by-sa/4.0/</a>; these two columns are shared under the same licence. Field membership and bid type from Wikipedia's College Football Playoff and bracket pages (revision ids in playoff.json; CC BY-SA 4.0). All other columns are derived outputs of this study. Data provided by CollegeFootballData.com. The committee's own website was not consulted.</li>
+</ul>
+<p class="bio"><em>Adam Duhachek is the Bielinski Family Faculty Scholar and Professor of Marketing at the University of Illinois Chicago, where he studies how reputation and brand shape judgment. He holds degrees from the University of Nebraska and Northwestern University, both Big Ten members, and is a Nebraska fan.</em></p>
+</main>
+</body>
+</html>
