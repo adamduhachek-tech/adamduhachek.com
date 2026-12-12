@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: RESEARCH_DESC,
 };
 
-const CV_PDF = "/Duhachek%20June%202026%20CV.pdf";
+const CV_PDF = "/Duhachek%20December%202026%20CV.pdf";
 
 /** Journal/outlet name — italic navy, like the print CV. */
 function J({ children }: { children: ReactNode }) {
@@ -43,9 +43,9 @@ interface Pub {
 }
 
 const PUBLICATIONS: Pub[] = [
-  { authors: "Hamby, Anne, Rebecca Krause-Galoni, §Adam Duhachek§ & Derek Rucker", year: "2026", title: "How storytelling modality affects transportation and storyteller persuasion", journal: "Journal of Consumer Psychology", rest: "." },
-  { authors: "Usman, Umair, TaeWoo Kim, Aaron Garvey & §Adam Duhachek§", year: "2026, forthcoming", title: "The Transition to Generative AI in Consumer Research: Moving Beyond Algorithm Aversion and the Road Ahead", journal: "Advancing Consumer Psychology", rest: "." },
-  { authors: "Sharifi, Shahin, Riza Casidy, Kiju Jung & §Adam Duhachek§", year: "2026", title: "When recovery discounts backfire: The role of political ideology in shaping post-recovery satisfaction", journal: "Journal of Retailing", rest: "." },
+  { authors: "Hamby, Anne, Rebecca Krause-Galoni, §Adam Duhachek§ & Derek Rucker", year: "2026", title: "How storytelling modality affects transportation and storyteller persuasion", journal: "Journal of Consumer Psychology", rest: " 36(3), 362–368." },
+  { authors: "Usman, Umair, §Adam Duhachek§, Aaron Garvey & TaeWoo Kim", year: "2026", title: "The Transition to Generative AI in Consumer Research: Moving Beyond Algorithm Aversion and the Road Ahead", journal: "Advancing Consumer Psychology", rest: ", 129–154." },
+  { authors: "Sharifi, Shahin, Riza Casidy, Kiju Jung & §Adam Duhachek§", year: "2026", title: "When recovery discounts backfire: The role of political ideology in shaping post-recovery satisfaction", journal: "Journal of Retailing", rest: " 102(3), 801–825." },
   { authors: "Kim, Tae Woo, Umair Usman, Aaron Garvey & §Adam Duhachek§", year: "2026", title: "From algorithm aversion to AI dependence: Deskilling, upskilling, and emerging addictions in the GenAI age", journal: "Consumer Psychology Review", rest: " 9(1), 142–164." },
   { authors: "Lu, Louise, Zakary L. Tormala & §Adam Duhachek§", year: "2025", title: "How AI sources can increase openness to opposing views", journal: "Scientific Reports", rest: " 15(1), 17170." },
   { authors: "McShane, Blakeley B., David Gal & §Adam Duhachek§", year: "2025", title: "Artificial intelligence and dichotomania", journal: "Judgment and Decision Making", rest: " 20, e23." },
@@ -55,28 +55,28 @@ const PUBLICATIONS: Pub[] = [
   { authors: "Kim, TaeWoo, Hyejin Lee, Michelle Yoosun Kim, SunAh Kim & §Adam Duhachek§", year: "2023", title: "AI Increases Unethical Consumer Behavior Due to Reduced Anticipatory Guilt", journal: "Journal of the Academy of Marketing Science", rest: " 51(4), 785–801." },
   { authors: "Garvey, Aaron, Tae Woo Kim & §Adam Duhachek§", year: "2023", title: "Bad News? Send an AI. Good News? Send a Human", journal: "Journal of Marketing", rest: " 87(1), 10–25.", badge: "H. Paul Root Award finalist" },
   { authors: "Kim, Tae Woo, Li Jiang, §Adam Duhachek§, Hyejin Lee & Aaron Garvey", year: "2022", title: "Do You Mind If I Ask You a Personal Question? How AI Service Agents Alter Consumer Self-Disclosure", journal: "Journal of Service Research", rest: " 25(4), 649–666." },
-  { authors: "Kim, Tae Woo & §Adam Duhachek§", year: "2022", title: "AI and Consumer Behavior", journal: "Cambridge Handbook of Consumer Psychology", rest: "." },
+  { authors: "Kim, Tae Woo & §Adam Duhachek§", year: "2023", title: "Artificial Intelligence and Consumer Psychology", journal: "Cambridge Handbook of Consumer Psychology", rest: ", 247–270." },
   { authors: "Kim, TaeWoo, §Adam Duhachek§, Kelly Herd & SunAh Kim", year: "2022", title: "Toward a Goal-Based Paradigm of Contagion", journal: "European Journal of Marketing", rest: " 56(8), 2105–2137." },
-  { authors: "Casidy, Riza, §Adam Duhachek§, Vishal Singh & Ali Tammadoni", year: "2021", title: "Religious Belief, Religious Priming and Negative Word of Mouth", journal: "Journal of Marketing Research", rest: " 58(4), 762–781." },
+  { authors: "Casidy, Riza, §Adam Duhachek§, Vishal Singh & Ali Tamaddoni", year: "2021", title: "Religious Belief, Religious Priming and Negative Word of Mouth", journal: "Journal of Marketing Research", rest: " 58(4), 762–781." },
   { authors: "Kim, Tae Woo, §Adam Duhachek§, Pablo Briñol & Richard E. Petty", year: "2021", title: "How Posting Online Reviews Can Influence the Poster’s Evaluations", journal: "Personality and Social Psychology Bulletin", rest: " 47(9), 1401–1413." },
   { authors: "Kim, Tae Woo & §Adam Duhachek§", year: "2020", title: "Artificial Intelligence and Persuasion: A Construal Level Account", journal: "Psychological Science", rest: " 31(4), 363–380." },
   { authors: "Kim, Claire, Dahee Han, §Adam Duhachek§ & Zakary Tormala", year: "2018", title: "Political Identity, Preference, and Persuasion", journal: "Social Influence", rest: " 13(4), 177–191." },
-  { authors: "Kelting, Katie, §Adam Duhachek§ & Kimberly Whitler", year: "2017", title: "Copycat Private Labels Improve the Consumer Shopping Experience: A Fluency Explanation", journal: "Journal of the Academy of Marketing Science", rest: " 45(4), 569–585." },
+  { authors: "Kelting, Katie, §Adam Duhachek§ & Kimberly Whitler", year: "2017", title: "Can Copycat Private Labels Improve the Consumer’s Shopping Experience? A Fluency Explanation", journal: "Journal of the Academy of Marketing Science", rest: " 45(4), 569–585." },
   { authors: "Han, DaHee, Ashok K. Lalwani & §Adam Duhachek§", year: "2017", title: "Power Distance Belief, Power and Charitable Giving", journal: "Journal of Consumer Research", rest: " 44(1), 182–195." },
   { authors: "Han, DaHee, §Adam Duhachek§ & Nidhi Agrawal", year: "2016", title: "Coping and Construal Level Matching Drives Health Message Effectiveness via Response Efficacy or Self-Efficacy Enhancement", journal: "Journal of Consumer Research", rest: " 43, 429–447." },
   { authors: "Achar, Chethana, Jane So, Nidhi Agrawal & §Adam Duhachek§", year: "2016", title: "What We Feel and Why We Buy: The Influence of Emotions on Consumer Decision Making", journal: "Current Opinion in Psychology", rest: " 10, 166–170." },
   { authors: "Han, DaHee, §Adam Duhachek§ & Derek D. Rucker", year: "2015", title: "Distinct Threats, Common Remedies: How Consumers Cope with Psychological Threat", journal: "Journal of Consumer Psychology", rest: " 25(4), 531–545.", badge: "Park Young Contributor Award" },
   { authors: "So, Jane, Chethana Achar, DaHee Han, Nidhi Agrawal, §Adam Duhachek§ & Durairaj Maheswaran", year: "2015", title: "The Psychology of Appraisal: Specific Emotions and Decision-Making", journal: "Journal of Consumer Psychology", rest: " 25(3), 359–371." },
   { authors: "Han, DaHee, §Adam Duhachek§ & Nidhi Agrawal", year: "2015", title: "Coping Research in the Broader Perspective: Emotions, Threats, Mindsets and More", journal: "Cambridge Handbook of Consumer Psychology", rest: ", 282–308." },
-  { authors: "Han, DaHee, §Adam Duhachek§ & Nidhi Agrawal", year: "2014", title: "When Emotions Shape Construal: The Case of Guilt and Shame", journal: "Journal of Consumer Research", rest: " 41(4), 1047–1064." },
+  { authors: "Han, DaHee, §Adam Duhachek§ & Nidhi Agrawal", year: "2014", title: "Emotions Shape Decisions through Construal Level: The Case of Guilt and Shame", journal: "Journal of Consumer Research", rest: " 41(4), 1047–1064." },
   { authors: "Poor, Morgan, §Adam Duhachek§ & H. Shanker Krishnan", year: "2013", title: "How Images of Other Consumers Influence Subsequent Taste Perceptions", journal: "Journal of Marketing", rest: " 77(6), 124–139." },
   { authors: "Agrawal, Nidhi, DaHee Han & §Adam Duhachek§", year: "2013", title: "Emotional Agency Appraisals Influence Responses to Preference Inconsistent Information", journal: "Organizational Behavior and Human Decision Processes", rest: " 120(1), 87–97." },
   { authors: "§Duhachek, Adam§, Nidhi Agrawal & DaHee Han", year: "2012", title: "Guilt Versus Shame: Coping, Fluency, and Framing in the Effectiveness of Responsible Drinking Messages", journal: "Journal of Marketing Research", rest: " 49(6), 928–941." },
   { authors: "Poor, Morgan, §Adam Duhachek§ & H. Shanker Krishnan", year: "2012", title: "The Moderating Role of Emotional Differentiation on Satiation", journal: "Journal of Consumer Psychology", rest: " 22(4), 507–519." },
-  { authors: "Agrawal, Nidhi & §Adam Duhachek§", year: "2010", title: "Emotional Compatibility and the Effectiveness of Anti-Drinking Messages", journal: "Journal of Marketing Research", rest: " 47(2), 263–273." },
+  { authors: "Agrawal, Nidhi & §Adam Duhachek§", year: "2010", title: "Emotional Compatibility and the Effectiveness of Antidrinking Messages", journal: "Journal of Marketing Research", rest: " 47(2), 263–273." },
   { authors: "§Duhachek, Adam§ & Katie Kelting", year: "2009", title: "Coping Repertoire: Integrating a New Conceptualization of Coping with Transactional Theory", journal: "Journal of Consumer Psychology", rest: " 19(3), 473–485." },
   { authors: "Oakley, James, §Adam Duhachek§, Bala Balachander & S. Sriram", year: "2008", title: "Order of Entry and the Moderating Role of Comparison Brands in Brand Extension Evaluation", journal: "Journal of Consumer Research", rest: " 34(5), 706–712." },
-  { authors: "§Duhachek, Adam§", year: "2008", title: "Summing up the State of Coping Research: Prescriptions and Prospects for Consumer Research", journal: "Consumer Behavior Handbook", rest: ", 1057–1077." },
+  { authors: "§Duhachek, Adam§", year: "2008", title: "Summing up the State of Coping Research: Prescriptions and Prospects for Consumer Research", journal: "Handbook of Consumer Psychology", rest: ", 1057–1077." },
   { authors: "§Duhachek, Adam§, Shuoyang Zhang & H. Shanker Krishnan", year: "2007", title: "Anticipated Group Interaction: Coping with Valence Asymmetries in Attitude Shift", journal: "Journal of Consumer Research", rest: " 34(3), 395–405." },
   { authors: "§Duhachek, Adam§ & James L. Oakley", year: "2007", title: "Mapping the Hierarchical Structure of Coping: Unifying Empirical and Theoretical Perspectives", journal: "Journal of Consumer Psychology", rest: " 17(3), 218–233." },
   { authors: "Oakley, James L., Dawn Iacobucci & §Adam Duhachek§", year: "2006", title: "Multi-level Hierarchical Linear Models and Marketing: This is not Your Advisor’s OLS Model", journal: "Review of Marketing Research", rest: ", Wiley." },
@@ -89,7 +89,7 @@ const PUBLICATIONS: Pub[] = [
   { authors: "Iacobucci, Dawn, Doug Grisaffe, §Adam Duhachek§ & Alberto Marcati", year: "2003", title: "FAC-SEM: A Methodology for Modeling Factorial Structural Equations Models", journal: "Journal of Service Research", rest: " 6(1), 3–23." },
   { authors: "Iacobucci, Dawn & §Adam Duhachek§", year: "2003", title: "Advancing Alpha: Measuring Reliability with Confidence", journal: "Journal of Consumer Psychology", rest: " 13(4), 478–487." },
   { authors: "Novak, Tom, Donna Hoffman & §Adam Duhachek§", year: "2003", title: "The Influence of Goal-Directed and Experiential Activities on Online Flow Experiences", journal: "Journal of Consumer Psychology", rest: " 13(1–2), 3–16." },
-  { authors: "Hopkins, Nigel, §Adam Duhachek§ & Dawn Iacobucci", year: "2003", title: "Decision Guidance Systems", journal: "Kellogg on Interactive Marketing", rest: ", 208–225." },
+  { authors: "Hopkins, Nigel, §Adam Duhachek§ & Dawn Iacobucci", year: "2003", title: "Decision Guidance Systems", journal: "Kellogg on Integrated Marketing", rest: ", 208–225." },
   { authors: "Iacobucci, Dawn, Bobby J. Calder, Edward Malthouse & §Adam Duhachek§", year: "2003", title: "Psychological, Marketing, Physical, and Sociological Factors Affecting Attitudes and Behavioral Intentions for Customers Resisting the Purchase of an Embarrassing Product", journal: "Advances in Consumer Research", rest: " 30, 236–240." },
   { authors: "Kozinets, Robert, John F. Sherry Jr., Benet DeBerry-Spence, §Adam Duhachek§, Krittinee Nuttavuthisit & Diana Storm", year: "2002", title: "Themed Flagship Brand Stores in the New Millennium: Theory, Practice, Prospects", journal: "Journal of Retailing", rest: " 78(1), 17–29.", badge: "Davidson Award honorable mention" },
   { authors: "Iacobucci, Dawn, Bobby J. Calder, Edward Malthouse & §Adam Duhachek§", year: "2002", title: "Did You Hear? Consumers Tune in to Multimedia Marketing", journal: "Marketing Health Services", rest: " 22, 16–20." },
@@ -216,10 +216,12 @@ export default function ResearchPage() {
             </p>
             <ul>
               <li>
-                Recent courses: Marketing Analytics (M468), Consumer Behavior
-                (M461), and a Consumer Behavior doctoral seminar (M594) at UIC;
-                Consumer Behavior, Advertising Strategy, Marketing Principles, and
-                Research Methods at Indiana University.
+                Recent courses: Consumer Market Behavior (MKTG 561) and Marketing
+                Research I (MKTG 563) in the online M.S. in Marketing, Marketing
+                Analytics (M468), Consumer Behavior (M461), and a Consumer Behavior
+                doctoral seminar (M594) at UIC; Consumer Behavior, Advertising
+                Strategy, Marketing Principles, and Research Methods at Indiana
+                University.
               </li>
               <li>
                 Six doctoral dissertations chaired or co-chaired; numerous
@@ -228,8 +230,9 @@ export default function ResearchPage() {
             </ul>
 
             <p className="muted" style={{ marginTop: 18 }}>
-              The complete vita — including 70+ conference presentations and full
-              university service — is in the{" "}
+              The complete vita — including 70+ conference presentations, 50+
+              invited talks, full university service, and media coverage — is in
+              the{" "}
               <a href={CV_PDF} target="_blank" rel="noopener">
                 PDF curriculum vitae
               </a>
