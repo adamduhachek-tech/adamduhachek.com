@@ -53,23 +53,23 @@ export default function AboutPage() {
         <div className="wrap">
           <section>
             <p className="lede">
-              I study how consumers think, feel, and decide — with a current
-              focus on how people respond to artificial intelligence, how emotion
-              and coping shape judgment, and how political ideology and well-being
-              show up in the marketplace.
+              I am a consumer psychologist who studies how people think, feel,
+              and decide in the marketplace. My current work focuses on how
+              consumers respond to artificial intelligence: when they trust it,
+              when they resist it, and how it changes their own judgment. Across
+              my career I have also studied how emotion and coping shape
+              decisions, and how political ideology and well-being show up in
+              consumer behavior.
             </p>
             <p>
               I am the Bielinski Family Faculty Scholar and Professor of Marketing
-              at the University of Illinois Chicago. I earned my Ph.D. at the
-              Kellogg School of Management at Northwestern University, and before
-              joining UIC I was the Nestlé-Hustad Professor of Marketing at
-              Indiana University. My work appears in the{" "}
-              <em>Journal of Consumer Research</em>,{" "}
-              <em>Journal of Marketing</em>, <em>Journal of Marketing Research</em>
-              , <em>Journal of Consumer Psychology</em>, and{" "}
-              <em>Psychological Science</em>, among others, and I have served on
-              the editorial boards of the <em>Journal of Consumer Research</em>{" "}
-              and the <em>Journal of Consumer Psychology</em>.
+              at the University of Illinois Chicago, and Stanford University has
+              named me among the top 2% of scientists worldwide. Before joining
+              UIC, I was the Nestlé-Hustad Professor of Marketing at Indiana
+              University. I earned my Ph.D. at Northwestern University&rsquo;s
+              Kellogg School of Management. I have served on the editorial boards
+              of leading consumer research journals, and I have held visiting and
+              honorary appointments at the University of Sydney.
             </p>
             <div
               className="chips"
