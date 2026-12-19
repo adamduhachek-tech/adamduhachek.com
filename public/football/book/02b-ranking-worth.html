@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Who decides what a ranking is worth – The Committee Gap</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./03-data.html" rel="next">
+<link href="./02-committee.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-eb72c8c7634f96230fde4180da2be9cb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="assets/book.css">
+<link rel="stylesheet" href="assets/preview.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-complaint.html">The question</a></li><li class="breadcrumb-item"><a href="./02b-ranking-worth.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Who decides what a ranking is worth</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">The Committee Gap</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Full edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">The question</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-complaint.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The complaint</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-committee.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">How the committee works</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02b-ranking-worth.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Who decides what a ranking is worth</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The data</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">The method</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Fixing the method first</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">What the record shows</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-gap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The Group of Five gap</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-earned.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Could an impartial committee produce a gap?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-power-conferences.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The SEC, the Big Ten and the playoff places</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-market.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The betting market</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-twelve-seasons.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">What 12 seasons can’t tell you</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">This season</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-sec-ninth-game.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The SEC’s ninth game</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-predicting-live.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Predicting the committee live</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-case-by-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Case by case</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Limits</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Limits and what’s next</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./a1-how-made.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">How this study was made</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./a2-plan-log-deviations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">The plan, the decisions log, and the list of deviations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#to-2023-four-teams-seeds-equal-ranks" id="toc-to-2023-four-teams-seeds-equal-ranks" class="nav-link active" data-scroll-target="#to-2023-four-teams-seeds-equal-ranks"><span class="header-section-number">3.1</span> 2014 to 2023: four teams, seeds equal ranks</a></li>
+  <li><a href="#champions-first" id="toc-champions-first" class="nav-link" data-scroll-target="#champions-first"><span class="header-section-number">3.2</span> 2024: champions first</a></li>
+  <li><a href="#straight-seeding" id="toc-straight-seeding" class="nav-link" data-scroll-target="#straight-seeding"><span class="header-section-number">3.3</span> 2025: straight seeding</a></li>
+  <li><a href="#named-conferences" id="toc-named-conferences" class="nav-link" data-scroll-target="#named-conferences"><span class="header-section-number">3.4</span> 2026: named conferences</a></li>
+  <li><a href="#from-2027-twenty-four-teams" id="toc-from-2027-twenty-four-teams" class="nav-link" data-scroll-target="#from-2027-twenty-four-teams"><span class="header-section-number">3.5</span> From 2027: twenty-four teams</a></li>
+  <li><a href="#the-four-eras-side-by-side" id="toc-the-four-eras-side-by-side" class="nav-link" data-scroll-target="#the-four-eras-side-by-side"><span class="header-section-number">3.6</span> The four eras side by side</a></li>
+  <li><a href="#what-was-not-checked" id="toc-what-was-not-checked" class="nav-link" data-scroll-target="#what-was-not-checked"><span class="header-section-number">3.7</span> What was not checked</a></li>
+  <li><a href="#sec-ranking-worth-study" id="toc-sec-ranking-worth-study" class="nav-link" data-scroll-target="#sec-ranking-worth-study"><span class="header-section-number">3.8</span> Why this matters for the study</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-complaint.html">The question</a></li><li class="breadcrumb-item"><a href="./02b-ranking-worth.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Who decides what a ranking is worth</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ranking-worth" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Who decides what a ranking is worth</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The committee does one thing. It ranks 25 teams. What a place in that ranking is worth is decided by someone else. Today that is the playoff’s management committee, which the playoff describes as “comprised of the 10 FBS conference commissioners and the Director of Athletics at the University of Notre Dame”.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> A board of university presidents and chancellors has authority over budgets, policies and operating guidelines.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>Chapter 2 described what the committee is asked to do and how it votes. This chapter is about the next step: the rules that turn a ranking into a bracket. Those rules decide which ranked teams get in, which get a bye, meaning they skip the first round, and which play at home. They have changed in each season since the field grew from four teams to twelve.</p>
+<p>It helps to be exact about what the sources show. The 2025 rule was set by a vote of the management committee, and the 2026 rule was announced by it.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> <a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> For the four-team seasons and for 2024, the sources read for this chapter describe who governs the playoff now, not who wrote those rules. This chapter does not say who set them.</p>
+<p>Two words recur. A <em>seed</em> is a team’s place in the bracket: it decides whom a team plays, and where. An <em>at-large</em> place is one not reserved for a conference champion; it goes to the highest-ranked teams left over.</p>
+<section id="to-2023-four-teams-seeds-equal-ranks" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="to-2023-four-teams-seeds-equal-ranks"><span class="header-section-number">3.1</span> 2014 to 2023: four teams, seeds equal ranks</h2>
+<p>From 2014 to 2023 the field was the committee’s top four, and the bracket followed the ranking. No.&nbsp;1 played No.&nbsp;4, and No.&nbsp;2 played No.&nbsp;3.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> The semifinals rotated among six bowls on a three-year cycle, in the pairs Rose and Sugar, Orange and Cotton, Fiesta and Peach.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<p>The one place where a seed did more than set the pairing was the site. The No.&nbsp;1 seed’s semifinal was placed so that it would not play in a “road” environment.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> The exact wording of that rule in the playoff’s own protocol was not checked.</p>
+<p>So in this era a team’s rank was its seed, and a team from a smaller conference reached the playoff only by being ranked in the top four. The author’s notes record a further rule for these seasons, a major-bowl place for the best-ranked champion from the smaller conferences; as in Chapter 2, it has not been checked against a source, and this chapter does not rely on it.</p>
+<p><strong>A worked example.</strong> In the 2021 season, the American Athletic Conference’s champion was selected for the four-team field. CBS Sports called it “the first Group of Five team in history to compete in the playoff”.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> That is the sense in which it was a first. An independent had been selected in an earlier season, so it would be wrong to say that no team from outside the major conferences had made the field before.</p>
+</section>
+<section id="champions-first" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="champions-first"><span class="header-section-number">3.2</span> 2024: champions first</h2>
+<p>When the field grew to twelve, the first rules put conference champions ahead of the ranking. The five highest-ranked conference champions received places, and the last seven went to the highest-ranked at-large teams.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> The top four seeds had to be conference champions, and those four received first-round byes.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> <a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> The other eight teams took seeds 5 to 12. “Seeds 5-8 will host first-round games on campus”, NBC Sports reported.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> A champion ranked outside the top 12 “slides in as the No.&nbsp;12 seed”.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> There was no reseeding after any round.<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a></p>
+<p>Under these rules the one independent was “ineligible to receive a top four seed”, and so could not get a bye however high it was ranked.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> How the quarterfinal bowls were assigned to the top seeds in 2024 was not checked.</p>
+<p><strong>A worked example.</strong> In the final 2024 ranking, seed and rank came apart. The four seeds with byes went to the champions ranked 1st, 2nd, 9th and 12th.<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> The Mountain West’s champion, ranked 9th, was the No.&nbsp;3 seed, and the Big 12’s champion, ranked 12th, was the No.&nbsp;4 seed.<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a> The teams ranked 3rd and 4th, from the SEC and the Big Ten, played first-round games as the No.&nbsp;5 and No.&nbsp;6 seeds.<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> The ACC’s champion, ranked 16th, took the 12th seed.<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a> The team ranked 11th, from the SEC, was left out, and the last at-large seed, the 11th, went to the team ranked 10th, from the ACC.<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a> The independent ranked 5th was seeded 7th and hosted a first-round game.<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a> In this one season the rules, not the ranking, gave a team from outside the major conferences a top-four seed.</p>
+</section>
+<section id="straight-seeding" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="straight-seeding"><span class="header-section-number">3.3</span> 2025: straight seeding</h2>
+<p>On 22 May 2025 the management committee “voted unanimously” to change seeding and byes for the 2025 season.<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a> Access did not change: the five highest-ranked conference champions kept a guaranteed place.<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a> What changed was the bracket. The four highest-ranked champions no longer got byes; the bracket was “seeded directly based on the final ranking”, and the top four ranked teams got byes, champions or not.<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a> A champion among the five ranked outside the top 12 “would move up to the 12th seed, 11th seed, etc.”<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a></p>
+<p>The release also set the bowls for that season. The four highest-ranked teams were placed in quarterfinal bowls in ranking order, taking account of existing contracts with the bowls, and the No.&nbsp;1 seed received preferential placement by geography for its semifinal site.<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a></p>
+<p>Rich Clark, the playoff’s executive director, gave the reason. The change, he said, would “continue to allow guaranteed access to the Playoff by rewarding teams for winning their conference championship”.<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a> It would also, in his account, let the bracket reflect the best performance on the field across the whole regular season.<a href="#fn28" class="footnote-ref" id="fnref28" role="doc-noteref"><sup>28</sup></a></p>
+<p>For a smaller conference’s champion the change had two sides. It kept its place in the field. It lost any route to a bye that did not run through the committee’s own top four. From 2025, where the committee ranked such a team decided its seed.</p>
+<p><strong>A worked example.</strong> In 2025 the five automatic places went to the champions of the Big Ten, the SEC, the Big 12, the American and the Sun Belt.<a href="#fn29" class="footnote-ref" id="fnref29" role="doc-noteref"><sup>29</sup></a> <a href="#fn30" class="footnote-ref" id="fnref30" role="doc-noteref"><sup>30</sup></a> Two came from the smaller conferences. The American’s champion, ranked 20th, was seeded 11th, and the Sun Belt’s champion, ranked 24th, was seeded 12th.<a href="#fn31" class="footnote-ref" id="fnref31" role="doc-noteref"><sup>31</sup></a> <a href="#fn32" class="footnote-ref" id="fnref32" role="doc-noteref"><sup>32</sup></a> The ACC’s champion, a five-loss team, was not among the five highest-ranked champions and missed the field; CBS Sports called the ACC the first Power Four league to have its champion miss.<a href="#fn33" class="footnote-ref" id="fnref33" role="doc-noteref"><sup>33</sup></a> The independent ranked 11th was left out, and the team ranked 10th took the last at-large place.<a href="#fn34" class="footnote-ref" id="fnref34" role="doc-noteref"><sup>34</sup></a> <a href="#fn35" class="footnote-ref" id="fnref35" role="doc-noteref"><sup>35</sup></a> The four byes went to the teams ranked 1st to 4th.<a href="#fn36" class="footnote-ref" id="fnref36" role="doc-noteref"><sup>36</sup></a></p>
+</section>
+<section id="named-conferences" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="named-conferences"><span class="header-section-number">3.4</span> 2026: named conferences</h2>
+<p>On 23 January 2026 the management committee announced that the field would stay at twelve teams for the next season, with the Power Four conference champions guaranteed places.<a href="#fn37" class="footnote-ref" id="fnref37" role="doc-noteref"><sup>37</sup></a> The playoff’s format page sets out the rule.<a href="#fn38" class="footnote-ref" id="fnref38" role="doc-noteref"><sup>38</sup></a> Four automatic places go to the champions of the ACC, the Big Ten, the Big 12 and the SEC, by name. One goes to the “Highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12 or Sun Belt”.<a href="#fn39" class="footnote-ref" id="fnref39" role="doc-noteref"><sup>39</sup></a> Notre Dame “receives an automatic bid if it is ranked in the CFP Top 12 on Selection Day”.<a href="#fn40" class="footnote-ref" id="fnref40" role="doc-noteref"><sup>40</sup></a> The rest are at-large places.</p>
+<p>The word on the format page is team, not champion. NCAA.com’s guide reads it the same way: the place goes to the highest-ranked of those teams whether or not it won its conference.<a href="#fn41" class="footnote-ref" id="fnref41" role="doc-noteref"><sup>41</sup></a> ESPN’s January report described the place as going to a conference champion, which differs from the rule as the playoff now prints it.<a href="#fn42" class="footnote-ref" id="fnref42" role="doc-noteref"><sup>42</sup></a> If no team from those six conferences is in the top 25, the committee’s protocol says the committee will identify the highest-ranked of them.<a href="#fn43" class="footnote-ref" id="fnref43" role="doc-noteref"><sup>43</sup></a></p>
+<p>Seeding follows the ranking, with one exception. “Any automatic qualifiers ranked outside the top 12 will be placed in order at the bottom of the seeding.”<a href="#fn44" class="footnote-ref" id="fnref44" role="doc-noteref"><sup>44</sup></a> Seeds 1 to 4 receive byes. In the first round 5 hosts 12, 6 hosts 11, 7 hosts 10 and 8 hosts 9, at the higher seed’s home stadium.<a href="#fn45" class="footnote-ref" id="fnref45" role="doc-noteref"><sup>45</sup></a></p>
+<p>The top seeds now choose their bowls. The No.&nbsp;1 seed selects its quarterfinal bowl site and the semifinal site it would advance to; No.&nbsp;2 and then No.&nbsp;3 select from what remains, and No.&nbsp;4 is assigned the last.<a href="#fn46" class="footnote-ref" id="fnref46" role="doc-noteref"><sup>46</sup></a> The bracket is fixed: No.&nbsp;1 meets the winner of 8 against 9, No.&nbsp;4 the winner of 5 against 12, No.&nbsp;2 the winner of 7 against 10, and No.&nbsp;3 the winner of 6 against 11.<a href="#fn47" class="footnote-ref" id="fnref47" role="doc-noteref"><sup>47</sup></a> There are “no modifications made to avoid rematches”, and the bracket “will remain in effect throughout the CFP (i.e., no re-seeding)”.<a href="#fn48" class="footnote-ref" id="fnref48" role="doc-noteref"><sup>48</sup></a></p>
+<p><strong>A worked example.</strong> This is a published outcome from selection day, 6 December 2026, not the study’s data; the study’s own 2026 data are held out. Seeds 1 to 11 went to the teams ranked 1st to 11th, in order.<a href="#fn49" class="footnote-ref" id="fnref49" role="doc-noteref"><sup>49</sup></a> The 12th seed went to a team from the six named conferences that was not in the committee’s top 25.<a href="#fn50" class="footnote-ref" id="fnref50" role="doc-noteref"><sup>50</sup></a> The first two teams out were the teams ranked 12th and 13th.<a href="#fn51" class="footnote-ref" id="fnref51" role="doc-noteref"><sup>51</sup></a> Under the rule, that team was the highest-ranked of the six conferences’ teams, though it was not in the committee’s published top 25.</p>
+</section>
+<section id="from-2027-twenty-four-teams" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="from-2027-twenty-four-teams"><span class="header-section-number">3.5</span> From 2027: twenty-four teams</h2>
+<p>On 9 November 2026 the management committee approved a field of 24 teams from the 2027–28 season; this season’s playoff stays at twelve.<a href="#fn52" class="footnote-ref" id="fnref52" role="doc-noteref"><sup>52</sup></a> Four places go to the champions of the ACC, the Big Ten, the Big 12 and the SEC, by name. One goes to “the highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12, OR Sun Belt”. The other 19 go to “the 19 highest-ranked remaining teams” in the committee’s final ranking.<a href="#fn53" class="footnote-ref" id="fnref53" role="doc-noteref"><sup>53</sup></a> Seeds 1 to 8 receive first-round byes and each hosts a second-round game on campus; seeds 9 to 16 host seeds 17 to 24 in the first round, so the first two rounds are played on the higher seed’s campus.<a href="#fn54" class="footnote-ref" id="fnref54" role="doc-noteref"><sup>54</sup></a> The announcement gives Notre Dame no place of its own, and the Associated Press reported that its guarantee under the twelve-team format does not carry over.<a href="#fn55" class="footnote-ref" id="fnref55" role="doc-noteref"><sup>55</sup></a> The announcement does not say how seeds are assigned. No season has been played under this format, so it is not in the table below; Chapter 14 describes what it means for the plan for 2027.</p>
+</section>
+<section id="the-four-eras-side-by-side" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="the-four-eras-side-by-side"><span class="header-section-number">3.6</span> The four eras side by side</h2>
+<p>The table brings the rules together. Sources are those cited in each section above.<a href="#fn56" class="footnote-ref" id="fnref56" role="doc-noteref"><sup>56</sup></a> <a href="#fn57" class="footnote-ref" id="fnref57" role="doc-noteref"><sup>57</sup></a> <a href="#fn58" class="footnote-ref" id="fnref58" role="doc-noteref"><sup>58</sup></a> <a href="#fn59" class="footnote-ref" id="fnref59" role="doc-noteref"><sup>59</sup></a> <a href="#fn60" class="footnote-ref" id="fnref60" role="doc-noteref"><sup>60</sup></a></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>2014 to 2023</th>
+<th>2024</th>
+<th>2025</th>
+<th>2026</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Field</td>
+<td>Four teams</td>
+<td>Twelve teams</td>
+<td>Twelve teams</td>
+<td>Twelve teams</td>
+</tr>
+<tr class="even">
+<td>Reserved places</td>
+<td>None in the playoff</td>
+<td>The five highest-ranked conference champions</td>
+<td>The five highest-ranked conference champions</td>
+<td>Champions of the ACC, Big Ten, Big 12 and SEC; the highest-ranked team from six other conferences; Notre Dame if in the top 12</td>
+</tr>
+<tr class="odd">
+<td>Does seed equal rank?</td>
+<td>Yes: No.&nbsp;1 played No.&nbsp;4, No.&nbsp;2 played No.&nbsp;3</td>
+<td>No: the top four seeds went to the four highest-ranked champions</td>
+<td>Yes, except champions ranked outside the top 12, who move up to the 12th seed, 11th seed and so on</td>
+<td>Yes, except automatic qualifiers ranked outside the top 12, who are placed in order at the bottom</td>
+</tr>
+<tr class="even">
+<td>Best case for a smaller-conference team</td>
+<td>A place in the field, by being ranked in the top four</td>
+<td>A top-four seed and a bye, as one of the four highest-ranked champions</td>
+<td>The seed its ranking earns</td>
+<td>The seed its ranking earns</td>
+</tr>
+<tr class="odd">
+<td>Who set the rule</td>
+<td>Not checked here</td>
+<td>Not checked here</td>
+<td>The management committee, by unanimous vote on 22 May 2025</td>
+<td>Announced by the management committee on 23 January 2026; who proposed it, and the vote, not checked here</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="what-was-not-checked" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="what-was-not-checked"><span class="header-section-number">3.7</span> What was not checked</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Each quotation in this chapter was checked against its source page on 6 December 2026. Several things were not established:</p>
+<ul>
+<li><strong>The four-team site rule.</strong> The exact wording, in the playoff’s own protocol, of the rule placing the No.&nbsp;1 seed’s semifinal away from a road environment.</li>
+<li><strong>The 2024 bowl assignments.</strong> How quarterfinal bowls were assigned to the top seeds in 2024.</li>
+<li><strong>The money.</strong> What each round and each bye paid, season by season.</li>
+<li><strong>The 2026 rule’s origin.</strong> Who proposed the named-conference rule, and how the vote went.</li>
+<li><strong>Who set the earlier rules.</strong> Who set the format rules for 2014 to 2023 and for 2024. Only the 2025 vote and the 2026 announcement are sourced; the other sources describe who governs the playoff in general.</li>
+<li><strong>Two details of the examples.</strong> Where the ACC’s champion was ranked in 2025, and whether the team that took the reserved place in 2026 was its conference’s champion.</li>
+<li><strong>The four-team-era bowl rule.</strong> The major-bowl place for the best-ranked champion from the smaller conferences rests on the author’s notes, not on a checked source, and is not used here.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="sec-ranking-worth-study" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="sec-ranking-worth-study"><span class="header-section-number">3.8</span> Why this matters for the study</h2>
+<p>Three implications follow from the rules and the examples above. They are not findings of the study.</p>
+<ol type="1">
+<li><strong>Two different bodies shape the outcome.</strong> The committee ranks. The management committee decides what a rank is worth. A study of the committee measures only the first. When a smaller-conference team’s seed or place changed from one era to the next, the cause may lie in the rules rather than in the ranking, and the study’s analyses of the committee’s rankings do not separate the two. Chapter 14 sets out this and the study’s other limits.</li>
+<li><strong>Under the 2025 and 2026 rules, a low ranking costs a team with an automatic place its seed and its matchup, not its place.</strong> In 2025 the five highest-ranked conference champions qualified, so a second smaller-conference champion could qualify automatically, and two did. From 2026 one place goes to the highest-ranked team from the six other conferences however low the committee ranks it; the ranking decides which team that is. Ranked low, that team takes one of the last seeds and plays a first-round game at a higher seed’s stadium. In 2024 the rules worked differently, and gave two low-ranked champions byes. How the committee ranks these teams therefore bears on seeding and matchups under the current rules. From 2026 it also bears on access for any second team from those conferences, which must earn an at-large place by its rank.</li>
+<li><strong>The deciding ordering can be invisible.</strong> Which smaller-conference team gets the reserved place can depend on how the committee orders teams it does not rank publicly. On 6 December 2026 the team that took the place was outside the published top 25. The study’s data hold the published rankings only, so they cannot examine an ordering the committee does not publish.</li>
+</ol>
+
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>College Football Playoff, “College Football Playoff Management Committee Modifies Playoff Seeding for 2025-26”, 22 May 2025. <a href="https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev" class="uri">https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Wikipedia, “College Football Playoff”, read 6 December 2026. <a href="https://en.wikipedia.org/wiki/College_Football_Playoff" class="uri">https://en.wikipedia.org/wiki/College_Football_Playoff</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>College Football Playoff, “College Football Playoff Management Committee Modifies Playoff Seeding for 2025-26”, 22 May 2025. <a href="https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev" class="uri">https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Heather Dinich, ESPN, “College Football Playoff to remain a 12-team field next season”, 23 January 2026. <a href="https://africa.espn.com/college-football/story/_/id/47704876/sources-college-football-playoff-remain-12-teams" class="uri">https://africa.espn.com/college-football/story/_/id/47704876/sources-college-football-playoff-remain-12-teams</a><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Wikipedia, “College Football Playoff”, read 6 December 2026. <a href="https://en.wikipedia.org/wiki/College_Football_Playoff" class="uri">https://en.wikipedia.org/wiki/College_Football_Playoff</a><a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Wikipedia, “College Football Playoff”, read 6 December 2026. <a href="https://en.wikipedia.org/wiki/College_Football_Playoff" class="uri">https://en.wikipedia.org/wiki/College_Football_Playoff</a><a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Wikipedia, “College Football Playoff”, read 6 December 2026. <a href="https://en.wikipedia.org/wiki/College_Football_Playoff" class="uri">https://en.wikipedia.org/wiki/College_Football_Playoff</a><a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Adam Silverstein, CBS Sports, “2021 College Football Playoff bowl games: … fill four-team field”, 5 December 2021. The title, shortened here, names the four teams. <a href="https://www.cbssports.com/college-football/news/2021-college-football-playoff-bowl-games-alabama-michigan-georgia-cincinnati-fill-four-team-field" class="uri">https://www.cbssports.com/college-football/news/2021-college-football-playoff-bowl-games-alabama-michigan-georgia-cincinnati-fill-four-team-field</a><a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Nicole Auerbach, NBC Sports, “How the 12-team College Football Playoff will work, and why seeding is so confusing”, 6 December 2024. <a href="https://www.nbcsports.com/college-football/news/how-the-12-team-college-football-playoff-will-work-and-why-seeding-is-so-confusing" class="uri">https://www.nbcsports.com/college-football/news/how-the-12-team-college-football-playoff-will-work-and-why-seeding-is-so-confusing</a><a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>Nicole Auerbach, NBC Sports, “How the 12-team College Football Playoff will work, and why seeding is so confusing”, 6 December 2024. <a href="https://www.nbcsports.com/college-football/news/how-the-12-team-college-football-playoff-will-work-and-why-seeding-is-so-confusing" class="uri">https://www.nbcsports.com/college-football/news/how-the-12-team-college-football-playoff-will-work-and-why-seeding-is-so-confusing</a><a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>NCAA.com, “How the College Football Playoff works: Schedule, selections, rankings, byes and more”, 11 August 2026 (date from the page’s address). <a href="https://www.ncaa.com/news/football/article/2026-08-11/how-college-football-playoff-works-schedule-selections-rankings-byes-and-more" class="uri">https://www.ncaa.com/news/football/article/2026-08-11/how-college-football-playoff-works-schedule-selections-rankings-byes-and-more</a><a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Nicole Auerbach, NBC Sports, “How the 12-team College Football Playoff will work, and why seeding is so confusing”, 6 December 2024. <a href="https://www.nbcsports.com/college-football/news/how-the-12-team-college-football-playoff-will-work-and-why-seeding-is-so-confusing" class="uri">https://www.nbcsports.com/college-football/news/how-the-12-team-college-football-playoff-will-work-and-why-seeding-is-so-confusing</a><a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>Nicole Auerbach, NBC Sports, “How the 12-team College Football Playoff will work, and why seeding is so confusing”, 6 December 2024. <a href="https://www.nbcsports.com/college-football/news/how-the-12-team-college-football-playoff-will-work-and-why-seeding-is-so-confusing" class="uri">https://www.nbcsports.com/college-football/news/how-the-12-team-college-football-playoff-will-work-and-why-seeding-is-so-confusing</a><a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>Nicole Auerbach, NBC Sports, “How the 12-team College Football Playoff will work, and why seeding is so confusing”, 6 December 2024. <a href="https://www.nbcsports.com/college-football/news/how-the-12-team-college-football-playoff-will-work-and-why-seeding-is-so-confusing" class="uri">https://www.nbcsports.com/college-football/news/how-the-12-team-college-football-playoff-will-work-and-why-seeding-is-so-confusing</a><a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>Nicole Auerbach, NBC Sports, “How the 12-team College Football Playoff will work, and why seeding is so confusing”, 6 December 2024. <a href="https://www.nbcsports.com/college-football/news/how-the-12-team-college-football-playoff-will-work-and-why-seeding-is-so-confusing" class="uri">https://www.nbcsports.com/college-football/news/how-the-12-team-college-football-playoff-will-work-and-why-seeding-is-so-confusing</a><a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>ESPN, “College Football Playoff 2024: Final bracket and top 25”, 9 December 2024. <a href="https://africa.espn.com/college-football/story/_/id/42845751/college-football-playoff-2024-final-bracket-top-25" class="uri">https://africa.espn.com/college-football/story/_/id/42845751/college-football-playoff-2024-final-bracket-top-25</a><a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>Chip Patterson, CBS Sports, “College Football Playoff’s seeding overhaul levels the field and lays groundwork for other changes in 2026”, 24 May 2025. <a href="https://www.cbssports.com/college-football/news/college-football-playoffs-seeding-overhaul-levels-the-field-and-lays-groundwork-for-other-changes-in-2026" class="uri">https://www.cbssports.com/college-football/news/college-football-playoffs-seeding-overhaul-levels-the-field-and-lays-groundwork-for-other-changes-in-2026</a><a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p>Chip Patterson, CBS Sports, “College Football Playoff’s seeding overhaul levels the field and lays groundwork for other changes in 2026”, 24 May 2025. <a href="https://www.cbssports.com/college-football/news/college-football-playoffs-seeding-overhaul-levels-the-field-and-lays-groundwork-for-other-changes-in-2026" class="uri">https://www.cbssports.com/college-football/news/college-football-playoffs-seeding-overhaul-levels-the-field-and-lays-groundwork-for-other-changes-in-2026</a><a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p>ESPN, “College Football Playoff 2024: Final bracket and top 25”, 9 December 2024. <a href="https://africa.espn.com/college-football/story/_/id/42845751/college-football-playoff-2024-final-bracket-top-25" class="uri">https://africa.espn.com/college-football/story/_/id/42845751/college-football-playoff-2024-final-bracket-top-25</a><a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p>ESPN, “College Football Playoff 2024: Final bracket and top 25”, 9 December 2024. <a href="https://africa.espn.com/college-football/story/_/id/42845751/college-football-playoff-2024-final-bracket-top-25" class="uri">https://africa.espn.com/college-football/story/_/id/42845751/college-football-playoff-2024-final-bracket-top-25</a><a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p>ESPN, “College Football Playoff 2024: Final bracket and top 25”, 9 December 2024. <a href="https://africa.espn.com/college-football/story/_/id/42845751/college-football-playoff-2024-final-bracket-top-25" class="uri">https://africa.espn.com/college-football/story/_/id/42845751/college-football-playoff-2024-final-bracket-top-25</a><a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p>College Football Playoff, “College Football Playoff Management Committee Modifies Playoff Seeding for 2025-26”, 22 May 2025. <a href="https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev" class="uri">https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev</a><a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p>College Football Playoff, “College Football Playoff Management Committee Modifies Playoff Seeding for 2025-26”, 22 May 2025. <a href="https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev" class="uri">https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev</a><a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p>College Football Playoff, “College Football Playoff Management Committee Modifies Playoff Seeding for 2025-26”, 22 May 2025. <a href="https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev" class="uri">https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev</a><a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p>College Football Playoff, “College Football Playoff Management Committee Modifies Playoff Seeding for 2025-26”, 22 May 2025. <a href="https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev" class="uri">https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev</a><a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p>College Football Playoff, “College Football Playoff Management Committee Modifies Playoff Seeding for 2025-26”, 22 May 2025. <a href="https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev" class="uri">https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev</a><a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn27"><p>College Football Playoff, “College Football Playoff Management Committee Modifies Playoff Seeding for 2025-26”, 22 May 2025. <a href="https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev" class="uri">https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev</a><a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn28"><p>College Football Playoff, “College Football Playoff Management Committee Modifies Playoff Seeding for 2025-26”, 22 May 2025. <a href="https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev" class="uri">https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev</a><a href="#fnref28" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn29"><p>Brad Crawford, CBS Sports, “College Football Playoff Rankings: …”, 7 December 2025. The title, shortened here, names teams. <a href="https://www.cbssports.com/college-football/news/college-football-playoff-rankings-top-25-selection-sunday-ohio-state-georgia-miami-notre-dame" class="uri">https://www.cbssports.com/college-football/news/college-football-playoff-rankings-top-25-selection-sunday-ohio-state-georgia-miami-notre-dame</a><a href="#fnref29" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn30"><p>ESPN, “College Football Playoff 2025: Byes, bracket and a final top 25”, 7 December 2025. <a href="https://africa.espn.com/college-football/story/_/id/47223665/college-football-playoff-2025-byes-bracket-final-top-25" class="uri">https://africa.espn.com/college-football/story/_/id/47223665/college-football-playoff-2025-byes-bracket-final-top-25</a><a href="#fnref30" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn31"><p>Brad Crawford, CBS Sports, “College Football Playoff Rankings: …”, 7 December 2025. The title, shortened here, names teams. <a href="https://www.cbssports.com/college-football/news/college-football-playoff-rankings-top-25-selection-sunday-ohio-state-georgia-miami-notre-dame" class="uri">https://www.cbssports.com/college-football/news/college-football-playoff-rankings-top-25-selection-sunday-ohio-state-georgia-miami-notre-dame</a><a href="#fnref31" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn32"><p>ESPN, “College Football Playoff 2025: Byes, bracket and a final top 25”, 7 December 2025. <a href="https://africa.espn.com/college-football/story/_/id/47223665/college-football-playoff-2025-byes-bracket-final-top-25" class="uri">https://africa.espn.com/college-football/story/_/id/47223665/college-football-playoff-2025-byes-bracket-final-top-25</a><a href="#fnref32" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn33"><p>Brad Crawford, CBS Sports, “College Football Playoff Rankings: …”, 7 December 2025. The title, shortened here, names teams. <a href="https://www.cbssports.com/college-football/news/college-football-playoff-rankings-top-25-selection-sunday-ohio-state-georgia-miami-notre-dame" class="uri">https://www.cbssports.com/college-football/news/college-football-playoff-rankings-top-25-selection-sunday-ohio-state-georgia-miami-notre-dame</a><a href="#fnref33" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn34"><p>Brad Crawford, CBS Sports, “College Football Playoff Rankings: …”, 7 December 2025. The title, shortened here, names teams. <a href="https://www.cbssports.com/college-football/news/college-football-playoff-rankings-top-25-selection-sunday-ohio-state-georgia-miami-notre-dame" class="uri">https://www.cbssports.com/college-football/news/college-football-playoff-rankings-top-25-selection-sunday-ohio-state-georgia-miami-notre-dame</a><a href="#fnref34" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn35"><p>ESPN, “College Football Playoff 2025: Byes, bracket and a final top 25”, 7 December 2025. <a href="https://africa.espn.com/college-football/story/_/id/47223665/college-football-playoff-2025-byes-bracket-final-top-25" class="uri">https://africa.espn.com/college-football/story/_/id/47223665/college-football-playoff-2025-byes-bracket-final-top-25</a><a href="#fnref35" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn36"><p>ESPN, “College Football Playoff 2025: Byes, bracket and a final top 25”, 7 December 2025. <a href="https://africa.espn.com/college-football/story/_/id/47223665/college-football-playoff-2025-byes-bracket-final-top-25" class="uri">https://africa.espn.com/college-football/story/_/id/47223665/college-football-playoff-2025-byes-bracket-final-top-25</a><a href="#fnref36" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn37"><p>Heather Dinich, ESPN, “College Football Playoff to remain a 12-team field next season”, 23 January 2026. <a href="https://africa.espn.com/college-football/story/_/id/47704876/sources-college-football-playoff-remain-12-teams" class="uri">https://africa.espn.com/college-football/story/_/id/47704876/sources-college-football-playoff-remain-12-teams</a><a href="#fnref37" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn38"><p>College Football Playoff, “About the 12-Team CFP Format”, read 6 December 2026. The page carries no publication date; it describes the 2026-27 format. <a href="https://collegefootballplayoff.com/sports/2024/5/29/12-team-format" class="uri">https://collegefootballplayoff.com/sports/2024/5/29/12-team-format</a><a href="#fnref38" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn39"><p>College Football Playoff, “About the 12-Team CFP Format”, read 6 December 2026. The page carries no publication date; it describes the 2026-27 format. <a href="https://collegefootballplayoff.com/sports/2024/5/29/12-team-format" class="uri">https://collegefootballplayoff.com/sports/2024/5/29/12-team-format</a><a href="#fnref39" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn40"><p>College Football Playoff, “About the 12-Team CFP Format”, read 6 December 2026. The page carries no publication date; it describes the 2026-27 format. <a href="https://collegefootballplayoff.com/sports/2024/5/29/12-team-format" class="uri">https://collegefootballplayoff.com/sports/2024/5/29/12-team-format</a><a href="#fnref40" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn41"><p>NCAA.com, “How the College Football Playoff works: Schedule, selections, rankings, byes and more”, 11 August 2026 (date from the page’s address). <a href="https://www.ncaa.com/news/football/article/2026-08-11/how-college-football-playoff-works-schedule-selections-rankings-byes-and-more" class="uri">https://www.ncaa.com/news/football/article/2026-08-11/how-college-football-playoff-works-schedule-selections-rankings-byes-and-more</a><a href="#fnref41" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn42"><p>Heather Dinich, ESPN, “College Football Playoff to remain a 12-team field next season”, 23 January 2026. <a href="https://africa.espn.com/college-football/story/_/id/47704876/sources-college-football-playoff-remain-12-teams" class="uri">https://africa.espn.com/college-football/story/_/id/47704876/sources-college-football-playoff-remain-12-teams</a><a href="#fnref42" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn43"><p>College Football Playoff, “CFP Selection Committee Protocol and Voting Process”, read 6 December 2026. The page carries no “last updated” date. <a href="https://collegefootballplayoff.com/sports/2016/10/24/selection-committee-protocol" class="uri">https://collegefootballplayoff.com/sports/2016/10/24/selection-committee-protocol</a><a href="#fnref43" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn44"><p>College Football Playoff, “About the 12-Team CFP Format”, read 6 December 2026. The page carries no publication date; it describes the 2026-27 format. <a href="https://collegefootballplayoff.com/sports/2024/5/29/12-team-format" class="uri">https://collegefootballplayoff.com/sports/2024/5/29/12-team-format</a><a href="#fnref44" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn45"><p>College Football Playoff, “About the 12-Team CFP Format”, read 6 December 2026. The page carries no publication date; it describes the 2026-27 format. <a href="https://collegefootballplayoff.com/sports/2024/5/29/12-team-format" class="uri">https://collegefootballplayoff.com/sports/2024/5/29/12-team-format</a><a href="#fnref45" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn46"><p>College Football Playoff, “About the 12-Team CFP Format”, read 6 December 2026. The page carries no publication date; it describes the 2026-27 format. <a href="https://collegefootballplayoff.com/sports/2024/5/29/12-team-format" class="uri">https://collegefootballplayoff.com/sports/2024/5/29/12-team-format</a><a href="#fnref46" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn47"><p>College Football Playoff, “About the 12-Team CFP Format”, read 6 December 2026. The page carries no publication date; it describes the 2026-27 format. <a href="https://collegefootballplayoff.com/sports/2024/5/29/12-team-format" class="uri">https://collegefootballplayoff.com/sports/2024/5/29/12-team-format</a><a href="#fnref47" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn48"><p>College Football Playoff, “About the 12-Team CFP Format”, read 6 December 2026. The page carries no publication date; it describes the 2026-27 format. <a href="https://collegefootballplayoff.com/sports/2024/5/29/12-team-format" class="uri">https://collegefootballplayoff.com/sports/2024/5/29/12-team-format</a><a href="#fnref48" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn49"><p>Stan Becton, NCAA.com, “… lead final College Football Playoff rankings of 2026”, 6 December 2026. The title, shortened here, names teams. <a href="https://www.ncaa.com/news/football/article/2026-12-06/georgia-utah-notre-dame-and-wake-forest-lead-final-college-football-playoff-rankings" class="uri">https://www.ncaa.com/news/football/article/2026-12-06/georgia-utah-notre-dame-and-wake-forest-lead-final-college-football-playoff-rankings</a><a href="#fnref49" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn50"><p>Stan Becton, NCAA.com, “… lead final College Football Playoff rankings of 2026”, 6 December 2026. The title, shortened here, names teams. <a href="https://www.ncaa.com/news/football/article/2026-12-06/georgia-utah-notre-dame-and-wake-forest-lead-final-college-football-playoff-rankings" class="uri">https://www.ncaa.com/news/football/article/2026-12-06/georgia-utah-notre-dame-and-wake-forest-lead-final-college-football-playoff-rankings</a><a href="#fnref50" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn51"><p>Stan Becton, NCAA.com, “… lead final College Football Playoff rankings of 2026”, 6 December 2026. The title, shortened here, names teams. <a href="https://www.ncaa.com/news/football/article/2026-12-06/georgia-utah-notre-dame-and-wake-forest-lead-final-college-football-playoff-rankings" class="uri">https://www.ncaa.com/news/football/article/2026-12-06/georgia-utah-notre-dame-and-wake-forest-lead-final-college-football-playoff-rankings</a><a href="#fnref51" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn52"><p>College Football Playoff, “CFP to Expand to 24 Teams Starting with the 2027-28 College Football Season; Announces Exclusive Media Rights Agreement with ESPN …”, 9 November 2026, with its “24-Team CFP Format Fact Sheet”; read 14 December 2026. The page was read only for the rules it states. <a href="https://collegefootballplayoff.com/news/2026/11/9/24-team-expansion" class="uri">https://collegefootballplayoff.com/news/2026/11/9/24-team-expansion</a><a href="#fnref52" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn53"><p>College Football Playoff, “CFP to Expand to 24 Teams Starting with the 2027-28 College Football Season; Announces Exclusive Media Rights Agreement with ESPN …”, 9 November 2026, with its “24-Team CFP Format Fact Sheet”; read 14 December 2026. The page was read only for the rules it states. <a href="https://collegefootballplayoff.com/news/2026/11/9/24-team-expansion" class="uri">https://collegefootballplayoff.com/news/2026/11/9/24-team-expansion</a><a href="#fnref53" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn54"><p>College Football Playoff, “CFP to Expand to 24 Teams Starting with the 2027-28 College Football Season; Announces Exclusive Media Rights Agreement with ESPN …”, 9 November 2026, with its “24-Team CFP Format Fact Sheet”; read 14 December 2026. The page was read only for the rules it states. <a href="https://collegefootballplayoff.com/news/2026/11/9/24-team-expansion" class="uri">https://collegefootballplayoff.com/news/2026/11/9/24-team-expansion</a><a href="#fnref54" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn55"><p>Eddie Pells, Associated Press, “College Football Playoff decides to double down and a 24-team playoff is set for next season”, 9 November 2026, as carried by WDIV ClickOnDetroit. <a href="https://www.clickondetroit.com/sports/2026/11/09/college-football-playoff-doubles-up-expands-to-24-teams-beginning-next-season/" class="uri">https://www.clickondetroit.com/sports/2026/11/09/college-football-playoff-doubles-up-expands-to-24-teams-beginning-next-season/</a> See also Stewart Mandel and Ralph D. Russo, The Athletic, “ESPN, College Football Playoff announce details of expansion to 24 teams: Here’s how it works”, 9 November 2026, as carried by The Spokesman-Review. <a href="https://www.spokesman.com/stories/2026/nov/09/espn-college-football-playoff-announce-details-of-/" class="uri">https://www.spokesman.com/stories/2026/nov/09/espn-college-football-playoff-announce-details-of-/</a><a href="#fnref55" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn56"><p>Wikipedia, “College Football Playoff”, read 6 December 2026. <a href="https://en.wikipedia.org/wiki/College_Football_Playoff" class="uri">https://en.wikipedia.org/wiki/College_Football_Playoff</a><a href="#fnref56" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn57"><p>Nicole Auerbach, NBC Sports, “How the 12-team College Football Playoff will work, and why seeding is so confusing”, 6 December 2024. <a href="https://www.nbcsports.com/college-football/news/how-the-12-team-college-football-playoff-will-work-and-why-seeding-is-so-confusing" class="uri">https://www.nbcsports.com/college-football/news/how-the-12-team-college-football-playoff-will-work-and-why-seeding-is-so-confusing</a><a href="#fnref57" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn58"><p>College Football Playoff, “College Football Playoff Management Committee Modifies Playoff Seeding for 2025-26”, 22 May 2025. <a href="https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev" class="uri">https://collegefootballplayoff.com/news/2025/5/22/2526-seeding-rev</a><a href="#fnref58" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn59"><p>College Football Playoff, “About the 12-Team CFP Format”, read 6 December 2026. The page carries no publication date; it describes the 2026-27 format. <a href="https://collegefootballplayoff.com/sports/2024/5/29/12-team-format" class="uri">https://collegefootballplayoff.com/sports/2024/5/29/12-team-format</a><a href="#fnref59" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn60"><p>Heather Dinich, ESPN, “College Football Playoff to remain a 12-team field next season”, 23 January 2026. <a href="https://africa.espn.com/college-football/story/_/id/47704876/sources-college-football-playoff-remain-12-teams" class="uri">https://africa.espn.com/college-football/story/_/id/47704876/sources-college-football-playoff-remain-12-teams</a><a href="#fnref60" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<!-- Chart code reused from the Release 1 visual page (docs/release1/blog/committee-gap.html).
+     Every result figure the charts show is in the JSON block below, so tools/trace_numbers.py can check it.
+     The drawing code underneath holds layout numbers only (pixels, axis ticks). -->
+<div id="tip" role="tooltip"></div>
+<script type="application/json" id="chart-data">
+{
+  "robust": [
+    {"k": "Main analysis", "e": 7.8, "n": 329, "d": "Résumé treats every conference alike. Leans toward finding a penalty."},
+    {"k": "Without the 2020 season", "e": 7.9, "n": 278, "d": "Drops the irregular pandemic season."},
+    {"k": "Adding recruiting and past strength", "e": 6.5, "n": 329, "d": "Gives the model information about program quality beyond this season."},
+    {"k": "Résumé pulled toward conference average", "e": 6.4, "n": 252, "d": "Leans toward finding no effect."}
+  ],
+  "calib": {
+    "axisMin": -8,
+    "axisMax": 1,
+    "rows": [
+      {"k": "Committee, 2014–2025", "v": -7.8, "label": "7.8 lower", "tip": "The committee's rankings of Group of Five teams with top-25 résumés, 2014–2025: 7.8 positions lower than the same teams with a Power label (329 cases)."},
+      {"k": "Simulated committee that ignores conference", "v": -4.4, "lo": -6.0, "hi": -3.0, "label": "4.4 lower", "bandLabel": "middle nine in ten of 200 simulations: 3.0 to 6.0 lower", "tip": "A simulated committee that knows each team's true strength and ignores conference names, on the real 2014–2025 schedules: about 4.4 positions lower. The shaded band, 3.0 to 6.0, is the spread of the 200 simulations (the middle nine in ten), not an interval for the estimate."},
+      {"k": "Hindsight stand-in, 2009–2013", "v": 0.5, "label": "0.5 higher", "tip": "A stand-in committee for the 2009–2013 seasons, before the committee existed, ranking by a hindsight rating of each season's own games: about 0.5 positions higher."}
+    ],
+    "note": "Three separate exercises: different seasons, different judges, different methods. The shaded band belongs to the simulated row only. Nothing is subtracted from the committee's figure, and none of the rows sets an endpoint for how much of it is information. Details of the two checks were set after the result was known."
+  },
+  "waffle": {
+    "total": 1260,
+    "extreme": 6,
+    "tip": "The real conference names (black) and the 5 reshuffled arrangements as extreme on the test statistic. 6 of 1,260: p = 0.005."
+  },
+  "uncert": {
+    "alarm": {
+      "limit": 7.5,
+      "rows": [
+        {"k": "Group of Five gap: reshuffling test", "a": "6.0%", "b": "6.5%", "pass": true, "tip": "Reshuffling test, the one that decides the result: 6.0% at baseline, 6.5% with persistent conference differences (4.0% with them doubled)."},
+        {"k": "Group of Five gap: planned score bootstrap", "a": "32.0%", "b": "28.5%", "pass": false, "tip": "The originally planned faster test: 32.0% at baseline, 28.5% with persistent differences (46.5% doubled)."},
+        {"k": "Brand forecast test (H-B2)", "a": "5.8%", "b": null, "pass": true, "tip": "Its false-alarm rate was 5.8% in 400 replications."},
+        {"k": "Group of Five forecast test (H-B1)", "a": "7.7%", "b": null, "pass": false, "tip": "The faster version raised false alarms 7.7% of the time in 400 replications: just above the limit."},
+        {"k": "Brand test (H-A3): scrambled, then true brand", "a": "8.0%", "b": "15.7%", "pass": false, "tip": "The first size check, on a scrambled version of the brand measure, came out just above the limit: 8.0% in 100 replications; on the true brand values 15.7% (1,000 replications)."},
+        {"k": "Power contrasts, each one", "a": "3.4%", "b": "21.2%", "pass": false, "tip": "Reshuffling test of each contrast on its own: 3.4% (55 of 1,600) without persistent differences, 21.2% (339 of 1,600) with persistent differences at the scale seen in 2009–2013, against the 7.5% limit."},
+        {"k": "Power contrasts, familywise", "a": "5.0%", "b": "31.8%", "pass": false, "tip": "The familywise rate, adjusted for testing several contrasts at once: 5.0% (20 of 400) without persistent differences, 31.8% (127 of 400) with persistent differences at the scale seen in 2009–2013, against the 7.5% limit."},
+        {"k": "SEC minus Big Ten", "a": "4.8%", "b": "20.7%", "pass": false, "tip": "The exploratory SEC minus Big Ten figure: 4.8% (19 of 400) without persistent differences, 20.7% (83 of 400) with persistent differences at the scale seen in 2009–2013, against the 7.5% limit."}
+      ]
+    },
+    "cover": {
+      "floor": 92.5,
+      "rows": [
+        {"k": "Group of Five gap, coefficient scale (true effect −3.90)", "v": "67.5%", "tip": "The interval kept the true value in 67.5% of 40 replications."},
+        {"k": "Group of Five gap, rank scale (true shift 8.4)", "v": "77.0%", "tip": "200 replications."},
+        {"k": "Same, persistent differences switched off", "v": "84.0%", "tip": "50 replications."},
+        {"k": "Market comparison, true gap 1.2 positions", "v": "91.0%", "tip": "100 replications."},
+        {"k": "Market comparison, true gap 3.6 positions", "v": "82.0%", "tip": "100 replications."},
+        {"k": "Market comparison, true gap 6.6 positions", "v": "56.0%", "tip": "100 replications."}
+      ]
+    }
+  },
+  "alarm": {
+    "limit": 7.5,
+    "limitLabel": "7.5% limit",
+    "groups": [
+      {"k": "Persistent differences", "a": 28.5, "b": 6.5},
+      {"k": "Differences doubled", "a": 46.5, "b": 4.0}
+    ]
+  }
+}
+</script>
+<script>
+(function(){
+  const D=JSON.parse(document.getElementById("chart-data").textContent);
+  const NS="http://www.w3.org/2000/svg";
+  const tip=document.getElementById("tip");
+  function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+  function showTip(ev,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(ev.clientX+14,window.innerWidth-280);tip.style.left=x+"px";tip.style.top=(ev.clientY+16)+"px"}
+  function hideTip(){tip.style.opacity=0}
+  function hover(node,html){node.addEventListener("mousemove",e=>showTip(e,html));node.addEventListener("mouseleave",hideTip);
+    node.addEventListener("click",e=>showTip(e,html));node.setAttribute("tabindex","0");
+    node.addEventListener("focus",()=>{const r=node.getBoundingClientRect();showTip({clientX:r.left,clientY:r.top},html)});node.addEventListener("blur",hideTip)}
+
+  /* Robustness dot plot: point estimates, no intervals */
+  (function(){
+    const s=document.getElementById("robust");if(!s)return;
+    const rows=D.robust,L=300,R=30,T=20,W=900,rowH=48,x=v=>L+v/10*(W-L-R);
+    for(let v=0;v<=10;v+=2){el("line",{x1:x(v),x2:x(v),y1:T,y2:T+rowH*rows.length,class:"gridline"},s);el("text",{x:x(v),y:T+rowH*rows.length+22,"text-anchor":"middle"},s,v)}
+    el("text",{x:x(5),y:T+rowH*rows.length+44,"text-anchor":"middle"},s,"Positions lower than the same team with a Power label");
+    rows.forEach((r,i)=>{
+      const y=T+rowH*i+rowH/2,g=el("g",{},s);
+      el("rect",{x:0,y:T+rowH*i,width:W,height:rowH,fill:"transparent"},g);
+      el("text",{x:L-14,y:y+5,"text-anchor":"end",style:i===0?"font-weight:700;fill:var(--ink)":"fill:var(--ink-2)"},g,r.k);
+      el("circle",{cx:x(r.e),cy:y,r:i===0?8:6,fill:"var(--g5)",stroke:"var(--panel)","stroke-width":2},g);
+      el("text",{x:x(r.e)+16,y:y+5,style:"font-family:var(--mono);font-size:12px;fill:var(--ink-2)"},g,r.e.toFixed(1)+"  ("+r.n+" cases)");
+      hover(g,`<b>${r.k}</b><br>${r.e.toFixed(1)} positions${r.n?`<br>${r.n} Group of Five cases`:""}<br>${r.d}`);
+    });
+  })();
+
+  /* Three exercises on one scale (calibration) */
+  (function(){
+    const s=document.getElementById("calib");if(!s)return;
+    const C=D.calib,L=270,R=40,T=14,W=900,rowH=64,x=v=>L+(v-C.axisMin)/(C.axisMax-C.axisMin)*(W-L-R);
+    const defs=el("defs",{},s),pat=el("pattern",{id:"calib-hatch",width:8,height:8,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);
+    el("rect",{width:8,height:8,fill:"var(--panel)"},pat);el("line",{x1:0,y1:0,x2:0,y2:8,stroke:"var(--ink-3)","stroke-width":3},pat);
+    for(let v=C.axisMin;v<=C.axisMax;v+=1){el("line",{x1:x(v),x2:x(v),y1:T,y2:T+rowH*C.rows.length,class:"gridline"},s);
+      el("text",{x:x(v),y:T+rowH*C.rows.length+20,"text-anchor":"middle"},s,String(v).replace("-","\u2212"))}
+    el("line",{x1:x(0),x2:x(0),y1:T,y2:T+rowH*C.rows.length,stroke:"var(--ink)","stroke-width":2},s);
+    el("text",{x:x(C.axisMin),y:T+rowH*C.rows.length+42,"text-anchor":"start"},s,"\u2190 ranked lower");
+    el("text",{x:x(C.axisMax),y:T+rowH*C.rows.length+42,"text-anchor":"end"},s,"ranked better \u2192");
+    C.rows.forEach((r,i)=>{
+      const y=T+rowH*i+rowH/2,g=el("g",{},s),x0=x(0),x1=x(r.v);
+      el("rect",{x:0,y:T+rowH*i,width:W,height:rowH,fill:"transparent"},g);
+      el("text",{x:L-14,y:y+5,"text-anchor":"end",style:"fill:var(--ink);font-weight:600"},g,r.k);
+      if(r.lo!=null){el("rect",{x:x(r.lo),y:y-24,width:x(r.hi)-x(r.lo),height:48,fill:"url(#calib-hatch)",stroke:"var(--ink-3)","stroke-dasharray":"3 3"},g)}
+      el("rect",{x:Math.min(x0,x1),y:y-12,width:Math.abs(x1-x0),height:24,rx:3,fill:i===0?"var(--g5)":(i===1?"var(--info)":"var(--ok)")},g);
+      el("text",{x:r.v<0?x1-8:x1+8,y:y+5,"text-anchor":r.v<0?"end":"start",style:"font-family:var(--mono);font-size:13px;font-weight:700;fill:var(--ink)"},g,r.label);
+      if(r.bandLabel)el("text",{x:x((r.lo+r.hi)/2),y:y+42,"text-anchor":"middle",style:"font-size:11px;fill:var(--ink-2)"},g,r.bandLabel);
+      hover(g,`<b>${r.k}</b><br>${r.tip}`);
+    });
+    document.getElementById("calibNote").textContent=C.note;
+  })();
+
+  /* Chapter 10: false-alarm rates and interval coverage against their limits */
+  (function(){
+    const s=document.getElementById("uncert-alarm");
+    if(s){
+      const A=D.uncert.alarm;A.rows.forEach(r=>{r.a=parseFloat(r.a);if(r.b!=null)r.b=parseFloat(r.b)});const L=330,R=60,T=16,W=900,rowH=46,x=v=>L+v/40*(W-L-R),H=T+rowH*A.rows.length;
+      for(let v=0;v<=40;v+=10){el("line",{x1:x(v),x2:x(v),y1:T,y2:H,class:"gridline"},s);el("text",{x:x(v),y:H+20,"text-anchor":"middle"},s,v+"%")}
+      el("line",{x1:x(A.limit),x2:x(A.limit),y1:T,y2:H,stroke:"var(--ink)","stroke-width":2.5},s);
+      el("text",{x:x(A.limit)+6,y:H+40,"text-anchor":"start",style:"font-weight:700"},s,"7.5% limit");
+      A.rows.forEach((r,i)=>{
+        const y=T+rowH*i+rowH/2,g=el("g",{},s),col=r.pass?"var(--ok)":"var(--warn)";
+        el("rect",{x:0,y:T+rowH*i,width:W,height:rowH,fill:"transparent"},g);
+        el("text",{x:L-14,y:y+5,"text-anchor":"end",style:"fill:var(--ink)"},g,r.k);
+        if(r.b!=null){el("line",{x1:x(r.a),x2:x(r.b),y1:y,y2:y,stroke:col,"stroke-width":2},g);
+          el("circle",{cx:x(r.b),cy:y,r:7,fill:col,stroke:"var(--panel)","stroke-width":2},g);
+          el("text",{x:x(r.b)+14,y:y+5,style:"font-family:var(--mono);font-size:12px;fill:var(--ink)"},g,r.b.toFixed(1)+"%  "+(r.b<=A.limit?"passed":"failed"))}
+        el("circle",{cx:x(r.a),cy:y,r:7,fill:"var(--panel)",stroke:col,"stroke-width":2.5},g);
+        if(r.b==null)el("text",{x:x(r.a)+14,y:y+5,style:"font-family:var(--mono);font-size:12px;fill:var(--ink)"},g,r.a.toFixed(1)+"%  "+(r.a<=A.limit?"passed":"failed"));
+        else el("text",{x:x(r.a)-12,y:y-11,"text-anchor":"middle",style:"font-family:var(--mono);font-size:11px;fill:var(--ink-2)"},g,r.a.toFixed(1)+"%");
+        hover(g,`<b>${r.k}</b><br>${r.tip}`);
+      });
+    }
+    const c=document.getElementById("uncert-cover");
+    if(c){
+      const C=D.uncert.cover;C.rows.forEach(r=>{r.v=parseFloat(r.v)});const L=330,R=60,T=16,W=900,rowH=46,x=v=>L+(v-40)/60*(W-L-R),H=T+rowH*C.rows.length;
+      for(let v=40;v<=100;v+=10){el("line",{x1:x(v),x2:x(v),y1:T,y2:H,class:"gridline"},c);el("text",{x:x(v),y:H+20,"text-anchor":"middle"},c,v+"%")}
+      el("line",{x1:x(C.floor),x2:x(C.floor),y1:T,y2:H,stroke:"var(--ink)","stroke-width":2.5,"stroke-dasharray":"6 4"},c);
+      el("text",{x:x(C.floor),y:H+40,"text-anchor":"middle",style:"font-weight:700"},c,"92.5% floor");
+      C.rows.forEach((r,i)=>{
+        const y=T+rowH*i+rowH/2,g=el("g",{},c);
+        el("rect",{x:0,y:T+rowH*i,width:W,height:rowH,fill:"transparent"},g);
+        el("text",{x:L-14,y:y+5,"text-anchor":"end",style:"fill:var(--ink)"},g,r.k);
+        el("circle",{cx:x(r.v),cy:y,r:8,fill:"var(--warn)",stroke:"var(--panel)","stroke-width":2},g);
+        el("text",{x:x(r.v)-14,y:y+5,"text-anchor":"end",style:"font-family:var(--mono);font-size:12px;fill:var(--ink)"},g,r.v.toFixed(1)+"%  below the floor");
+        hover(g,`<b>${r.k}</b><br>${r.tip}`);
+      });
+    }
+  })();
+
+  /* Waffle of reshuffled arrangements */
+  (function(){
+    const s=document.getElementById("waffle");if(!s)return;
+    const cols=60,n=D.waffle.total,rowsN=Math.ceil(n/cols),W=900,cell=W/cols,gap=2;
+    s.setAttribute("viewBox",`0 0 ${W} ${rowsN*cell}`);
+    for(let i=0;i<n;i++){
+      const c=i%cols,r=Math.floor(i/cols);
+      const fill=i===0?"var(--ink)":(i<D.waffle.extreme?"var(--g5)":"var(--grid)");
+      el("rect",{x:c*cell+gap/2,y:r*cell+gap/2,width:cell-gap,height:cell-gap,rx:2,fill:fill},s);
+    }
+    const g=el("g",{},s);el("rect",{x:0,y:0,width:D.waffle.extreme*cell,height:cell,fill:"transparent"},g);
+    hover(g,D.waffle.tip);
+  })();
+
+  /* False alarms */
+  (function(){
+    const s=document.getElementById("alarm");if(!s)return;
+    const A=D.alarm,L=200,R=60,T=10,W=900,x=v=>L+v/50*(W-L-R);
+    for(let v=0;v<=50;v+=10){el("line",{x1:x(v),x2:x(v),y1:T,y2:T+150,class:"gridline"},s);el("text",{x:x(v),y:T+172,"text-anchor":"middle"},s,v+"%")}
+    A.groups.forEach((g,i)=>{
+      const y=T+i*75+12;
+      el("text",{x:L-14,y:y+24,"text-anchor":"end",style:"fill:var(--ink)"},s,g.k);
+      const a=el("rect",{x:x(0),y:y,width:x(g.a)-x(0),height:20,rx:3,fill:"var(--ink-3)"},s);
+      el("text",{x:x(g.a)+8,y:y+15,style:"font-family:var(--mono);font-size:12px"},s,g.a.toFixed(1)+"%");
+      const b=el("rect",{x:x(0),y:y+26,width:x(g.b)-x(0),height:20,rx:3,fill:"var(--ok)"},s);
+      el("text",{x:x(g.b)+8,y:y+41,style:"font-family:var(--mono);font-size:12px"},s,g.b.toFixed(1)+"%");
+      hover(a,`<b>Originally planned test</b><br>${g.a.toFixed(1)}% false alarms (${g.k.toLowerCase()})`);
+      hover(b,`<b>Reshuffling test</b><br>${g.b.toFixed(1)}% false alarms (${g.k.toLowerCase()}), within the ${A.limit}% limit`);
+    });
+    el("line",{x1:x(A.limit),x2:x(A.limit),y1:T,y2:T+150,stroke:"var(--warn)","stroke-width":1.5,"stroke-dasharray":"4 3"},s);
+    el("text",{x:x(A.limit)+6,y:T+190,style:"fill:var(--warn)"},s,A.limitLabel);
+  })();
+})();
+</script>
+<!-- Chapter 8 (Release 2a) charts. Every figure is read from the JSON block #r2a-data in charts/_r2a_data.html,
+     generated by tools/build_release2a.py. This file holds layout numbers only (pixels, font sizes, padding).
+     Each drawing function returns quietly when its SVG is not on the page. -->
+<script>
+(function(){
+  const src=document.getElementById("r2a-data");if(!src)return;
+  let D;try{D=JSON.parse(src.textContent)}catch(e){return}
+  const NS="http://www.w3.org/2000/svg";
+  let tip=document.getElementById("tip");
+  if(!tip){tip=document.createElement("div");tip.id="tip";tip.setAttribute("role","tooltip");document.body.appendChild(tip)}
+
+  /* ---------- helpers ---------- */
+  function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+  const MINUS="−";
+  function f1(v){const a=Math.abs(v).toFixed(1);return (v<0&&a!=="0.0"?MINUS:"")+a}          // one decimal, true minus sign
+  function s1(v){const a=Math.abs(v).toFixed(1);return a==="0.0"?a:(v<0?MINUS:"+")+a}       // signed, one decimal
+  function a1(v){return Math.abs(v).toFixed(1)}
+  function n0(v){return Number(v).toLocaleString("en-US")}
+  function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+  let shownAt=0;
+  function placeTip(x,y){
+    const pad=8,w=tip.offsetWidth,h=tip.offsetHeight,vw=document.documentElement.clientWidth,vh=window.innerHeight;
+    let left=Math.min(x+14,vw-w-pad);left=Math.max(pad,left);
+    let top=y+16;if(top+h>vh-pad)top=y-h-12;top=Math.max(pad,top);
+    tip.style.left=left+"px";tip.style.top=top+"px";
+  }
+  function showTip(x,y,html){tip.innerHTML=html;tip.style.opacity=1;placeTip(x,y);shownAt=Date.now()}
+  function hideTip(){tip.style.opacity=0}
+  function hover(node,html){
+    node.setAttribute("tabindex","0");node.classList.add("r2a-mark");
+    node.addEventListener("mousemove",e=>showTip(e.clientX,e.clientY,html));
+    node.addEventListener("mouseleave",hideTip);
+    node.addEventListener("click",e=>{showTip(e.clientX,e.clientY,html)});
+    node.addEventListener("focus",()=>{const r=node.getBoundingClientRect();showTip(r.left+Math.min(r.width/2,40),r.top+r.height/2,html)});
+    node.addEventListener("blur",hideTip);
+  }
+  /* tap or click elsewhere hides the tooltip; so do Escape and scrolling */
+  document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest('[tabindex="0"]')))hideTip()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")hideTip()});
+  window.addEventListener("scroll",()=>{if(Date.now()-shownAt>400)hideTip()},{passive:true});
+
+  /* layout scale: below 600px the chart switches to a stacked layout with larger type */
+  function scale(svg){
+    const cw=svg.clientWidth||(svg.parentNode&&svg.parentNode.clientWidth)||900;
+    const narrow=cw<600;
+    const k=narrow?900/cw:Math.max(1,0.9*900/cw);
+    return {narrow,k,fs:v=>v*k};
+  }
+  function niceTicks(lo,hi,target){
+    const span=hi-lo||1,raw=span/(target||5),mag=Math.pow(10,Math.floor(Math.log10(raw)));
+    const step=[1,2,5,10].map(m=>m*mag).find(s=>s>=raw);
+    const a=Math.floor(lo/step)*step,b=Math.ceil(hi/step)*step,out=[];
+    for(let v=a;v<=b+step/2;v+=step){const t=Math.round(v/step)*step;if(t>=lo-1e-9&&t<=hi+1e-9)out.push(t)}
+    return {ticks:out,lo:lo,hi:hi,step};   // the axis spans the padded data range; ticks fall inside it
+  }
+  function tickLabel(v,step){const d=step<1?(step<0.5?2:1):0;const a=Math.abs(v).toFixed(d);return Number(a)===0?"0":(v<0?MINUS:"")+a}
+  /* wrap text into tspans, measuring the rendered width (falls back to an estimate when it cannot measure) */
+  function wrapText(parent,str,x,y,size,maxW,attrs){
+    const t=el("text",Object.assign({x:x,y:y,style:`font-size:${size}px`},attrs||{}),parent);
+    const words=String(str).split(/\s+/);let line=[],ts=el("tspan",{x:x,dy:0},t),n=1;
+    const tooWide=node=>{try{const w=node.getComputedTextLength();return w>0?w>maxW:node.textContent.length*size*0.45>maxW}catch(e){return node.textContent.length*size*0.45>maxW}};
+    words.forEach(w=>{line.push(w);ts.textContent=line.join(" ");
+      if(tooWide(ts)&&line.length>1){line.pop();ts.textContent=line.join(" ");line=[w];ts=el("tspan",{x:x,dy:size*1.25},t,w);n++}});
+    return n*size*1.25;
+  }
+  function onResize(svg,draw){
+    let last=-1;
+    const go=()=>{const w=svg.clientWidth;if(w&&Math.abs(w-last)>1){last=w;draw()}};
+    if(window.ResizeObserver)new ResizeObserver(go).observe(svg.parentNode);else window.addEventListener("resize",go);
+    draw();last=svg.clientWidth;
+  }
+  function axis(s,x,T,B,tk,fs,step){
+    tk.forEach(v=>{
+      if(Math.abs(v)>1e-9)el("line",{x1:x(v),x2:x(v),y1:T,y2:B,class:"gridline"},s);
+      el("text",{x:x(v),y:B+fs(20),"text-anchor":"middle",style:`font-size:${fs(13)}px;font-family:var(--mono)`},s,tickLabel(v,step));
+    });
+  }
+  /* zero line drawn over the marks; in the stacked layout it skips the label bands so it never strikes through text */
+  function zeroLine(s,x,T,B,k,skips){
+    let y=T-4*k;const segs=[];
+    (skips||[]).slice().sort((a,b)=>a[0]-b[0]).forEach(([a,b])=>{if(a>y)segs.push([y,a]);y=Math.max(y,b)});
+    if(B>y)segs.push([y,B]);
+    segs.forEach(([a,b])=>el("line",{x1:x(0),x2:x(0),y1:a,y2:b,class:"r2a-zero"},s));
+  }
+
+  /* ---------- A. Two yardsticks ---------- */
+  (function(){
+    const s=document.getElementById("r2a-yardsticks");if(!s)return;
+    const Y=D.yardsticks;if(!Y)return;
+    const bAll=document.getElementById("r2a-ys-all"),bFirst=document.getElementById("r2a-ys-first");
+    let mode="all";
+    if(bAll)bAll.textContent=`All ${Y.releases_all} releases`;
+    if(bFirst)bFirst.textContent=`First release of each season (${Y.releases_first})`;
+    const caveat="“Inconclusive” is not agreement with the market.";
+    function rows(){
+      const first=mode==="first";
+      const m=first?Y.market_first:Y.market_all,cases=first?Y.cases_first:Y.cases_all,rel=first?Y.releases_first:Y.releases_all,reading=first?Y.reading_first:Y.reading_all;
+      return [
+        {k:"Against résumés",sub:`Release 1, all ${Y.releases_all} releases`+(first?" (all-releases figure)":""),v:Y.resume_all,acc:false,
+         tip:`<b>Against résumés (Release 1)</b><br>${a1(Y.resume_all)} positions lower than the same team with a Power label<br>${n0(Y.cases_all)} Group of Five cases, ${Y.releases_all} releases<br>This figure exists for all releases only${first?"; it is shown unchanged under “first release”":""}.`},
+        {k:"Against the betting market",sub:first?`First release of each season, ${rel} releases`:`All ${rel} releases`,v:m,acc:true,
+         tip:`<b>Against the betting market</b><br>Estimate: ${a1(m)} positions ${m<0?"higher":"lower"} than the market rating implies<br>${n0(cases)} Group of Five cases, ${rel} releases<br>Registered reading: ${esc(reading)}. ${caveat}`}
+      ];
+    }
+    /* The file's figures are positions lower (plus = ranked lower). The chart uses the book's scale, right of
+       zero = ranked better, so each bar is drawn at minus the file's value (14 Dec 2026). No value changes. */
+    const bk=v=>-v;
+    const all=[0,bk(Y.resume_all),bk(Y.market_all),bk(Y.market_first)];
+    /* The value labels sit beside the bar ends. Where one would run past the chart's edge (the stacked layout on
+       a phone), the plotting range is pulled in by the overflow and the chart redrawn, at most three times.
+       Where nothing overflows (the desktop layout) the drawing is unchanged (15 Dec 2026). */
+    function overflow(){
+      let lo=Infinity,hi=-Infinity;
+      s.querySelectorAll("text.r2a-val").forEach(t=>{try{const b=t.getBBox();if(b.width>0){lo=Math.min(lo,b.x);hi=Math.max(hi,b.x+b.width)}}catch(e){}});
+      const m=8*scale(s).k;
+      return {l:lo<m?m-lo:0,r:hi>900-m?hi-(900-m):0};
+    }
+    function draw(){
+      const pad={l:0,r:0};
+      for(let i=0;i<4;i++){drawAt(pad);const o=overflow();if(!(o.l>0.5||o.r>0.5)||i===3)break;pad.l+=o.l;pad.r+=o.r}
+    }
+    function drawAt(pad){
+      s.innerHTML="";
+      const {narrow,k,fs}=scale(s),W=900,R=narrow?fs(14):40,L=narrow?fs(14):270,T=fs(10);
+      const lo0=Math.min(...all),hi0=Math.max(...all),span=hi0-lo0;
+      const nt=niceTicks(lo0-span*(narrow?0.2:0.12),Math.max(2,hi0+span*(narrow?0.1:0.06)),6);   // the axis runs to +2, as the conference chart below does, so a "higher" label is not clipped
+      const x=v=>L+pad.l+(v-nt.lo)/(nt.hi-nt.lo)*(W-L-R-pad.l-pad.r);
+      const rowH=narrow?fs(80):fs(56),barH=fs(24),R2=rows();
+      const B=T+rowH*R2.length;
+      axis(s,x,T,B,nt.ticks,fs,nt.step);
+      R2.forEach((r,i)=>{
+        const top=T+rowH*i,g=el("g",{"aria-label":`${r.k}: ${f1(r.v)}`},s);
+        el("rect",{x:narrow?0:L-260,y:top+2,width:narrow?W:W-(L-260),height:rowH-4,class:"hit",rx:6},g);
+        let by;
+        if(narrow){
+          el("text",{class:"r2a-halo",x:L,y:top+fs(18),style:`font-size:${fs(14)}px;font-weight:700;fill:var(--ink)`},g,r.k);
+          el("text",{class:"r2a-halo",x:L,y:top+fs(35),style:`font-size:${fs(12)}px`},g,r.sub);
+          by=top+fs(45);
+        }else{
+          el("text",{x:L-14,y:top+rowH/2-2,"text-anchor":"end",style:`font-size:${fs(14)}px;font-weight:700;fill:var(--ink)`},g,r.k);
+          el("text",{x:L-14,y:top+rowH/2+fs(14),"text-anchor":"end",style:`font-size:${fs(12)}px`},g,r.sub);
+          by=top+(rowH-barH)/2;
+        }
+        const bv=bk(r.v),x0=x(Math.min(0,bv)),w=Math.max(2,Math.abs(x(bv)-x(0)));
+        el("rect",{x:x0,y:by,width:w,height:barH,rx:3,fill:r.acc?"var(--g5)":"var(--ink-3)"},g);
+        const pos=bv>=0;
+        el("text",{class:"r2a-val",x:pos?x(bv)+8:x(bv)-8,y:by+barH/2+fs(5),"text-anchor":pos?"start":"end",style:`font-family:var(--mono);font-size:${fs(14)}px;font-weight:500;fill:var(--ink)`},g,a1(r.v)=="0.0"?"0.0":`${a1(r.v)} ${r.v<0?"higher":"lower"}`);
+        hover(g,r.tip);
+      });
+      zeroLine(s,x,T,B,k,narrow?R2.map((r,i)=>[T+rowH*i,T+rowH*i+fs(40)]):[]);
+      let y=B+fs(44);
+      el("text",{x:x(nt.lo),y:y,style:`font-size:${fs(13)}px;fill:var(--ink)`},s,"← ranked lower");
+      el("text",{x:x(nt.hi),y:y,"text-anchor":"end",style:`font-size:${fs(13)}px;fill:var(--ink)`},s,"ranked higher →");
+      y+=fs(24);
+      y+=wrapText(s,"Positions higher (right of zero) or lower (left of zero) than the yardstick implies",narrow?L:x(nt.lo),y,fs(13),W-(narrow?L:x(nt.lo))-R);
+      s.setAttribute("viewBox",`0 0 ${W} ${Math.ceil(y)}`);
+
+      const first=mode==="first",m=first?Y.market_first:Y.market_all,cases=first?Y.cases_first:Y.cases_all,rel=first?Y.releases_first:Y.releases_all,reading=first?Y.reading_first:Y.reading_all;
+      const words=`Against résumés (Release 1, all ${Y.releases_all} releases, ${n0(Y.cases_all)} cases): ${a1(Y.resume_all)} positions lower. Against the betting market (${first?"first release of each season":"all releases"}, ${rel} releases, ${n0(cases)} cases). Estimate: ${a1(m)} positions ${m<0?"higher":"lower"} than the market rating implies.`;
+      s.setAttribute("aria-label",`Bar chart of the Group of Five gap against two yardsticks. ${words} Registered reading of the market comparison: ${reading}.`);
+      const rd=document.getElementById("r2a-ys-reading");
+      if(rd)rd.innerHTML=`<b>Registered reading</b> (${first?`first release of each season, ${rel} releases`:`all ${rel} releases`}): <b>${esc(reading)}</b>. ${caveat} <b>Direction:</b> ${esc(Y.direction)}. <b>Market condition:</b> the comparison is made ${esc(Y.market_condition)}.`;
+      const wd=document.getElementById("r2a-ys-words");if(wd)wd.textContent="Data in words. "+words;
+      if(bAll)bAll.setAttribute("aria-pressed",String(!first));if(bFirst)bFirst.setAttribute("aria-pressed",String(first));
+    }
+    if(bAll)bAll.addEventListener("click",()=>{mode="all";draw()});
+    if(bFirst)bFirst.addEventListener("click",()=>{mode="first";draw()});
+    onResize(s,draw);
+  })();
+
+  /* ---------- B. Power conferences against one another ---------- */
+  (function(){
+    const s=document.getElementById("r2a-conferences");if(!s)return;
+    const label=n=>n==="Pac-12"?"Pac-12 (through 2023)":n;   // the Pac-12 contrast covers its Power seasons only (plan §21.24)
+    const C=(D.conferences||[]).map(c=>({name:label(c.name),delta:c.delta,v:-c.delta})).sort((a,b)=>b.v-a.v);if(!C.length)return;
+    const btn=document.getElementById("r2a-conf-hl"),diffEl=document.getElementById("r2a-conf-diff");
+    const caveat=D.conference_caveat||"";
+    const cv=document.getElementById("r2a-conf-caveat");if(cv)cv.innerHTML=`<b>Caveat, as registered:</b> ${esc(caveat)}`;
+    const pair=["SEC","Big Ten"];
+    let hl=false;
+    const word=v=>`${a1(v)} positions ${v>=0?"better":"worse"} than its résumés predict`;
+    function draw(){
+      s.innerHTML="";
+      const {narrow,k,fs}=scale(s),W=900,L=fs(14),R=fs(14),T=fs(8);
+      const m=Math.max(...C.map(c=>Math.abs(c.v)));
+      const pad=narrow?1.55:1.35;
+      const nt=niceTicks(-m*pad,m*pad,narrow?4:6);
+      const lim=Math.max(Math.abs(nt.lo),Math.abs(nt.hi));
+      const x=v=>L+(v+lim)/(2*lim)*(W-L-R);
+      const ticks=nt.ticks.filter(v=>Math.abs(v)<=lim+1e-9);
+      const rowH=fs(narrow?50:40),barH=fs(narrow?26:22),B=T+rowH*C.length;
+      axis(s,x,T,B,ticks,fs,nt.step);
+      C.forEach((c,i)=>{
+        const top=T+rowH*i,cy=top+rowH/2,g=el("g",{},s);
+        el("rect",{x:0,y:top+1,width:W,height:rowH-2,class:"hit",rx:6},g);
+        const on=pair.includes(c.name);
+        const fill=hl?(on?"var(--g5)":"var(--dim)"):"var(--ink-3)";
+        const x0=x(Math.min(0,c.v)),w=Math.max(2,Math.abs(x(c.v)-x(0)));
+        el("rect",{x:x0,y:cy-barH/2,width:w,height:barH,rx:3,fill:fill},g);
+        const pos=c.v>=0;
+        el("text",{x:pos?x(0)-fs(10):x(0)+fs(10),y:cy+fs(5),"text-anchor":pos?"end":"start",style:`font-size:${fs(14)}px;font-weight:700;fill:var(--ink)`},g,c.name);
+        el("text",{x:pos?x(c.v)+fs(8):x(c.v)-fs(8),y:cy+fs(5),"text-anchor":pos?"start":"end",style:`font-family:var(--mono);font-size:${fs(14)}px;fill:var(--ink)`},g,s1(c.v));
+        hover(g,`<b>${esc(c.name)}</b><br>Ranked ${word(c.v)}, relative to the other Power conferences (${s1(c.v)}; rank positions, not betting points)<br>${esc(caveat)}`);
+      });
+      zeroLine(s,x,T,B,k);
+      let y=B+fs(44);
+      el("text",{x:x(-lim),y:y,style:`font-size:${fs(13)}px;fill:var(--ink)`},s,"← ranked worse than résumés predict");
+      el("text",{x:x(lim),y:y,"text-anchor":"end",style:`font-size:${fs(13)}px;fill:var(--ink)`},s,"ranked better than résumés predict →");
+      y+=fs(24);
+      y+=wrapText(s,"Rank positions under the résumé benchmark, not betting points, relative to the other Power conferences",L,y,fs(13),W-L-R);
+      s.setAttribute("viewBox",`0 0 ${W} ${Math.ceil(y)}`);
+      const list=C.map(c=>`${c.name} ranked ${word(c.v)}`).join("; ");
+      s.setAttribute("aria-label",`Diverging bar chart of the five Power conferences, in rank positions under the résumé benchmark: ${list}. ${caveat}`);
+      const wd=document.getElementById("r2a-conf-words");if(wd)wd.textContent=`Data in words. ${list}.`;
+      if(btn)btn.setAttribute("aria-pressed",String(hl));
+      if(diffEl){
+        const d=D.sec_minus_big_ten;
+        diffEl.textContent=hl&&typeof d==="number"?(d<0?`SEC's figure better than the Big Ten's by ${a1(d)} positions`:`Big Ten's figure better than the SEC's by ${a1(d)} positions`)+" (from unrounded figures; each is measured against the other Power conferences).":"";
+      }
+    }
+    if(btn)btn.addEventListener("click",()=>{hl=!hl;draw()});
+    onResize(s,draw);
+  })();
+
+})();
+</script>
+<!-- Chapter 8, plan section 21.26 (playoff places by conference). Everything shown is read from the JSON block
+     #r2p-data in charts/_r2p_data.html, generated by tools/build_release2a.py. While that block's status is
+     "pending", or a value is null, the chart draws a marked placeholder and no figure. This file holds layout
+     numbers only. The wording follows the plan: the figure is "reference minus fitted", and its sign is not
+     described in words. -->
+<script>
+(function(){
+  const s=document.getElementById("r2p-playoff"),src=document.getElementById("r2p-data");if(!s||!src)return;
+  let D;try{D=JSON.parse(src.textContent)}catch(e){return}
+  const NS="http://www.w3.org/2000/svg",MINUS="−";
+  function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+  function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+  const name=n=>n==="Pac-12"?"Pac-12 (through 2023)":n;
+  const views=D.views||[],confs=D.conferences||[];if(!views.length||!confs.length)return;
+  const isNum=v=>typeof v==="number"&&isFinite(v);
+  const pendingAll=D.status!=="final";
+  let view=views[0].id;
+
+  const cv=document.getElementById("r2p-caveat");
+  if(cv)cv.innerHTML=`<b>Caveats, as registered:</b> ${esc(D.conference_caveat||"")} ${esc(D.caveat||"")}`;
+  const status=document.getElementById("r2p-status");
+  if(status&&!pendingAll)status.hidden=true;
+
+  function cells(){
+    const V=views.find(v=>v.id===view);
+    return confs.map(c=>({name:name(c.name),rows:V.series.map(se=>{
+      const na=(c.not_applicable||[]).includes(se.id),v=((c.values||{})[view]||{})[se.id];
+      return {label:se.label,id:se.id,na:na,o:v,v:(!pendingAll&&v&&isNum(v.v))?v.v:null};
+    })}));
+  }
+  function draw(){
+    s.innerHTML="";
+    const V=views.find(v=>v.id===view),C=cells();
+    const cw=s.clientWidth||(s.parentNode&&s.parentNode.clientWidth)||900,narrow=cw<600;
+    const k=narrow?900/cw:Math.max(1,0.9*900/cw),fs=v=>v*k;
+    const W=900,PL=narrow?fs(14):fs(250),PR=W-fs(14),T=fs(6);
+    const vals=[].concat(...C.map(c=>c.rows.filter(r=>r.v!=null).map(r=>Math.abs(r.v))));
+    const lim=vals.length?Math.max(...vals,1e-9)*1.4:1;
+    const x=v=>PL+(v+lim)/(2*lim)*(PR-PL);
+    const headH=fs(narrow?34:30),rowH=fs(narrow?60:34),barH=fs(narrow?26:22);
+    let y=T;const marks=[];
+    C.forEach(c=>{
+      const top=y;y+=headH;
+      marks.push(()=>el("text",{class:"r2a-halo",x:narrow?PL:fs(14),y:top+fs(21),style:`font-size:${fs(15)}px;font-weight:700;fill:var(--ink)`},s,c.name));
+      c.rows.forEach(r=>{
+        const rt=y;y+=rowH;
+        const by=narrow?rt+fs(26):rt+(rowH-barH)/2,cy=by+barH/2;
+        marks.push(()=>{
+          if(narrow)el("text",{class:"r2a-halo",x:PL,y:rt+fs(17),style:`font-size:${fs(13)}px`},s,r.label);
+          else el("text",{x:PL-fs(12),y:cy+fs(5),"text-anchor":"end",style:`font-size:${fs(13)}px`},s,r.label);
+          if(r.na){
+            el("text",{class:"r2a-halo",x:x(0),y:cy+fs(5),"text-anchor":"middle",style:`font-size:${fs(13)}px;font-style:italic`},s,"not applicable");
+          }else if(r.v==null){
+            const w=(PR-PL)*(narrow?0.6:0.4);
+            el("rect",{class:"r2p-pend",x:x(0)-w/2,y:by,width:w,height:barH,rx:3},s);
+            el("text",{class:"r2p-pend-t",x:x(0),y:cy+fs(5),"text-anchor":"middle",style:`font-size:${fs(13)}px`},s,"not shown");
+          }else{
+            const pos=r.v>=0,x0=x(Math.min(0,r.v)),w=Math.max(2,Math.abs(x(r.v)-x(0)));
+            el("rect",{x:x0,y:by,width:w,height:barH,rx:3,fill:r.id==="2014_2023"?"var(--ink-3)":"var(--g5)"},s);
+            el("text",{class:"r2a-halo",x:pos?x(r.v)+fs(8):x(r.v)-fs(8),y:cy+fs(5),"text-anchor":pos?"start":"end",style:`font-family:var(--mono);font-size:${fs(14)}px;fill:var(--ink)`},s,r.o.text);
+          }
+        });
+      });
+      y+=fs(6);
+    });
+    const B=y;
+    el("line",{x1:x(0),x2:x(0),y1:T,y2:B,class:"r2a-zero"},s);
+    marks.forEach(f=>f());
+    y=B+fs(20);
+    el("text",{x:x(0),y:y,"text-anchor":"middle",style:`font-size:${fs(13)}px;font-family:var(--mono)`},s,"0");
+    y+=fs(24);
+    el("text",{x:narrow?PL:x(0),y:y,"text-anchor":narrow?"start":"middle",style:`font-size:${fs(13)}px;fill:var(--ink)`},s,"Expected number of teams, fitted minus reference (right: more)");
+    y+=fs(10);
+    s.setAttribute("viewBox",`0 0 ${W} ${Math.ceil(y)}`);
+
+    const scope=document.getElementById("r2p-scope");
+    if(scope)scope.textContent=V.series.map(se=>se.label).join("; ")+".";
+    const filled=C.some(c=>c.rows.some(r=>r.v!=null));
+    const list=C.map(c=>c.name+": "+c.rows.map(r=>r.label+", "+(r.na?"not applicable":r.v==null?"not shown":`${r.o.text} (fitted ${r.o.fitted}, reference ${r.o.reference})`)).join("; ")).join(". ");
+    const words=filled?`${V.label}, expected number of teams, fitted minus reference; right of zero means more. ${list}.`
+      :`${V.label}: not shown. The analysis has not been run and no figure has been computed. The chart lists the conferences and periods it will show.`;
+    s.setAttribute("aria-label",`Diverging bar chart by conference. ${words}`);
+    const wd=document.getElementById("r2p-words");if(wd)wd.textContent="Data in words. "+words;
+    views.forEach(v=>{const b=document.getElementById("r2p-view-"+v.id);if(b)b.setAttribute("aria-pressed",String(v.id===view))});
+  }
+  views.forEach(v=>{const b=document.getElementById("r2p-view-"+v.id);if(b){b.textContent=v.label;b.addEventListener("click",()=>{view=v.id;draw()})}});
+  let last=-1;
+  const go=()=>{const w=s.clientWidth;if(w&&Math.abs(w-last)>1){last=w;draw()}};
+  if(window.ResizeObserver)new ResizeObserver(go).observe(s.parentNode);else window.addEventListener("resize",go);
+  draw();last=s.clientWidth;
+})();
+</script>
+<!-- Chapter 8, plan section 21.25 (the descriptive export): three charts. Every value shown is read from the JSON
+     blocks #r2x-team-data and #r2x-conf-data, generated by tools/build_release2a.py from the export's two files.
+     The charts draw the files' rows as they are: no average, count or other statistic is computed here. This file
+     holds layout numbers only (pixels, font sizes, padding, axis ranges). -->
+<script>
+(function(){
+  const NS="http://www.w3.org/2000/svg",MINUS="−";
+  function read(id){const s=document.getElementById(id);if(!s)return null;try{return JSON.parse(s.textContent)}catch(e){return null}}
+  function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+  function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+  const sInt=v=>v===0?"0":(v<0?MINUS:"+")+Math.abs(v);            // the file's whole-number difference, signed
+  const asWritten=t=>String(t).replace("-",MINUS);                 // a figure with the file's own digits
+  let tip=document.getElementById("tip");
+  if(!tip){tip=document.createElement("div");tip.id="tip";tip.setAttribute("role","tooltip");document.body.appendChild(tip)}
+  let shownAt=0;
+  function showTip(x,y,html){
+    tip.innerHTML=html;tip.style.opacity=1;
+    const pad=8,w=tip.offsetWidth,h=tip.offsetHeight,vw=document.documentElement.clientWidth,vh=window.innerHeight;
+    let left=Math.max(pad,Math.min(x+14,vw-w-pad)),top=y+16;if(top+h>vh-pad)top=y-h-12;
+    tip.style.left=left+"px";tip.style.top=Math.max(pad,top)+"px";shownAt=Date.now();
+  }
+  function hideTip(){tip.style.opacity=0}
+  function hover(node,html){
+    node.classList.add("r2x-hit");
+    node.addEventListener("mousemove",e=>showTip(e.clientX,e.clientY,html));
+    node.addEventListener("mouseleave",hideTip);
+    node.addEventListener("click",e=>{e.stopPropagation();showTip(e.clientX,e.clientY,html)});
+  }
+  document.addEventListener("click",hideTip);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")hideTip()});
+  window.addEventListener("scroll",()=>{if(Date.now()-shownAt>400)hideTip()},{passive:true});
+  function scale(svg){
+    const cw=svg.clientWidth||(svg.parentNode&&svg.parentNode.clientWidth)||900,narrow=cw<600;
+    const k=narrow?900/cw:Math.max(1,0.9*900/cw);
+    return {narrow,k,fs:v=>v*k};
+  }
+  function onResize(svg,draw){
+    let last=-1;
+    const go=()=>{const w=svg.clientWidth;if(w&&Math.abs(w-last)>1){last=w;draw()}};
+    if(window.ResizeObserver)new ResizeObserver(go).observe(svg.parentNode);else window.addEventListener("resize",go);
+    draw();last=svg.clientWidth;
+  }
+  function note(id,D){const p=document.getElementById(id);if(p&&D)p.innerHTML=`<b>Caveat, as registered:</b> ${esc(D.caveat||"")}`}
+  const RANKS=[1,5,10,15,20,25];
+  const pos=r=>(Math.min(r==null?26:r,26)-1)/25;                  // ranks 1 to 25, then one lane for everything else
+  const rankWord=(r,none)=>r==null?none:String(r);
+
+  const T=read("r2x-team-data"),C=read("r2x-conf-data");
+  /* row columns of the team block */
+  const SEASON=0,K=1,TEAM=2,GROUP=3,LABEL=4,CR=5,RR=6,DIFF=7,Y2020=8;
+  let seasons=[],kmax={};
+  if(T){T.rows.forEach(r=>{if(!(r[SEASON] in kmax)){kmax[r[SEASON]]=0;seasons.push(r[SEASON])}if(r[K]>kmax[r[SEASON]])kmax[r[SEASON]]=r[K]})}
+  /* color and shape by the file's label and group */
+  const POWER=["SEC","Big Ten","ACC","Big 12","Pac-12"];
+  const CLASSES=[["SEC","var(--c-sec)","circle"],["Big Ten","var(--c-bigten)","circle"],["ACC","var(--c-acc)","circle"],["Big 12","var(--c-big12)","circle"],
+    ["Pac-12","var(--c-pac12)","circle"],["Group of Five","var(--c-g5)","diamond"],["Notre Dame","var(--ink)","square"],["Independent","var(--ink-3)","square"]];
+  function classOf(r){
+    const label=T.labels[r[LABEL]],group=T.groups[r[GROUP]];
+    const name=label==="Power"?group:label==="Pac-12 2024-25"?"Pac-12":label;
+    return CLASSES.find(c=>c[0]===name)||CLASSES[CLASSES.length-1];
+  }
+
+  /* ---------- A. One team at a time ---------- */
+  (function(){
+    const s=document.getElementById("r2x-team"),sel=document.getElementById("r2x-team-select");if(!s||!sel||!T)return;
+    note("r2x-team-caveat",T);
+    const order=T.teams.map((n,i)=>[n,i]).sort((a,b)=>a[0].localeCompare(b[0]));
+    order.forEach(([n,i])=>{const o=document.createElement("option");o.value=i;o.textContent=n;sel.appendChild(o)});
+    const start=T.teams.indexOf("Notre Dame");sel.value=String(start>=0?start:order[0][1]);
+    function draw(){
+      s.innerHTML="";
+      const ti=Number(sel.value),name=T.teams[ti],rows=T.rows.filter(r=>r[TEAM]===ti);
+      const {narrow,fs}=scale(s),W=900,L=fs(narrow?34:44),R=fs(8),top=fs(26),H=fs(narrow?330:340),B=top+H,lane=H/26;
+      const y=r=>top+pos(r)*(H-lane)+lane/2,bw=(W-L-R)/seasons.length;
+      const x=(se,k)=>L+seasons.indexOf(se)*bw+(k-0.5)/kmax[se]*bw;
+      seasons.forEach((se,i)=>{
+        const is2020=se===2020;
+        if(is2020||i%2===0)el("rect",{x:L+i*bw,y:top,width:bw,height:H,class:is2020?"r2x-2020":"r2x-band"},s);
+        el("text",{x:L+(i+0.5)*bw,y:top-fs(8),"text-anchor":"middle",style:`font-size:${fs(12)}px`},s,(narrow?"’"+String(se).slice(2):String(se))+(is2020?"*":""));
+      });
+      RANKS.forEach(r=>{el("line",{x1:L,x2:W-R,y1:y(r),y2:y(r),class:"gridline"},s);
+        el("text",{x:L-fs(6),y:y(r)+fs(4),"text-anchor":"end",style:`font-size:${fs(12)}px;font-family:var(--mono)`},s,String(r))});
+      el("line",{x1:L,x2:W-R,y1:B-lane,y2:B-lane,class:"r2x-lane"},s);
+      el("text",{x:L-fs(6),y:y(26)+fs(4),"text-anchor":"end",style:`font-size:${fs(11)}px`},s,"26+");
+      const bySeason={};rows.forEach(r=>{(bySeason[r[SEASON]]=bySeason[r[SEASON]]||[]).push(r)});
+      Object.keys(bySeason).forEach(se=>{
+        const rs=bySeason[se].slice().sort((a,b)=>a[K]-b[K]);
+        [[CR,"r2x-line-c"],[RR,"r2x-line-r"]].forEach(([col,cls])=>{
+          for(let i=1;i<rs.length;i++)if(rs[i][K]===rs[i-1][K]+1)el("line",{x1:x(+se,rs[i-1][K]),y1:y(rs[i-1][col]),x2:x(+se,rs[i][K]),y2:y(rs[i][col]),class:cls},s);
+        });
+      });
+      const q=fs(narrow?3:3.6);
+      rows.forEach(r=>{
+        const cx=x(r[SEASON],r[K]);
+        el("line",{x1:cx,x2:cx,y1:y(r[CR]),y2:y(r[RR]),class:"r2x-gap"},s);
+        el("rect",{x:cx-q,y:y(r[RR])-q,width:2*q,height:2*q,class:"r2x-resume"},s);
+        el("circle",{cx:cx,cy:y(r[CR]),r:q,class:"r2x-committee"},s);
+        const hit=el("rect",{x:cx-bw/kmax[r[SEASON]]/2,y:top,width:bw/kmax[r[SEASON]],height:H,fill:"transparent"},s);
+        hover(hit,`<b>${esc(name)}</b> (${esc(T.groups[r[GROUP]])})<br>${r[SEASON]}, ranking ${r[K]}<br>Committee rank: ${rankWord(r[CR],"not ranked")}<br>Résumé benchmark rank: ${rankWord(r[RR],"none")}<br>Difference in the file: ${sInt(r[DIFF])} (committee minus résumé, each counted as 26 when unranked or beyond 25)${r[Y2020]?"<br>2020: not comparable with other seasons.":""}`);
+      });
+      s.setAttribute("viewBox",`0 0 ${W} ${Math.ceil(B+fs(6))}`);
+      s.setAttribute("aria-label",`Committee rank and résumé benchmark rank of ${name} at each ranking in which it appears, 2014 to 2025. The values are listed under the chart.`);
+      const wd=document.getElementById("r2x-team-words");
+      if(wd)wd.textContent=rows.length?seasons.filter(se=>bySeason[se]).map(se=>`${se}: `+bySeason[se].slice().sort((a,b)=>a[K]-b[K]).map(r=>`ranking ${r[K]}, committee ${rankWord(r[CR],"not ranked")}, résumé ${rankWord(r[RR],"none")}`).join("; ")).join(". ")+".":"No rows for this team.";
+    }
+    sel.addEventListener("change",draw);
+    onResize(s,draw);
+  })();
+
+  /* ---------- B. Conferences, season by season ---------- */
+  (function(){
+    const s=document.getElementById("r2x-conf");if(!s||!C)return;
+    note("r2x-conf-caveat",C);
+    const bP=document.getElementById("r2x-conf-power"),bA=document.getElementById("r2x-conf-all");
+    let all=false;
+    const years=[];C.rows.forEach(r=>{if(!years.includes(r[0]))years.push(r[0])});years.sort((a,b)=>a-b);
+    const style=g=>g==="SEC"?["var(--c-sec)",3.2]:g==="Big Ten"?["var(--c-bigten)",3.2]:POWER.includes(g)?["var(--ink-3)",1.8]:["var(--dim)",1.4];
+    function draw(){
+      s.innerHTML="";
+      const {narrow,fs}=scale(s),W=900,L=fs(narrow?40:48),R=fs(narrow?64:84),top=fs(30),H=fs(narrow?320:340),B=top+H;
+      const groups=C.groups.map((g,i)=>({g,i,rows:C.rows.filter(r=>r[1]===i).sort((a,b)=>a[0]-b[0])})).filter(o=>all||POWER.includes(o.g));
+      const vals=[].concat(...groups.map(o=>o.rows.map(r=>parseFloat(r[2]))));
+      const span=Math.max(...vals)-Math.min(...vals),step=span<=8?1:span<=16?2:5;   // axis range only
+      const lo=Math.floor(Math.min(...vals,0)/step)*step,hi=Math.ceil(Math.max(...vals,0)/step)*step;
+      const y=v=>top+(v-lo)/(hi-lo)*H;                                             // smaller (better) differences are higher
+      const x=se=>L+(years.indexOf(se)+0.5)/years.length*(W-L-R);
+      const bw=(W-L-R)/years.length;
+      if(years.includes(2020))el("rect",{x:x(2020)-bw/2,y:top,width:bw,height:H,class:"r2x-2020"},s);
+      for(let v=lo;v<=hi+1e-9;v+=step){
+        el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),class:v===0?"r2x-lane":"gridline"},s);
+        el("text",{x:L-fs(6),y:y(v)+fs(4),"text-anchor":"end",style:`font-size:${fs(12)}px;font-family:var(--mono)`},s,sInt(v));
+      }
+      years.forEach(se=>el("text",{x:x(se),y:B+fs(18),"text-anchor":"middle",style:`font-size:${fs(12)}px`},s,(narrow?"’"+String(se).slice(2):String(se))+(se===2020?"*":"")));
+      el("text",{x:L,y:top-fs(12),style:`font-size:${fs(12)}px;fill:var(--ink)`},s,"↑ committee rank better than résumé rank");
+      el("text",{x:L,y:B+fs(38),style:`font-size:${fs(12)}px;fill:var(--ink)`},s,"↓ committee rank worse than résumé rank");
+      const ends=[];
+      groups.slice().sort((a,b)=>style(a.g)[1]-style(b.g)[1]).forEach(o=>{
+        const [col,w]=style(o.g);
+        for(let i=1;i<o.rows.length;i++)if(o.rows[i][0]===o.rows[i-1][0]+1)
+          el("line",{x1:x(o.rows[i-1][0]),y1:y(parseFloat(o.rows[i-1][2])),x2:x(o.rows[i][0]),y2:y(parseFloat(o.rows[i][2])),stroke:col,"stroke-width":fs(w),"stroke-linecap":"round"},s);
+        o.rows.forEach(r=>{
+          const small=r[5]||r[6],cx=x(r[0]),cy=y(parseFloat(r[2]));
+          el("circle",{cx:cx,cy:cy,r:fs(w>3?4.5:3.4),fill:small?"var(--panel)":col,stroke:col,"stroke-width":fs(1.6)},s);
+          const hit=el("circle",{cx:cx,cy:cy,r:fs(11),fill:"transparent"},s);
+          hover(hit,`<b>${esc(o.g)}, ${r[0]}</b><br>Mean difference in the file: ${asWritten(r[2])} positions (committee rank minus résumé rank)<br>${r[3]} team-rankings, ${r[4]} teams${r[5]?"<br>Fewer than five team-rankings.":""}${r[6]?"<br>Fewer than three teams.":""}${r[7]?"<br>2020: not comparable with other seasons.":""}`);
+        });
+        if(POWER.includes(o.g)&&o.rows.length){const r=o.rows[o.rows.length-1];ends.push({g:o.g,col:col,x:x(r[0]),y:y(parseFloat(r[2])),bold:w>3})}
+      });
+      ends.sort((a,b)=>a.y-b.y);
+      for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<fs(15))ends[i].y=ends[i-1].y+fs(15);   // keep the line labels apart
+      ends.forEach(e=>el("text",{x:e.x+fs(9),y:e.y+fs(4),style:`font-size:${fs(13)}px;font-weight:${e.bold?700:500};fill:${e.bold?e.col:"var(--ink-2)"}`},s,e.g));
+      s.setAttribute("viewBox",`0 0 ${W} ${Math.ceil(B+fs(46))}`);
+      s.setAttribute("aria-label",`Line chart, one line per conference: the mean difference between committee rank and résumé benchmark rank in each season, 2014 to 2025, as written in the export's conference-by-season table. The values are listed under the chart.`);
+      const wd=document.getElementById("r2x-conf-words");
+      if(wd)wd.textContent=groups.map(o=>`${o.g}: `+o.rows.map(r=>`${r[0]} ${asWritten(r[2])} (${r[3]} team-rankings, ${r[4]} teams${r[5]||r[6]?", small count":""})`).join("; ")).join(". ")+".";
+      if(bP)bP.setAttribute("aria-pressed",String(!all));if(bA)bA.setAttribute("aria-pressed",String(all));
+    }
+    if(bP)bP.addEventListener("click",()=>{all=false;draw()});
+    if(bA)bA.addEventListener("click",()=>{all=true;draw()});
+    onResize(s,draw);
+  })();
+
+  /* ---------- C. Every team, every ranking ---------- */
+  (function(){
+    const s=document.getElementById("r2x-scatter"),sl=document.getElementById("r2x-season");if(!s||!sl||!T)return;
+    note("r2x-scatter-caveat",T);
+    sl.min=0;sl.max=seasons.length-1;sl.step=1;sl.value=seasons.length-1;
+    const out=document.getElementById("r2x-season-out"),lg=document.getElementById("r2x-scatter-legend");
+    if(lg)lg.innerHTML=CLASSES.map(c=>`<span><i class="r2x-sw r2x-${c[2]}" style="background:${c[1]}"></i>${esc(c[0])}</span>`).join("");
+    function draw(){
+      s.innerHTML="";
+      const se=seasons[Number(sl.value)],rows=T.rows.filter(r=>r[SEASON]===se);
+      const {narrow,fs}=scale(s),W=900,L=fs(narrow?40:56),top=fs(30),side=narrow?W-L-fs(12):Math.min(W-L-fs(12),fs(540)),lane=side/26;
+      const X0=narrow?L:(W-side)/2,B=top+side;
+      const px=r=>X0+pos(r)*(side-lane)+lane/2,py=r=>top+pos(r)*(side-lane)+lane/2;
+      el("rect",{x:X0,y:top,width:side,height:side,class:"r2x-band"},s);
+      RANKS.forEach(r=>{
+        el("line",{x1:px(r),x2:px(r),y1:top,y2:B,class:"gridline"},s);el("line",{x1:X0,x2:X0+side,y1:py(r),y2:py(r),class:"gridline"},s);
+        el("text",{x:px(r),y:B+fs(16),"text-anchor":"middle",style:`font-size:${fs(12)}px;font-family:var(--mono)`},s,String(r));
+        el("text",{x:X0-fs(6),y:py(r)+fs(4),"text-anchor":"end",style:`font-size:${fs(12)}px;font-family:var(--mono)`},s,String(r));
+      });
+      el("text",{x:px(26),y:B+fs(16),"text-anchor":"middle",style:`font-size:${fs(11)}px`},s,"26+");
+      el("text",{x:X0-fs(6),y:py(26)+fs(4),"text-anchor":"end",style:`font-size:${fs(11)}px`},s,"NR");
+      el("line",{x1:X0+side-lane,x2:X0+side-lane,y1:top,y2:B,class:"r2x-lane"},s);
+      el("line",{x1:X0,x2:X0+side,y1:B-lane,y2:B-lane,class:"r2x-lane"},s);
+      el("line",{x1:px(1),y1:py(1),x2:px(25),y2:py(25),class:"r2x-diag"},s);
+      el("text",{x:X0+side-lane-fs(8),y:top+fs(18),"text-anchor":"end",style:`font-size:${fs(12)}px;fill:var(--ink)`},s,"committee rank better than résumé rank");
+      el("text",{x:X0+fs(8),y:B-lane-fs(10),style:`font-size:${fs(12)}px;fill:var(--ink)`},s,"committee rank worse");
+      el("text",{x:X0+side/2,y:B+fs(38),"text-anchor":"middle",style:`font-size:${fs(13)}px;fill:var(--ink)`},s,"Résumé benchmark rank (26+: beyond 25)");
+      el("text",{x:X0,y:top-fs(10),style:`font-size:${fs(13)}px;fill:var(--ink)`},s,"Committee rank (NR: not ranked)");
+      const q=fs(narrow?4:4.6),spread=lane*0.5;
+      rows.forEach(r=>{
+        const c=classOf(r),off=kmax[se]>1?((r[K]-1)/(kmax[se]-1)-0.5)*spread:0;       // rankings of one season sit side by side
+        const cx=px(r[RR])+off,cy=py(r[CR]);let m;
+        if(c[2]==="circle")m=el("circle",{cx:cx,cy:cy,r:q},s);
+        else m=el("rect",Object.assign({x:cx-q*0.9,y:cy-q*0.9,width:q*1.8,height:q*1.8},c[2]==="diamond"?{transform:`rotate(45 ${cx} ${cy})`}:{}),s);
+        m.setAttribute("class","r2x-dot");m.setAttribute("fill",c[1]);
+        hover(m,`<b>${esc(T.teams[r[TEAM]])}</b> (${esc(T.groups[r[GROUP]])})<br>${se}, ranking ${r[K]}<br>Committee rank: ${rankWord(r[CR],"not ranked")}<br>Résumé benchmark rank: ${rankWord(r[RR],"none")}<br>Difference in the file: ${sInt(r[DIFF])}${r[Y2020]?"<br>2020: not comparable with other seasons.":""}`);
+      });
+      s.setAttribute("viewBox",`0 0 ${W} ${Math.ceil(B+fs(48))}`);
+      s.setAttribute("aria-label",`Scatter chart for ${se}: one mark per team at each of the season's rankings, résumé benchmark rank across and committee rank down, colored by conference. Each team's values are listed in the chart of one team at a time.`);
+      if(out)out.textContent=se+(se===2020?" (conference-only schedules; not comparable with other seasons)":"");
+      sl.setAttribute("aria-valuetext",String(se));
+    }
+    sl.addEventListener("input",draw);
+    onResize(s,draw);
+  })();
+})();
+</script>
+<!-- Chapter 8 chart for the market analyses by Power conference (plan section 21.27). Every market figure is read
+     from the JSON block #r2m-data in charts/_r2m_data.html and every résumé figure from #r2a-data in
+     charts/_r2a_data.html, both generated by tools/build_release2a.py. This file holds layout numbers only (pixels,
+     font sizes, padding) and computes no statistic: it changes a figure's sign for display and nothing else.
+     The drawing function returns quietly when its SVG is not on the page. -->
+<script>
+(function(){
+  const s=document.getElementById("r2m-yardsticks");if(!s)return;
+  const a=document.getElementById("r2m-data"),b=document.getElementById("r2a-data");if(!a||!b)return;
+  let M,A;try{M=JSON.parse(a.textContent);A=JSON.parse(b.textContent)}catch(e){return}
+  const NS="http://www.w3.org/2000/svg",MINUS="−";
+  let tip=document.getElementById("tip");
+  if(!tip){tip=document.createElement("div");tip.id="tip";tip.setAttribute("role","tooltip");document.body.appendChild(tip)}
+  function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+  function s1(v){const t=Math.abs(v).toFixed(1);return t==="0.0"?t:(v<0?MINUS:"+")+t}
+  function a1(v){return Math.abs(v).toFixed(1)}
+  function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+  let shownAt=0;
+  function showTip(x,y,html){
+    tip.innerHTML=html;tip.style.opacity=1;shownAt=Date.now();
+    const pad=8,w=tip.offsetWidth,h=tip.offsetHeight,vw=document.documentElement.clientWidth,vh=window.innerHeight;
+    let left=Math.max(pad,Math.min(x+14,vw-w-pad)),top=y+16;if(top+h>vh-pad)top=y-h-12;
+    tip.style.left=left+"px";tip.style.top=Math.max(pad,top)+"px";
+  }
+  function hideTip(){tip.style.opacity=0}
+  function hover(node,html){
+    node.setAttribute("tabindex","0");node.classList.add("r2a-mark");
+    node.addEventListener("mousemove",e=>showTip(e.clientX,e.clientY,html));
+    node.addEventListener("mouseleave",hideTip);
+    node.addEventListener("click",e=>showTip(e.clientX,e.clientY,html));
+    node.addEventListener("focus",()=>{const r=node.getBoundingClientRect();showTip(r.left+Math.min(r.width/2,40),r.top+r.height/2,html)});
+    node.addEventListener("blur",hideTip);
+  }
+  document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest('[tabindex="0"]')))hideTip()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")hideTip()});
+  window.addEventListener("scroll",()=>{if(Date.now()-shownAt>400)hideTip()},{passive:true});
+
+  /* Displayed value: plus means ranked better than the yardstick predicts. The files write the opposite sign. */
+  const label=n=>n==="Pac-12"?"Pac-12 (through 2023)":n;
+  const resume={};(A.conferences||[]).forEach(c=>{resume[c.name]=-c.delta});
+  const order=["SEC","Big Ten","Big 12","ACC","Pac-12"];
+  const C=order.map(n=>(M.conferences||[]).find(c=>c.name===n)).filter(Boolean)
+    .map(c=>({name:c.name,label:label(c.name),resume:resume[c.name],all:-c.delta_all,first:-c.delta_first,gamma:c.gamma}));
+  if(!C.length||C.some(c=>typeof c.resume!=="number"))return;
+  const bAll=document.getElementById("r2m-all"),bFirst=document.getElementById("r2m-first");
+  const rel=M.releases||{};
+  if(bAll)bAll.textContent=`All ${rel.all} rankings`;
+  if(bFirst)bFirst.textContent=`First ranking of each season (${rel.first})`;
+  const cv=document.getElementById("r2m-caveat");
+  if(cv)cv.innerHTML=`<b>Caveats, as registered:</b> ${esc(M.caveat_conf)} ${esc(M.caveat_part2)}`;
+  const word=(v,what)=>`${a1(v)} positions ${v>=0?"better":"worse"} than its ${what} predict${what==="market rating"?"s":""}`;
+  const spread=g=>a1(g)==="0.0"?`${s1(g)} points a game against the spread`:`${s1(g)} points a game against the spread (${g>0?"beat it":"fell short of it"})`;
+  let mode="all";
+  const every=[].concat(...C.map(c=>[c.resume,c.all,c.first]));
+  const lim0=Math.max(...every.map(Math.abs));
+
+  function draw(){
+    s.innerHTML="";
+    const cw=s.clientWidth||(s.parentNode&&s.parentNode.clientWidth)||900,narrow=cw<600;
+    const k=narrow?900/cw:Math.max(1,0.9*900/cw),fs=v=>v*k;
+    const W=900,L=narrow?fs(48):230,R=fs(48),T=fs(8);
+    const lim=Math.ceil(lim0*1.02*2)/2;                      // axis end: the next half position beyond the largest bar
+    const x=v=>L+(v+lim)/(2*lim)*(W-L-R);
+    const first=mode==="first",barH=fs(13),gap=fs(3);
+    const head=narrow?fs(24):0,rowH=head+barH*2+gap+fs(narrow?22:20);
+    const B=T+rowH*C.length;
+    for(let v=-Math.floor(lim);v<=Math.floor(lim);v++){
+      if(v!==0)el("line",{x1:x(v),x2:x(v),y1:T,y2:B,class:"gridline"},s);
+      el("text",{x:x(v),y:B+fs(20),"text-anchor":"middle",style:`font-size:${fs(13)}px;font-family:var(--mono)`},s,v===0?"0":(v<0?MINUS:"")+Math.abs(v));
+    }
+    const skips=[];
+    C.forEach((c,i)=>{
+      const top=T+rowH*i,g=el("g",{"aria-label":`${c.label}: against résumés ${s1(c.resume)}, against market ratings ${s1(first?c.first:c.all)}`},s);
+      el("rect",{x:0,y:top+1,width:W,height:rowH-2,class:"hit",rx:6},g);
+      const y0=top+head+fs(narrow?6:10);
+      if(narrow){el("text",{x:fs(4),y:top+fs(20),style:`font-size:${fs(14)}px;font-weight:700;fill:var(--ink)`},g,c.label);skips.push([top,top+head+fs(2)])}
+      else el("text",{x:L-fs(16),y:y0+barH+gap/2+fs(5),"text-anchor":"end",style:`font-size:${fs(14)}px;font-weight:700;fill:var(--ink)`},g,c.label);
+      [[c.resume,"var(--power)"],[first?c.first:c.all,"var(--g5)"]].forEach(([v,fill],j)=>{
+        const y=y0+j*(barH+gap),pos=v>=0;
+        el("rect",{x:x(Math.min(0,v)),y:y,width:Math.max(2,Math.abs(x(v)-x(0))),height:barH,rx:3,fill:fill},g);
+        el("text",{x:pos?x(v)+fs(6):x(v)-fs(6),y:y+barH/2+fs(4.5),"text-anchor":pos?"start":"end",style:`font-family:var(--mono);font-size:${fs(13)}px;fill:var(--ink)`},g,s1(v));
+      });
+      hover(g,`<b>${esc(c.label)}</b>, relative to the other Power conferences<br>Against résumés, all ${rel.all} rankings: ranked ${word(c.resume,"résumés")} (${s1(c.resume)})<br>Against market ratings, all ${rel.all} rankings: ranked ${word(c.all,"market rating")} (${s1(c.all)})<br>Against market ratings, first ranking of each season: ranked ${word(c.first,"market rating")} (${s1(c.first)})<br>Spread check: ${spread(c.gamma)}<br>Exploratory point estimates; no test.`);
+    });
+    let yz=T-4*k;const segs=[];
+    skips.forEach(([p,q])=>{if(p>yz)segs.push([yz,p]);yz=Math.max(yz,q)});if(B>yz)segs.push([yz,B]);
+    segs.forEach(([p,q])=>el("line",{x1:x(0),x2:x(0),y1:p,y2:q,class:"r2a-zero"},s));
+    let y=B+fs(44);
+    el("text",{x:x(-lim),y:y,style:`font-size:${fs(13)}px;fill:var(--ink)`},s,narrow?"← ranked worse":"← ranked worse than the yardstick predicts");
+    el("text",{x:x(lim),y:y,"text-anchor":"end",style:`font-size:${fs(13)}px;fill:var(--ink)`},s,narrow?"ranked better →":"ranked better than the yardstick predicts →");
+    s.setAttribute("viewBox",`0 0 ${W} ${Math.ceil(y+fs(10))}`);
+
+    const which=first?`first ranking of each season, ${rel.first} rankings`:`all ${rel.all} rankings`;
+    const list=C.map(c=>`${c.label}: against résumés, ranked ${word(c.resume,"résumés")}; against market ratings, ranked ${word(first?c.first:c.all,"market rating")}`).join(". ");
+    s.setAttribute("aria-label",`Paired bar chart of the five Power conferences against two yardsticks, in rank positions. Market estimates: ${which}. ${list}.`);
+    const wd=document.getElementById("r2m-words");if(wd)wd.textContent=`Data in words (market estimates: ${which}). ${list}.`;
+    const lg=document.getElementById("r2m-legend-market");if(lg)lg.textContent=`Against market ratings (${first?"first ranking of each season":"all rankings"})`;
+    const sc=document.getElementById("r2m-scope");
+    if(sc)sc.textContent=first?"The résumé estimates exist for all rankings only; they are shown unchanged.":"";
+    if(bAll)bAll.setAttribute("aria-pressed",String(!first));if(bFirst)bFirst.setAttribute("aria-pressed",String(first));
+  }
+  if(bAll)bAll.addEventListener("click",()=>{mode="all";draw()});
+  if(bFirst)bFirst.addEventListener("click",()=>{mode="first";draw()});
+  let last=-1;
+  const go=()=>{const w=s.clientWidth;if(w&&Math.abs(w-last)>1){last=w;draw()}};
+  if(window.ResizeObserver)new ResizeObserver(go).observe(s.parentNode);else window.addEventListener("resize",go);
+  draw();last=s.clientWidth;
+})();
+</script>
+<!-- Chart for the SEC nine-game analysis (plan sections 21.11, 21.20 and 21.28). Every figure is read from the JSON
+     block #s9-data in charts/_s9_data.html, generated by tools/build_release2a.py (tools/release2d.py). This file
+     holds layout numbers only (pixels, font sizes, padding) and computes no statistic: it changes a figure's sign for
+     display and nothing else. The drawing function returns quietly when its SVG is not on the page. -->
+<script>
+(function(){
+  const s=document.getElementById("s9-placebo");if(!s)return;
+  const a=document.getElementById("s9-data");if(!a)return;
+  let D;try{D=JSON.parse(a.textContent)}catch(e){return}
+  const NS="http://www.w3.org/2000/svg",MINUS="−";
+  let tip=document.getElementById("tip");
+  if(!tip){tip=document.createElement("div");tip.id="tip";tip.setAttribute("role","tooltip");document.body.appendChild(tip)}
+  function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+  function s1(v){const t=Math.abs(v).toFixed(1);return t==="0.0"?t:(v<0?MINUS:"+")+t}
+  function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+  let shownAt=0;
+  function showTip(x,y,html){
+    tip.innerHTML=html;tip.style.opacity=1;shownAt=Date.now();
+    const pad=8,w=tip.offsetWidth,h=tip.offsetHeight,vw=document.documentElement.clientWidth,vh=window.innerHeight;
+    let left=Math.max(pad,Math.min(x+14,vw-w-pad)),top=y+16;if(top+h>vh-pad)top=y-h-12;
+    tip.style.left=left+"px";tip.style.top=Math.max(pad,top)+"px";
+  }
+  function hideTip(){tip.style.opacity=0}
+  function hover(node,html){
+    node.setAttribute("tabindex","0");node.classList.add("r2a-mark");
+    node.addEventListener("mousemove",e=>showTip(e.clientX,e.clientY,html));
+    node.addEventListener("mouseleave",hideTip);
+    node.addEventListener("click",e=>showTip(e.clientX,e.clientY,html));
+    node.addEventListener("focus",()=>{const r=node.getBoundingClientRect();showTip(r.left+r.width/2,r.top+r.height/2,html)});
+    node.addEventListener("blur",hideTip);
+  }
+  document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest('[tabindex="0"]')))hideTip()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")hideTip()});
+  window.addEventListener("scroll",()=>{if(Date.now()-shownAt>400)hideTip()},{passive:true});
+
+  /* Displayed value: plus means SEC teams ranked better, relative to their résumés. The file writes the opposite sign. */
+  const V=(D.versions||[]).map(v=>({name:v.name,y2026:-v.did,rank:v.rank,placebo:(v.placebo||[]).map(p=>({season:p.season,v:-p.did}))}));
+  if(!V.length||V.some(v=>typeof v.y2026!=="number"))return;
+  const word=v=>`${Math.abs(v).toFixed(1)} positions ${v>=0?"better":"worse"}`;
+  const cv=document.getElementById("s9-caveat");
+  if(cv)cv.innerHTML=`<b>As registered:</b> ${esc(D.label)}. Three late rankings of one season; the smallest share this design can give is one in ${V[0].placebo.length+1}.`;
+  const every=[].concat(...V.map(v=>[v.y2026].concat(v.placebo.map(p=>p.v))));
+  const lim0=Math.max(...every.map(Math.abs));
+
+  function draw(){
+    s.innerHTML="";
+    const cw=s.clientWidth||(s.parentNode&&s.parentNode.clientWidth)||900,narrow=cw<600;
+    const k=narrow?900/cw:Math.max(1,0.9*900/cw),fs=v=>v*k;
+    const W=900,L=narrow?fs(20):250,R=fs(24),T=fs(8);
+    const lim=Math.ceil(lim0*1.05);
+    const x=v=>L+(v+lim)/(2*lim)*(W-L-R);
+    const head=narrow?fs(26):0,rowH=head+fs(70),B=T+rowH*V.length;
+    for(let v=-lim;v<=lim;v++){
+      if(v!==0)el("line",{x1:x(v),x2:x(v),y1:T,y2:B,class:"gridline"},s);
+      el("text",{x:x(v),y:B+fs(20),"text-anchor":"middle",style:`font-size:${fs(13)}px;font-family:var(--mono)`},s,v===0?"0":(v<0?MINUS:"")+Math.abs(v));
+    }
+    V.forEach((ver,i)=>{
+      const top=T+rowH*i,cy=top+head+fs(34);
+      const g=el("g",{},s);
+      el("line",{x1:x(0),x2:x(0),y1:top+head+fs(narrow?8:2),y2:top+rowH-fs(2),class:"r2a-zero"},g);
+      if(narrow)el("text",{x:fs(4),y:top+fs(20),style:`font-size:${fs(14)}px;font-weight:700;fill:var(--ink)`},g,ver.name);
+      else{
+        const t=el("text",{x:L-fs(16),y:cy-fs(3),"text-anchor":"end",style:`font-size:${fs(14)}px;font-weight:700;fill:var(--ink)`},g);
+        const words=ver.name.split(" "),half=Math.ceil(words.length/2);
+        el("tspan",{x:L-fs(16),dy:0},t,words.slice(0,half).join(" "));
+        el("tspan",{x:L-fs(16),dy:fs(17)},t,words.slice(half).join(" "));
+      }
+      el("line",{x1:x(-lim),x2:x(lim),y1:cy,y2:cy,stroke:"var(--rule, #ccc)","stroke-width":1},g);
+      ver.placebo.forEach(p=>{
+        const c=el("circle",{cx:x(p.v),cy:cy,r:fs(7),class:"s9-year"},g);
+        hover(c,`<b>${p.season}</b> standing in for 2026<br>${esc(ver.name)}<br>SEC teams ranked ${word(p.v)} (${s1(p.v)})<br>Exploratory; no test.`);
+      });
+      const c=el("circle",{cx:x(ver.y2026),cy:cy,r:fs(9),class:"s9-2026"},g);
+      el("text",{x:x(ver.y2026)+fs(4),y:cy-fs(15),"text-anchor":"start",style:`font-size:${fs(13)}px;font-weight:700;fill:var(--ink)`},g,"2026");
+      hover(c,`<b>2026</b>, the first nine-game season<br>${esc(ver.name)}<br>SEC teams ranked ${word(ver.y2026)} (${s1(ver.y2026)})<br>${ver.rank===V[0].placebo.length+1?"The smallest":ver.rank+"th largest"} of the ${ver.placebo.length+1} figures by size.<br>Exploratory; no test.`);
+    });
+    let y=B+fs(44);
+    el("text",{x:x(-lim),y:y,style:`font-size:${fs(13)}px;fill:var(--ink)`},s,narrow?"← ranked worse":"← SEC ranked worse than its résumés");
+    el("text",{x:x(lim),y:y,"text-anchor":"end",style:`font-size:${fs(13)}px;fill:var(--ink)`},s,narrow?"ranked better →":"SEC ranked better than its résumés →");
+    s.setAttribute("viewBox",`0 0 ${W} ${Math.ceil(y+fs(10))}`);
+    const list=V.map(v=>`${v.name}: 2026, ${word(v.y2026)}; the earlier seasons, ${v.placebo.map(p=>`${p.season} ${s1(p.v)}`).join(", ")}`).join(". ");
+    s.setAttribute("aria-label",`Dot chart, in rank positions, plus meaning SEC teams ranked better relative to their résumés. ${list}.`);
+    const wd=document.getElementById("s9-words");if(wd)wd.textContent=`Data in words (plus: ranked better). ${list}.`;
+  }
+  let last=-1;
+  const go=()=>{const w=s.clientWidth;if(w&&Math.abs(w-last)>1){last=w;draw()}};
+  if(window.ResizeObserver)new ResizeObserver(go).observe(s.parentNode);else window.addEventListener("resize",go);
+  draw();last=s.clientWidth;
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./02-committee.html" class="pagination-link" aria-label="How the committee works">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">How the committee works</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./03-data.html" class="pagination-link" aria-label="The data">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The data</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
