@@ -25,16 +25,15 @@ export default function FootballPage() {
         </section>
 
         <a className="book-card" href="/football/book/">
-          <span className="kk">Book in progress</span>
-          <h2>The Committee Gap: a book in progress</h2>
+          <span className="kk">Book &middot; 14 December 2026</span>
+          <h2>The Committee Gap: the full edition</h2>
           <p>
             Does the College Football Playoff committee rank teams differently by
             conference? The book-length version of the study behind these forecasts
-            — twelve chapters and two appendices, with the data and methods in full.
-            Preview edition.
+            — fourteen chapters and two appendices, with the data and methods in full.
           </p>
           <span className="cta">
-            Read the preview <span className="arrow" aria-hidden="true">→</span>
+            Read the book <span className="arrow" aria-hidden="true">→</span>
           </span>
         </a>
 
