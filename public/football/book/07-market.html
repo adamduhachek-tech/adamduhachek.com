@@ -1315,7 +1315,17 @@ ul.task-list li input[type="checkbox"] {
   /* Three exercises on one scale (calibration) */
   (function(){
     const s=document.getElementById("calib");if(!s)return;
-    const C=D.calib,L=270,R=40,T=14,W=900,rowH=64,x=v=>L+(v-C.axisMin)/(C.axisMax-C.axisMin)*(W-L-R);
+    // The value labels sit beside the bar ends. Where one would reach into the row titles, the plot is drawn again,
+    // moved right by the overlap and a 14-unit gap (19 Dec 2026). No value changes.
+    function clash(){let tr=-Infinity,lo=Infinity;
+      s.querySelectorAll("text.calib-rowt").forEach(t=>{const b=t.getBBox();if(b.width>0)tr=Math.max(tr,b.x+b.width)});
+      s.querySelectorAll("text.calib-val").forEach(t=>{const b=t.getBBox();if(b.width>0)lo=Math.min(lo,b.x)});
+      return Math.max(0,tr+14-lo)}
+    let pad=0;
+    for(let i=0;i<3;i++){s.innerHTML="";draw(pad);const c=clash();if(c<0.5)break;pad+=c}
+    document.getElementById("calibNote").textContent=D.calib.note;
+    function draw(pad){
+    const C=D.calib,L=270,R=40,T=14,W=900,rowH=64,x=v=>L+pad+(v-C.axisMin)/(C.axisMax-C.axisMin)*(W-L-R-pad);
     const defs=el("defs",{},s),pat=el("pattern",{id:"calib-hatch",width:8,height:8,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);
     el("rect",{width:8,height:8,fill:"var(--panel)"},pat);el("line",{x1:0,y1:0,x2:0,y2:8,stroke:"var(--ink-3)","stroke-width":3},pat);
     for(let v=C.axisMin;v<=C.axisMax;v+=1){el("line",{x1:x(v),x2:x(v),y1:T,y2:T+rowH*C.rows.length,class:"gridline"},s);
@@ -1326,14 +1336,14 @@ ul.task-list li input[type="checkbox"] {
     C.rows.forEach((r,i)=>{
       const y=T+rowH*i+rowH/2,g=el("g",{},s),x0=x(0),x1=x(r.v);
       el("rect",{x:0,y:T+rowH*i,width:W,height:rowH,fill:"transparent"},g);
-      el("text",{x:L-14,y:y+5,"text-anchor":"end",style:"fill:var(--ink);font-weight:600"},g,r.k);
+      el("text",{class:"calib-rowt",x:L-14,y:y+5,"text-anchor":"end",style:"fill:var(--ink);font-weight:600"},g,r.k);
       if(r.lo!=null){el("rect",{x:x(r.lo),y:y-24,width:x(r.hi)-x(r.lo),height:48,fill:"url(#calib-hatch)",stroke:"var(--ink-3)","stroke-dasharray":"3 3"},g)}
       el("rect",{x:Math.min(x0,x1),y:y-12,width:Math.abs(x1-x0),height:24,rx:3,fill:i===0?"var(--g5)":(i===1?"var(--info)":"var(--ok)")},g);
-      el("text",{x:r.v<0?x1-8:x1+8,y:y+5,"text-anchor":r.v<0?"end":"start",style:"font-family:var(--mono);font-size:13px;font-weight:700;fill:var(--ink)"},g,r.label);
+      el("text",{class:"calib-val",x:r.v<0?x1-8:x1+8,y:y+5,"text-anchor":r.v<0?"end":"start",style:"font-family:var(--mono);font-size:13px;font-weight:700;fill:var(--ink)"},g,r.label);
       if(r.bandLabel)el("text",{x:x((r.lo+r.hi)/2),y:y+42,"text-anchor":"middle",style:"font-size:11px;fill:var(--ink-2)"},g,r.bandLabel);
       hover(g,`<b>${r.k}</b><br>${r.tip}`);
     });
-    document.getElementById("calibNote").textContent=C.note;
+    }
   })();
 
   /* Chapter 10: false-alarm rates and interval coverage against their limits */
@@ -1350,7 +1360,9 @@ ul.task-list li input[type="checkbox"] {
         el("text",{x:L-14,y:y+5,"text-anchor":"end",style:"fill:var(--ink)"},g,r.k);
         if(r.b!=null){el("line",{x1:x(r.a),x2:x(r.b),y1:y,y2:y,stroke:col,"stroke-width":2},g);
           el("circle",{cx:x(r.b),cy:y,r:7,fill:col,stroke:"var(--panel)","stroke-width":2},g);
-          el("text",{x:x(r.b)+14,y:y+5,style:"font-family:var(--mono);font-size:12px;fill:var(--ink)"},g,r.b.toFixed(1)+"%  "+(r.b<=A.limit?"passed":"failed"))}
+          // the label goes on the side away from the connector: left of the dot where the line runs right (19 Dec 2026)
+          const left=r.b<r.a;
+          el("text",{x:left?x(r.b)-14:x(r.b)+14,y:y+5,"text-anchor":left?"end":"start",style:"font-family:var(--mono);font-size:12px;fill:var(--ink)"},g,r.b.toFixed(1)+"%  "+(r.b<=A.limit?"passed":"failed"))}
         el("circle",{cx:x(r.a),cy:y,r:7,fill:"var(--panel)",stroke:col,"stroke-width":2.5},g);
         if(r.b==null)el("text",{x:x(r.a)+14,y:y+5,style:"font-family:var(--mono);font-size:12px;fill:var(--ink)"},g,r.a.toFixed(1)+"%  "+(r.a<=A.limit?"passed":"failed"));
         else el("text",{x:x(r.a)-12,y:y-11,"text-anchor":"middle",style:"font-family:var(--mono);font-size:11px;fill:var(--ink-2)"},g,r.a.toFixed(1)+"%");
@@ -1368,7 +1380,10 @@ ul.task-list li input[type="checkbox"] {
         el("rect",{x:0,y:T+rowH*i,width:W,height:rowH,fill:"transparent"},g);
         el("text",{x:L-14,y:y+5,"text-anchor":"end",style:"fill:var(--ink)"},g,r.k);
         el("circle",{cx:x(r.v),cy:y,r:8,fill:"var(--warn)",stroke:"var(--panel)","stroke-width":2},g);
-        el("text",{x:x(r.v)-14,y:y+5,"text-anchor":"end",style:"font-family:var(--mono);font-size:12px;fill:var(--ink)"},g,r.v.toFixed(1)+"%  below the floor");
+        const lab=el("text",{x:x(r.v)-14,y:y+5,"text-anchor":"end",style:"font-family:var(--mono);font-size:12px;fill:var(--ink)"},g,r.v.toFixed(1)+"%  below the floor");
+        // a label that would reach into the row titles goes on the right of its dot instead (19 Dec 2026)
+        const title=g.querySelector("text"),tb=title.getBBox(),lb=lab.getBBox();
+        if(lb.x<tb.x+tb.width+14){lab.setAttribute("x",x(r.v)+14);lab.setAttribute("text-anchor","start")}
         hover(g,`<b>${r.k}</b><br>${r.tip}`);
       });
     }
@@ -1406,6 +1421,71 @@ ul.task-list li input[type="checkbox"] {
     el("line",{x1:x(A.limit),x2:x(A.limit),y1:T,y2:T+150,stroke:"var(--warn)","stroke-width":1.5,"stroke-dasharray":"4 3"},s);
     el("text",{x:x(A.limit)+6,y:T+190,style:"fill:var(--warn)"},s,A.limitLabel);
   })();
+})();
+</script>
+<script>
+/* Keep every chart's text inside the chart and clear of its neighbours, whatever fonts the reader's browser has
+   (19 Dec 2026). Runs after each chart draws or redraws, and again when the web fonts arrive. It changes no value
+   or wording, only where text sits:
+   1. a text of four or more words that would run past the chart's edge is broken onto two lines, placed (centred
+      on its line, below it or above it) where it overlaps no other text;
+   2. two labels on one line (the same row of axis ticks) that overlap are moved apart;
+   3. the chart's drawing area is widened, where it must be, to hold every text. */
+(function(){
+  const NS="http://www.w3.org/2000/svg",M=4;
+  const box=t=>{try{return t.getBBox()}catch(e){return null}};
+  const hit=(a,b,g)=>a&&b&&a.x<b.x+b.width+g&&b.x<a.x+a.width+g&&a.y+a.height*.15<b.y+b.height*.85&&b.y+b.height*.15<a.y+a.height*.85;
+  function vb(s){
+    const cur=s.getAttribute("viewBox");
+    if(cur&&cur!==s.dataset.cfpSet)s.dataset.cfpBase=cur;
+    const v=(s.dataset.cfpBase||cur||"0 0 900 300").split(/[\s,]+/).map(Number);
+    return {x:v[0],y:v[1],w:v[2],h:v[3]};
+  }
+  function texts(s){return [...s.querySelectorAll("text")].filter(t=>!t.closest("defs")&&t.textContent.trim())}
+  function wrap(s,t,all,V){
+    const words=t.textContent.trim().split(/\s+/);if(words.length<4||t.querySelector("tspan"))return;
+    const b=box(t);if(!b||(b.x>=V.x+M&&b.x+b.width<=V.x+V.w-M))return;
+    const full=t.textContent,x=t.getAttribute("x");let best=null;
+    for(let i=1;i<words.length;i++){t.textContent=words.slice(0,i).join(" ");const w1=t.getComputedTextLength();
+      t.textContent=words.slice(i).join(" ");const w2=t.getComputedTextLength();
+      if(!best||Math.max(w1,w2)<best.w)best={i,w:Math.max(w1,w2)}}
+    t.textContent="";
+    const a=document.createElementNS(NS,"tspan"),c=document.createElementNS(NS,"tspan");
+    a.setAttribute("x",x);c.setAttribute("x",x);c.setAttribute("dy","1.2em");
+    a.textContent=words.slice(0,best.i).join(" ");c.textContent=words.slice(best.i).join(" ");t.append(a,c);
+    const others=all.filter(o=>o!==t).map(box);
+    for(const dy of ["-0.6em","0","-1.2em"]){a.setAttribute("dy",dy);const nb=box(t);if(!others.some(o=>hit(nb,o,2)))return}
+    a.setAttribute("dy","-0.6em");if(full)t.dataset.cfpWrapped="1";
+  }
+  function separate(all){
+    const groups=new Map();
+    all.forEach(t=>{if(t.querySelector("tspan"))return;const k=t.parentNode;const y=t.getAttribute("y");if(y==null)return;
+      const key=y;if(!groups.has(k))groups.set(k,new Map());const m=groups.get(k);if(!m.has(key))m.set(key,[]);m.get(key).push(t)});
+    groups.forEach(m=>m.forEach(row=>{
+      if(row.length<2)return;row.sort((p,q)=>box(p).x-box(q).x);
+      for(let pass=0;pass<8;pass++)for(let i=1;i<row.length;i++){const p=box(row[i-1]),q=box(row[i]),over=p.x+p.width+2-q.x;
+        if(over>0&&p.y<q.y+q.height&&q.y<p.y+p.height){
+          [[row[i-1],-over/2],[row[i],over/2]].forEach(([t,d])=>t.setAttribute("x",+t.getAttribute("x")+d))}}
+    }));
+  }
+  function fit(s){
+    const V=vb(s),all=texts(s);
+    all.forEach(t=>wrap(s,t,all,V));
+    separate(all);
+    let x0=V.x,y0=V.y,x1=V.x+V.w,y1=V.y+V.h;
+    all.forEach(t=>{const b=box(t);if(!b||!b.width)return;x0=Math.min(x0,b.x-M);x1=Math.max(x1,b.x+b.width+M);y0=Math.min(y0,b.y-M);y1=Math.max(y1,b.y+b.height+M)});
+    const nv=[x0,y0,x1-x0,y1-y0].map(v=>Math.round(v*10)/10).join(" ");
+    s.dataset.cfpSet=nv;s.setAttribute("viewBox",nv);
+  }
+  function watch(s){
+    const mo=new MutationObserver(()=>{mo.disconnect();fit(s);mo.takeRecords();go()});
+    const go=()=>mo.observe(s,{childList:true,subtree:true,attributes:true,attributeFilter:["viewBox"]});
+    fit(s);go();
+  }
+  function start(){document.querySelectorAll(".panel svg[id]").forEach(watch);
+    if(document.fonts){const again=()=>document.querySelectorAll(".panel svg[id]").forEach(s=>{if(s.isConnected)fit(s)});
+      document.fonts.ready.then(again);document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",again)}}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
 <!-- Chapter 8 (Release 2a) charts. Every figure is read from the JSON block #r2a-data in charts/_r2a_data.html,
@@ -1474,6 +1554,15 @@ ul.task-list li input[type="checkbox"] {
       if(tooWide(ts)&&line.length>1){line.pop();ts.textContent=line.join(" ");line=[w];ts=el("tspan",{x:x,dy:size*1.25},t,w);n++}});
     return n*size*1.25;
   }
+  /* Two axis captions on one line; where they would overlap, the right one goes on the line below (19 Dec 2026).
+     Returns the height added. */
+  function captions(s,xl,xr,y,size,left,right){
+    el("text",{x:xl,y:y,style:`font-size:${size}px;fill:var(--ink)`},s,left);
+    const b=el("text",{x:xr,y:y,"text-anchor":"end",style:`font-size:${size}px;fill:var(--ink)`},s,right);
+    const a=b.previousSibling.getBBox(),c=b.getBBox();
+    if(a.x+a.width+size*0.8>c.x){b.setAttribute("y",y+size*1.35);return size*1.35}
+    return 0;
+  }
   function onResize(svg,draw){
     let last=-1;
     const go=()=>{const w=svg.clientWidth;if(w&&Math.abs(w-last)>1){last=w;draw()}};
@@ -1521,10 +1610,12 @@ ul.task-list li input[type="checkbox"] {
        a phone), the plotting range is pulled in by the overflow and the chart redrawn, at most three times.
        Where nothing overflows (the desktop layout) the drawing is unchanged (15 Dec 2026). */
     function overflow(){
-      let lo=Infinity,hi=-Infinity;
+      let lo=Infinity,hi=-Infinity,tr=-Infinity;
       s.querySelectorAll("text.r2a-val").forEach(t=>{try{const b=t.getBBox();if(b.width>0){lo=Math.min(lo,b.x);hi=Math.max(hi,b.x+b.width)}}catch(e){}});
-      const m=8*scale(s).k;
-      return {l:lo<m?m-lo:0,r:hi>900-m?hi-(900-m):0};
+      // the row titles beside the bars (desktop layout): a value label left of zero must end clear of them (19 Dec 2026)
+      s.querySelectorAll("text.r2a-rowt").forEach(t=>{try{const b=t.getBBox();if(b.width>0)tr=Math.max(tr,b.x+b.width)}catch(e){}});
+      const m=8*scale(s).k,left=Math.max(m,tr+14*scale(s).k);
+      return {l:lo<left?left-lo:0,r:hi>900-m?hi-(900-m):0};
     }
     function draw(){
       const pad={l:0,r:0};
@@ -1548,8 +1639,8 @@ ul.task-list li input[type="checkbox"] {
           el("text",{class:"r2a-halo",x:L,y:top+fs(35),style:`font-size:${fs(12)}px`},g,r.sub);
           by=top+fs(45);
         }else{
-          el("text",{x:L-14,y:top+rowH/2-2,"text-anchor":"end",style:`font-size:${fs(14)}px;font-weight:700;fill:var(--ink)`},g,r.k);
-          el("text",{x:L-14,y:top+rowH/2+fs(14),"text-anchor":"end",style:`font-size:${fs(12)}px`},g,r.sub);
+          el("text",{class:"r2a-rowt",x:L-14,y:top+rowH/2-2,"text-anchor":"end",style:`font-size:${fs(14)}px;font-weight:700;fill:var(--ink)`},g,r.k);
+          el("text",{class:"r2a-rowt",x:L-14,y:top+rowH/2+fs(14),"text-anchor":"end",style:`font-size:${fs(12)}px`},g,r.sub);
           by=top+(rowH-barH)/2;
         }
         const bv=bk(r.v),x0=x(Math.min(0,bv)),w=Math.max(2,Math.abs(x(bv)-x(0)));
@@ -1560,8 +1651,7 @@ ul.task-list li input[type="checkbox"] {
       });
       zeroLine(s,x,T,B,k,narrow?R2.map((r,i)=>[T+rowH*i,T+rowH*i+fs(40)]):[]);
       let y=B+fs(44);
-      el("text",{x:x(nt.lo),y:y,style:`font-size:${fs(13)}px;fill:var(--ink)`},s,"← ranked lower");
-      el("text",{x:x(nt.hi),y:y,"text-anchor":"end",style:`font-size:${fs(13)}px;fill:var(--ink)`},s,"ranked higher →");
+      y+=captions(s,x(nt.lo),x(nt.hi),y,fs(13),"← ranked lower","ranked higher →");
       y+=fs(24);
       y+=wrapText(s,"Positions higher (right of zero) or lower (left of zero) than the yardstick implies",narrow?L:x(nt.lo),y,fs(13),W-(narrow?L:x(nt.lo))-R);
       s.setAttribute("viewBox",`0 0 ${W} ${Math.ceil(y)}`);
@@ -1615,8 +1705,7 @@ ul.task-list li input[type="checkbox"] {
       });
       zeroLine(s,x,T,B,k);
       let y=B+fs(44);
-      el("text",{x:x(-lim),y:y,style:`font-size:${fs(13)}px;fill:var(--ink)`},s,"← ranked worse than résumés predict");
-      el("text",{x:x(lim),y:y,"text-anchor":"end",style:`font-size:${fs(13)}px;fill:var(--ink)`},s,"ranked better than résumés predict →");
+      y+=captions(s,x(-lim),x(lim),y,fs(13),"← ranked worse than résumés predict","ranked better than résumés predict →");
       y+=fs(24);
       y+=wrapText(s,"Rank positions under the résumé benchmark, not betting points, relative to the other Power conferences",L,y,fs(13),W-L-R);
       s.setAttribute("viewBox",`0 0 ${W} ${Math.ceil(y)}`);
@@ -2024,8 +2113,10 @@ ul.task-list li input[type="checkbox"] {
     skips.forEach(([p,q])=>{if(p>yz)segs.push([yz,p]);yz=Math.max(yz,q)});if(B>yz)segs.push([yz,B]);
     segs.forEach(([p,q])=>el("line",{x1:x(0),x2:x(0),y1:p,y2:q,class:"r2a-zero"},s));
     let y=B+fs(44);
+    // where the two captions would overlap, the right one goes on the line below (19 Dec 2026)
     el("text",{x:x(-lim),y:y,style:`font-size:${fs(13)}px;fill:var(--ink)`},s,narrow?"← ranked worse":"← ranked worse than the yardstick predicts");
-    el("text",{x:x(lim),y:y,"text-anchor":"end",style:`font-size:${fs(13)}px;fill:var(--ink)`},s,narrow?"ranked better →":"ranked better than the yardstick predicts →");
+    const capR=el("text",{x:x(lim),y:y,"text-anchor":"end",style:`font-size:${fs(13)}px;fill:var(--ink)`},s,narrow?"ranked better →":"ranked better than the yardstick predicts →");
+    {const a=capR.previousSibling.getBBox(),c=capR.getBBox();if(a.x+a.width+fs(13)*0.8>c.x){capR.setAttribute("y",y+fs(13)*1.35);y+=fs(13)*1.35}}
     s.setAttribute("viewBox",`0 0 ${W} ${Math.ceil(y+fs(10))}`);
 
     const which=first?`first ranking of each season, ${rel.first} rankings`:`all ${rel.all} rankings`;
